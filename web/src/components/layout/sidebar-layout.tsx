@@ -11,7 +11,7 @@ export function SidebarLayout() {
     <div className="min-h-screen bg-background">
       <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
 
-      {/* Mobile menu button */}
+      {}
       <div className="sticky top-0 z-40 flex items-center gap-x-6 bg-card px-4 py-4 shadow-sm border-b sm:px-6 lg:hidden">
         <button
           type="button"
@@ -26,7 +26,7 @@ export function SidebarLayout() {
         </div>
       </div>
 
-      {/* Main content */}
+      {}
       <main className="lg:pl-72">
         <div className="px-4 py-6 sm:px-6 lg:px-8">
           <Outlet />

@@ -40,11 +40,10 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
   const [touchStart, setTouchStart] = useState<number>(0)
   const [touchEnd, setTouchEnd] = useState<number>(0)
 
-  // Minimum distance for swipe
   const minSwipeDistance = 50
 
   const onTouchStart = (e: React.TouchEvent) => {
-    setTouchEnd(0) // Reset touchEnd
+    setTouchEnd(0)
     setTouchStart(e.targetTouches[0].clientX)
   }
 
@@ -58,7 +57,6 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
     const distance = touchStart - touchEnd
     const isLeftSwipe = distance > minSwipeDistance
     
-    // If swiping left (closing gesture), close sidebar
     if (isLeftSwipe) {
       setSidebarOpen(false)
     }
@@ -66,7 +64,7 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
 
   return (
     <>
-      {/* Mobile sidebar */}
+      {}
       <Transition.Root show={sidebarOpen} as={Fragment}>
         <Dialog as="div" className="relative z-50 lg:hidden" onClose={setSidebarOpen}>
           <Transition.Child
@@ -121,7 +119,7 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
                 <div className="flex grow flex-col gap-y-5 overflow-y-auto px-6 pb-4 relative bg-sherwin-blue dark:bg-gradient-to-b dark:from-gray-900 dark:to-gray-800">
                   <div className="absolute inset-0 bg-gradient-to-b from-sherwin-blue to-sherwin-blue-dark dark:from-gray-900 dark:to-gray-800"></div>
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-30"></div>
-                  {/* Swipe indicator - only visible on mobile */}
+                  {}
                   <div className="absolute top-4 right-2 w-1 h-8 bg-white/30 rounded-full lg:hidden"></div>
                   <div className="relative z-10">
                   <div className="flex h-28 shrink-0 items-center justify-center pt-6 mb-6">
@@ -174,7 +172,7 @@ export function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
         </Dialog>
       </Transition.Root>
 
-      {/* Desktop sidebar */}
+      {}
       <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
         <div className="flex grow flex-col gap-y-5 overflow-y-auto px-6 pb-4 relative bg-sherwin-blue dark:bg-gradient-to-b dark:from-gray-900 dark:to-gray-800">
           <div className="absolute inset-0 bg-gradient-to-b from-sherwin-blue to-sherwin-blue-dark dark:from-gray-900 dark:to-gray-800"></div>

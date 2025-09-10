@@ -25,10 +25,6 @@ export const router = createBrowserRouter([
         index: true,
         element: <div className="p-6"><h1 className="text-2xl font-bold">Dashboard em breve...</h1></div>,
       },
-      // Futuras páginas do dashboard
-      // { path: 'users', element: <UsersPage /> },
-      // { path: 'reports', element: <ReportsPage /> },
-      // { path: 'settings', element: <SettingsPage /> },
     ],
   },
   {

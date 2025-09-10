@@ -18,11 +18,9 @@ export function LoginPage() {
     e.preventDefault()
     setLoading(true)
     
-    // Simular login
     await new Promise(resolve => setTimeout(resolve, 2000))
     
     setLoading(false)
-    // Aqui você faria a autenticação real
     console.log('Login:', formData)
   }
 
@@ -35,21 +33,21 @@ export function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 relative">
-      {/* Background - Light Mode */}
+      {}
       <div className="absolute inset-0 dark:hidden" style={{ background: 'linear-gradient(135deg, #5382ea 0%, #4a73d1 100%)' }}></div>
       
-      {/* Background - Dark Mode */}
+      {}
       <div className="absolute inset-0 hidden dark:block" style={{ background: 'linear-gradient(135deg, rgb(17 24 39) 0%, rgb(31 41 55) 100%)' }}></div>
-      {/* Theme Toggle */}
+      {}
       <div className="absolute top-4 right-4 z-10">
         <ThemeToggle />
       </div>
 
-      {/* Background Pattern */}
+      {}
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
       
       <div className="w-full max-w-md relative z-10">
-        {/* Logo Container */}
+        {}
         <div className="text-center mb-8">
           <div className="inline-block mb-6">
             <img 
@@ -66,7 +64,7 @@ export function LoginPage() {
           </p>
         </div>
 
-        {/* Login Form */}
+        {}
         <div className="bg-white/10 dark:bg-gray-800/50 backdrop-blur-lg rounded-2xl p-8 shadow-2xl border border-white/20 dark:border-gray-700">
           <form onSubmit={handleSubmit} className="space-y-6">
             <Input
@@ -141,7 +139,7 @@ export function LoginPage() {
           </div>
         </div>
 
-        {/* Footer */}
+        {}
         <div className="text-center mt-8">
           <p className="text-white/60 dark:text-gray-400 text-xs">
             © 2024 Sherwin Williams PRO. Todos os direitos reservados.
