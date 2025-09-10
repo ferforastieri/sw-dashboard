@@ -21,7 +21,6 @@ export function LoginPage() {
     await new Promise(resolve => setTimeout(resolve, 2000))
     
     setLoading(false)
-    console.log('Login:', formData)
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
