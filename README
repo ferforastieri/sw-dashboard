@@ -1,8 +1,8 @@
-# Vendedor Gold
+# SW Dashbaord
 
 ## Estrutura de diretórios
 
-O projeto está estruturado em três pastas principais:
+O projeto está estruturado em duas pastas principais:
 
 - `/backend`: contém o código fonte do backend utilizado pelo aplicativo web e mobile
 
