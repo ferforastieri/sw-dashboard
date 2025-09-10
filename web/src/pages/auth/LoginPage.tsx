@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EyeIcon, EyeSlashIcon, UserIcon, LockClosedIcon } from '@heroicons/react/24/outline'
 
-import { Button, Input } from '@/components/ui'
+import { Button, Input, Checkbox } from '@/components/ui'
 import { ThemeToggle } from '@/components/theme'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 
@@ -100,13 +100,10 @@ export function LoginPage() {
             />
 
             <div className="flex items-center justify-between text-sm">
-              <label className="flex items-center text-white/80 dark:text-gray-300">
-                <input
-                  type="checkbox"
-                  className="mr-2 rounded border-white/30 bg-white/10 text-sherwin-blue focus:ring-sherwin-blue"
-                />
-                Lembrar de mim
-              </label>
+              <Checkbox
+                label="Lembrar de mim"
+                className="text-white/80 dark:text-gray-300"
+              />
               <Link
                 to="/forgot-password"
                 className="text-white hover:text-white/80 dark:text-gray-300 dark:hover:text-gray-100 transition-colors"
