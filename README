@@ -1,0 +1,17 @@
+# Vendedor Gold
+
+## Estrutura de diretórios
+
+O projeto está estruturado em três pastas principais:
+
+- `/backend`: contém o código fonte do backend utilizado pelo aplicativo web e mobile
+
+## Configuração do ambiente de desenvolvimento
+
+Antes de começar a desenvolver, certifique-se de ter o ambiente de desenvolvimento configurado corretamente. Utilize a versão indicada para cada ferramenta e leia atentamente as instruções presentes no arquivo `README.md` de cada parte do projeto.
+
+## Versão do Node.js
+
+- Node.js: 22.11.0
+
+Rode o comando `nvm use` para utilizar a versão correta do Node.js. Caso não tenha o NVM instalado, instale-o e rode o comando `nvm install` para instalar a versão correta do Node.js.
