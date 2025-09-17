@@ -29,34 +29,49 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
       pink: 'border-pink-200 bg-pink-50 dark:border-pink-800 dark:bg-pink-900/20',
     }
 
+    // Função para determinar o tamanho da fonte baseado no valor
+    const getValueFontSize = (value: string | number) => {
+      const valueStr = value.toString()
+      const length = valueStr.length
+      
+      if (length <= 6) return 'text-3xl' // Até 6 caracteres: 1.000
+      if (length <= 9) return 'text-2xl' // 7-9 caracteres: 1.000.000
+      if (length <= 12) return 'text-xl' // 10-12 caracteres: 1.000.000.000
+      return 'text-lg' // Mais de 12 caracteres
+    }
+
     return (
       <div
         ref={ref}
         className={cn(
-          'rounded-2xl border-2 p-6 shadow-sm transition-all hover:shadow-md',
+          'rounded-2xl border-2 p-6 shadow-sm transition-all hover:shadow-md h-32 flex flex-col',
           variants[variant],
           className
         )}
         {...props}
       >
-        <div className="flex items-center justify-between">
-          <div className="flex-1">
-            <p className={`text-sm font-medium ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/80' : 'text-muted-foreground'}`}>
-              {title}
-            </p>
-            <p className={`text-3xl font-bold ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white' : 'text-foreground'}`}>
-              {value}
-            </p>
-            {secondaryValue && (
-              <p className={`text-sm mt-1 ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`}>
-                {secondaryValue}
+        <div className="flex items-start justify-between flex-1">
+          <div className="flex-1 flex flex-col justify-between h-full">
+            <div>
+              <p className={`text-sm font-medium ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/80' : 'text-muted-foreground'}`}>
+                {title}
               </p>
-            )}
-            {subtitle && (
-              <p className={`text-sm mt-1 ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`}>
-                {subtitle}
+              <p className={`${getValueFontSize(value)} font-bold mt-2 ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white' : 'text-foreground'}`}>
+                {value}
               </p>
-            )}
+            </div>
+            <div className="mt-auto">
+              {secondaryValue && (
+                <p className={`text-sm ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`}>
+                  {secondaryValue}
+                </p>
+              )}
+              {subtitle && (
+                <p className={`text-sm ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`}>
+                  {subtitle}
+                </p>
+              )}
+            </div>
           </div>
           {Icon && (
             <div className="ml-4 flex-shrink-0">

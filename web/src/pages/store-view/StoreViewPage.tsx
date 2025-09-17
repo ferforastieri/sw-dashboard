@@ -5,6 +5,7 @@ import { BarChart } from '@/components/ui/bar-chart'
 import { PaginatedTable } from '@/components/ui/paginated-table'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
+import { useNavigate } from 'react-router-dom'
 import { 
   PlusIcon, 
   ChatBubbleLeftRightIcon, 
@@ -14,6 +15,12 @@ import {
 
 export default function StoreViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
+  const navigate = useNavigate()
+
+  const handleCardClick = (cardType: string) => {
+    // Navega para página de detalhes baseada no tipo do card
+    navigate(`/detalhes/store/${cardType}`)
+  }
 
   // Mock data for metric cards
   const metricCards = [
@@ -205,15 +212,20 @@ export default function StoreViewPage() {
         {/* Left Side - Metric Cards */}
         <div className="xl:col-span-2 grid grid-cols-2 gap-3 lg:gap-4">
           {metricCards.map((card, index) => (
-            <MetricCard
+            <div
               key={index}
-              title={card.title}
-              value={card.value}
-              trend={card.trend}
-              subtitle={card.subtitle}
-              icon={card.icon}
-              variant={card.variant}
-            />
+              onClick={() => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-'))}
+              className="cursor-pointer hover:scale-105 transition-transform duration-200"
+            >
+              <MetricCard
+                title={card.title}
+                value={card.value}
+                trend={card.trend}
+                subtitle={card.subtitle}
+                icon={card.icon}
+                variant={card.variant}
+              />
+            </div>
           ))}
         </div>
         
@@ -239,6 +251,7 @@ export default function StoreViewPage() {
             data={tableData}
             pageSize={10}
             totalItems={42}
+            onRowClick={(row) => handleCardClick(row.id)}
           />
         </div>
       </div>

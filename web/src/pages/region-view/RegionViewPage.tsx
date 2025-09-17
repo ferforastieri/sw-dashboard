@@ -5,6 +5,7 @@ import { RegionalBarChart } from '@/components/ui/regional-bar-chart'
 import { PaginatedTable } from '@/components/ui/paginated-table'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
+import { useNavigate } from 'react-router-dom'
 import { 
   PlusIcon, 
   ChatBubbleLeftRightIcon, 
@@ -15,6 +16,12 @@ import {
 
 export default function RegionViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
+  const navigate = useNavigate()
+
+  const handleCardClick = (cardType: string) => {
+    // Navega para página de detalhes baseada no tipo do card
+    navigate(`/detalhes/region/${cardType}`)
+  }
 
   // Mock data for metric cards
   const metricCards = [
@@ -301,14 +308,19 @@ export default function RegionViewPage() {
       {/* Metric Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {metricCards.map((card, index) => (
-          <MetricCard
+          <div
             key={index}
-            title={card.title}
-            value={card.value}
-            trend={card.trend}
-            icon={card.icon}
-            variant={card.variant}
-          />
+            onClick={() => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-'))}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title={card.title}
+              value={card.value}
+              trend={card.trend}
+              icon={card.icon}
+              variant={card.variant}
+            />
+          </div>
         ))}
       </div>
       

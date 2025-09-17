@@ -9,6 +9,7 @@ import { OverviewPage } from './pages/overview'
 import { PrizeViewPage } from './pages/prize-view'
 import { RegionViewPage } from './pages/region-view'
 import { StoreViewPage } from './pages/store-view'
+import { PainterDetailPage } from './pages/painter-detail'
 import { SwProCoursesPage } from './pages/sw-pro-courses'
 
 export const router = createBrowserRouter([
@@ -85,6 +86,17 @@ export const router = createBrowserRouter([
         {
           index: true,
           element: <StoreViewPage />,
+        },
+    ],
+  },
+  {
+    path: '/detalhes/:origin/:id',
+    element: <SidebarLayout />,
+    errorElement: <ErrorPage />,
+    children: [
+        {
+          index: true,
+          element: <PainterDetailPage />,
         },
     ],
   },

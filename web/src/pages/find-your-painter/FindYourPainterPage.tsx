@@ -7,6 +7,7 @@ import {
   ProgressTable, 
   StatsGrid 
 } from '@/components/ui'
+import { useNavigate } from 'react-router-dom'
 import { 
   PlusIcon, 
   ChatBubbleLeftRightIcon, 
@@ -20,6 +21,12 @@ import {
 
 export function FindYourPainterPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
+  const navigate = useNavigate()
+
+  const handleCardClick = (cardType: string) => {
+    // Navega para página de detalhes baseada no tipo do card
+    navigate(`/detalhes/painter/${cardType}`)
+  }
 
   const handleFiltersChange = (filters: unknown) => {
     console.log('Filtros aplicados:', filters)
@@ -92,66 +99,106 @@ export function FindYourPainterPage() {
       <div className="space-y-6">
         {/* Primeira linha de cards - Azul claro */}
         <StatsGrid columns={4}>
-          <MetricCard
-            title="Pintores Inscritos"
-            value="9,2 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={PlusIcon}
-            variant="blue-light"
-          />
-          <MetricCard
-            title="Pintores com Nota"
-            value="1,6 mil"
-            trend={{ value: 7.6, label: 'sem nota', isPositive: true }}
-            icon={ChatBubbleLeftRightIcon}
-            variant="blue-light"
-          />
-          <MetricCard
-            title="Pintores com Contato"
-            value="15,7 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={SunIcon}
-            variant="blue"
-          />
-          <MetricCard
-            title="Clusterizados"
-            value="5,7 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={TrophyIcon}
-            variant="blue"
-          />
+          <div
+            onClick={() => handleCardClick('pintores-inscritos')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Pintores Inscritos"
+              value="9,2 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={PlusIcon}
+              variant="blue-light"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('pintores-com-nota')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Pintores com Nota"
+              value="1,6 mil"
+              trend={{ value: 7.6, label: 'sem nota', isPositive: true }}
+              icon={ChatBubbleLeftRightIcon}
+              variant="blue-light"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('pintores-com-contato')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Pintores com Contato"
+              value="15,7 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={SunIcon}
+              variant="blue"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('clusterizados')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Clusterizados"
+              value="5,7 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={TrophyIcon}
+              variant="blue"
+            />
+          </div>
         </StatsGrid>
 
         {/* Segunda linha de cards - Escuro */}
         <StatsGrid columns={4}>
-          <MetricCard
-            title="Com Foto de Perfil"
-            value="7,2 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={UserIcon}
-            variant="dark"
-          />
-          <MetricCard
-            title="Com fotos de trabalhos"
-            value="1,6 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={CameraIcon}
-            variant="dark"
-          />
-          <MetricCard
-            title="Com Todos os Curso"
-            value="2,7 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={AcademicCapIcon}
-            variant="dark"
-          />
-          <MetricCard
-            title="Pintores com Resgate"
-            value="1,2 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={GiftIcon}
-            variant="dark"
-          />
+          <div
+            onClick={() => handleCardClick('com-foto-perfil')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Com Foto de Perfil"
+              value="7,2 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={UserIcon}
+              variant="dark"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('com-fotos-trabalhos')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Com fotos de trabalhos"
+              value="1,6 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={CameraIcon}
+              variant="dark"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('com-todos-cursos')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Com Todos os Curso"
+              value="2,7 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={AcademicCapIcon}
+              variant="dark"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('pintores-com-resgate')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Pintores com Resgate"
+              value="1,2 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={GiftIcon}
+              variant="dark"
+            />
+          </div>
         </StatsGrid>
 
         {/* Gráfico de barras diário */}

@@ -2,6 +2,7 @@ import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { FilterBar } from '@/components/shared/filter-bar'
 import { PageHeader } from '@/components/shared/page-header'
 import { BarChart, DonutChart, MetricCard, StatsGrid, SummaryTable } from '@/components/ui'
+import { useNavigate } from 'react-router-dom'
 import { 
   PlusIcon, 
   ChatBubbleLeftRightIcon, 
@@ -12,9 +13,15 @@ import {
 
 export function OverviewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
+  const navigate = useNavigate()
 
   const handleFiltersChange = (filters: unknown) => {
     console.log('Filtros aplicados:', filters)
+  }
+
+  const handleCardClick = (cardType: string) => {
+    // Navega para página de detalhes baseada no tipo do card
+    navigate(`/detalhes/overview/${cardType}`)
   }
 
   const notesData = [
@@ -79,65 +86,105 @@ export function OverviewPage() {
 
       <div className="space-y-6">
         <StatsGrid columns={4}>
-          <MetricCard
-            title="Pintores Cadastrados"
-            value="52,2 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={PlusIcon}
-            variant="blue-light"
-          />
-          <MetricCard
-            title="Pintores Ativos"
-            value="31,6 mil"
-            trend={{ value: 20.6, label: 'mil Inativos', isPositive: true }}
-            icon={ChatBubbleLeftRightIcon}
-            variant="blue-light"
-          />
-          <MetricCard
-            title="Pontos Entregues"
-            value="215,7 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={Cog6ToothIcon}
-            variant="blue"
-          />
-          <MetricCard
-            title="Pontos utilizados"
-            value="215,7 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={TrophyIcon}
-            variant="blue"
-          />
+          <div
+            onClick={() => handleCardClick('pintores')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Pintores Cadastrados"
+              value="52,2 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={PlusIcon}
+              variant="blue-light"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('pintores-ativos')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Pintores Ativos"
+              value="31,6 mil"
+              trend={{ value: 20.6, label: 'mil Inativos', isPositive: true }}
+              icon={ChatBubbleLeftRightIcon}
+              variant="blue-light"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('pontos-entregues')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Pontos Entregues"
+              value="215,7 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={Cog6ToothIcon}
+              variant="blue"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('pontos-utilizados')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Pontos utilizados"
+              value="215,7 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={TrophyIcon}
+              variant="blue"
+            />
+          </div>
         </StatsGrid>
 
         <StatsGrid columns={4}>
-          <MetricCard
-            title="Enviaram Notas"
-            value="7,2 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={PlusIcon}
-            variant="dark"
-          />
-          <MetricCard
-            title="Completaram Curso"
-            value="3,6 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={DocumentTextIcon}
-            variant="dark"
-          />
-          <MetricCard
-            title="No Ache Seu Pintor"
-            value="2,7 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={Cog6ToothIcon}
-            variant="dark"
-          />
-          <MetricCard
-            title="Enviaram Vouchers"
-            value="1,2 mil"
-            trend={{ value: 1.0, label: 'mil', isPositive: true }}
-            icon={TrophyIcon}
-            variant="dark"
-          />
+          <div
+            onClick={() => handleCardClick('notas')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Enviaram Notas"
+              value="7,2 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={PlusIcon}
+              variant="dark"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('cursos')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Completaram Curso"
+              value="3,6 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={DocumentTextIcon}
+              variant="dark"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('ache-seu-pintor')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="No Ache Seu Pintor"
+              value="2,7 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={Cog6ToothIcon}
+              variant="dark"
+            />
+          </div>
+          <div
+            onClick={() => handleCardClick('vouchers')}
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          >
+            <MetricCard
+              title="Enviaram Vouchers"
+              value="1,2 mil"
+              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              icon={TrophyIcon}
+              variant="dark"
+            />
+          </div>
         </StatsGrid>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

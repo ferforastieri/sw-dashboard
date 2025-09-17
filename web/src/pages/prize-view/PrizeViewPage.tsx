@@ -6,6 +6,7 @@ import { BarChart } from '@/components/ui/bar-chart'
 import { PaginatedTable } from '@/components/ui/paginated-table'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
+import { useNavigate } from 'react-router-dom'
 import { 
   GiftIcon, 
   CurrencyDollarIcon, 
@@ -16,6 +17,12 @@ import {
 
 export default function PrizeViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
+  const navigate = useNavigate()
+
+  const handleCardClick = (cardType: string) => {
+    // Navega para página de detalhes baseada no tipo do card
+    navigate(`/detalhes/prize/${cardType}`)
+  }
 
   // Mock data for metric cards
   const metricCards = [
@@ -27,19 +34,19 @@ export default function PrizeViewPage() {
     },
     {
       title: 'Qtde. Produtos Resgatados',
-      value: '1.233.900',
+      value: '1.233.900.000',
       icon: ShoppingBagIcon,
       variant: 'pink' as const
     },
     {
       title: 'R$ Produtos Resgatados',
-      value: 'R$ 20.000',
+      value: 'R$ 2.500.000.000',
       icon: CurrencyDollarIcon,
       variant: 'pink' as const
     },
     {
       title: 'R$ Produtos Pontuados',
-      value: 'R$ 1.000.000',
+      value: 'R$ 15.000.000.000',
       icon: ChartBarIcon,
       variant: 'pink' as const
     },
@@ -234,15 +241,25 @@ export default function PrizeViewPage() {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-4">
-        {metricCards.map((card, index) => (
-          <MetricCard
-            key={index}
-            title={card.title}
-            value={card.value}
-            icon={card.icon}
-            variant={card.variant}
-          />
-        ))}
+        {metricCards.map((card, index) => {
+          // Cards rosa (pink) não são clicáveis
+          const isClickable = card.variant !== 'pink'
+          
+          return (
+            <div
+              key={index}
+              onClick={isClickable ? () => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-')) : undefined}
+              className={isClickable ? "cursor-pointer hover:scale-105 transition-transform duration-200" : ""}
+            >
+              <MetricCard
+                title={card.title}
+                value={card.value}
+                icon={card.icon}
+                variant={card.variant}
+              />
+            </div>
+          )
+        })}
       </div>
 
       {/* Table Section */}
