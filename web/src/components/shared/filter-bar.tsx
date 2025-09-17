@@ -5,6 +5,21 @@ import { cn } from '@/lib'
 interface FilterBarProps {
   onFiltersChange?: (filters: FilterState) => void
   className?: string
+  visibleFields?: {
+    region?: boolean
+    state?: boolean
+    city?: boolean
+    coordinator?: boolean
+    storeType?: boolean
+    store?: boolean
+    cluster?: boolean
+    dateRange?: boolean
+    paintersWithCourse?: boolean
+    inFindYourPainter?: boolean
+    sentNote?: boolean
+    redeemed?: boolean
+    activityLast30Days?: boolean
+  }
 }
 
 interface FilterState {
@@ -24,7 +39,25 @@ interface FilterState {
   activityLast30Days: boolean
 }
 
-export function FilterBar({ onFiltersChange, className }: FilterBarProps) {
+export function FilterBar({ 
+  onFiltersChange, 
+  className,
+  visibleFields = {
+    region: true,
+    state: true,
+    city: true,
+    coordinator: true,
+    storeType: true,
+    store: true,
+    cluster: true,
+    dateRange: true,
+    paintersWithCourse: true,
+    inFindYourPainter: true,
+    sentNote: true,
+    redeemed: true,
+    activityLast30Days: true,
+  }
+}: FilterBarProps) {
   const [filters, setFilters] = useState<FilterState>({
     region: '',
     state: '',
@@ -88,111 +121,69 @@ export function FilterBar({ onFiltersChange, className }: FilterBarProps) {
     { value: 'bronze', label: 'Bronze' },
   ]
 
+  const selectFields = [
+    { key: 'region', label: 'Região', options: regionOptions, visible: visibleFields.region },
+    { key: 'state', label: 'UF', options: stateOptions, visible: visibleFields.state },
+    { key: 'city', label: 'Cidade', options: cityOptions, visible: visibleFields.city },
+    { key: 'coordinator', label: 'Coordenador', options: coordinatorOptions, visible: visibleFields.coordinator },
+    { key: 'storeType', label: 'Tipo de Loja', options: storeTypeOptions, visible: visibleFields.storeType },
+    { key: 'store', label: 'Loja', options: storeOptions, visible: visibleFields.store },
+    { key: 'cluster', label: 'Cluster', options: clusterOptions, visible: visibleFields.cluster },
+  ].filter(field => field.visible)
+
+  const toggleFields = [
+    { key: 'paintersWithCourse', label: 'PINTORES COM CURSO', visible: visibleFields.paintersWithCourse },
+    { key: 'inFindYourPainter', label: 'NO ACHE SEU PINTOR', visible: visibleFields.inFindYourPainter },
+    { key: 'sentNote', label: 'ENVIOU NOTA', visible: visibleFields.sentNote },
+    { key: 'redeemed', label: 'RESGATOU', visible: visibleFields.redeemed },
+    { key: 'activityLast30Days', label: 'COM ATIVIDADE 30 DIAS', visible: visibleFields.activityLast30Days },
+  ].filter(field => field.visible)
+
   return (
     <div className={cn('bg-card border rounded-lg p-6 shadow-sm space-y-6', className)}>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
-        <Select
-          label="Região"
-          placeholder="Selecione..."
-          options={regionOptions}
-          value={filters.region}
-          onChange={(e) => handleFilterChange('region', e.target.value)}
-        />
+      {selectFields.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
+          {selectFields.map((field) => (
+            <Select
+              key={field.key}
+              label={field.label}
+              placeholder="Selecione..."
+              options={field.options}
+              value={filters[field.key as keyof FilterState] as string}
+              onChange={(e) => handleFilterChange(field.key as keyof FilterState, e.target.value)}
+            />
+          ))}
+        </div>
+      )}
 
-        <Select
-          label="UF"
-          placeholder="Selecione..."
-          options={stateOptions}
-          value={filters.state}
-          onChange={(e) => handleFilterChange('state', e.target.value)}
-        />
+      {visibleFields.dateRange && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <DatePicker
+            label="De:"
+            value={filters.startDate}
+            onChange={(e) => handleFilterChange('startDate', e.target.value)}
+          />
 
-        <Select
-          label="Cidade"
-          placeholder="Selecione..."
-          options={cityOptions}
-          value={filters.city}
-          onChange={(e) => handleFilterChange('city', e.target.value)}
-        />
+          <DatePicker
+            label="Até:"
+            value={filters.endDate}
+            onChange={(e) => handleFilterChange('endDate', e.target.value)}
+          />
+        </div>
+      )}
 
-        <Select
-          label="Coordenador"
-          placeholder="Selecione..."
-          options={coordinatorOptions}
-          value={filters.coordinator}
-          onChange={(e) => handleFilterChange('coordinator', e.target.value)}
-        />
-
-        <Select
-          label="Tipo de Loja"
-          placeholder="Selecione..."
-          options={storeTypeOptions}
-          value={filters.storeType}
-          onChange={(e) => handleFilterChange('storeType', e.target.value)}
-        />
-
-        <Select
-          label="Loja"
-          placeholder="Selecione..."
-          options={storeOptions}
-          value={filters.store}
-          onChange={(e) => handleFilterChange('store', e.target.value)}
-        />
-
-        <Select
-          label="Cluster"
-          placeholder="Selecione..."
-          options={clusterOptions}
-          value={filters.cluster}
-          onChange={(e) => handleFilterChange('cluster', e.target.value)}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <DatePicker
-          label="De:"
-          value={filters.startDate}
-          onChange={(e) => handleFilterChange('startDate', e.target.value)}
-        />
-
-        <DatePicker
-          label="Até:"
-          value={filters.endDate}
-          onChange={(e) => handleFilterChange('endDate', e.target.value)}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-        <Toggle
-          label="PINTORES COM CURSO"
-          checked={filters.paintersWithCourse}
-          onChange={(e) => handleFilterChange('paintersWithCourse', e.target.checked)}
-        />
-
-        <Toggle
-          label="NO ACHE SEU PINTOR"
-          checked={filters.inFindYourPainter}
-          onChange={(e) => handleFilterChange('inFindYourPainter', e.target.checked)}
-        />
-
-        <Toggle
-          label="ENVIOU NOTA"
-          checked={filters.sentNote}
-          onChange={(e) => handleFilterChange('sentNote', e.target.checked)}
-        />
-
-        <Toggle
-          label="RESGATOU"
-          checked={filters.redeemed}
-          onChange={(e) => handleFilterChange('redeemed', e.target.checked)}
-        />
-
-        <Toggle
-          label="COM ATIVIDADE 30 DIAS"
-          checked={filters.activityLast30Days}
-          onChange={(e) => handleFilterChange('activityLast30Days', e.target.checked)}
-        />
-      </div>
+      {toggleFields.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+          {toggleFields.map((field) => (
+            <Toggle
+              key={field.key}
+              label={field.label}
+              checked={filters[field.key as keyof FilterState] as boolean}
+              onChange={(e) => handleFilterChange(field.key as keyof FilterState, e.target.checked)}
+            />
+          ))}
+        </div>
+      )}
     </div>
   )
 }
