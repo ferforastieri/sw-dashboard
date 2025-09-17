@@ -18,9 +18,9 @@ export interface BarChartProps
 
 const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
   ({ className, title, data, maxValue = 25000, showLegend = true, colorScheme = 'blue-green', ...props }, ref) => {
-    const maxBarHeight = 100
-    const previousHeight = (data.previousPeriod / maxValue) * maxBarHeight
-    const selectedHeight = (data.selectedPeriod / maxValue) * maxBarHeight
+    const maxBarHeight = 120
+    const previousHeight = Math.min((data.previousPeriod / maxValue) * maxBarHeight, maxBarHeight)
+    const selectedHeight = Math.min((data.selectedPeriod / maxValue) * maxBarHeight, maxBarHeight)
 
     const colors = {
       'blue-green': {
@@ -48,45 +48,35 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
           {title}
         </h3>
         
-        <div className="space-y-4 h-full flex flex-col">
+        <div className="h-full flex flex-col">
           {/* Chart Area */}
-          <div className="relative h-28 flex items-end justify-center space-x-6 flex-shrink-0">
+          <div className="flex-1 flex items-end justify-between px-4 py-2">
             {/* Previous Period Bar */}
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center flex-1">
               <div
-                className={`w-10 ${currentColors.previous} rounded-t-lg transition-all duration-500 hover:opacity-80`}
-                style={{ height: `${previousHeight}px` }}
+                className={`w-12 ${currentColors.previous} rounded-t-lg transition-all duration-500 hover:opacity-80`}
+                style={{ height: `${Math.max(previousHeight, 8)}px` }}
               />
-              <span className="text-xs text-gray-600 dark:text-gray-300 mt-2 font-medium">
+              <span className="text-xs text-gray-600 dark:text-gray-300 mt-2 font-medium text-center">
                 {data.previousPeriod.toLocaleString()}
               </span>
             </div>
             
             {/* Selected Period Bar */}
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center flex-1">
               <div
-                className={`w-10 ${currentColors.selected} rounded-t-lg transition-all duration-500 hover:opacity-80`}
-                style={{ height: `${selectedHeight}px` }}
+                className={`w-12 ${currentColors.selected} rounded-t-lg transition-all duration-500 hover:opacity-80`}
+                style={{ height: `${Math.max(selectedHeight, 8)}px` }}
               />
-              <span className="text-xs text-gray-600 dark:text-gray-300 mt-2 font-medium">
+              <span className="text-xs text-gray-600 dark:text-gray-300 mt-2 font-medium text-center">
                 {data.selectedPeriod.toLocaleString()}
               </span>
             </div>
           </div>
 
-          {/* Y-axis labels */}
-          <div className="absolute left-2 top-6 h-28 flex flex-col justify-between text-xs text-gray-500 dark:text-gray-400">
-            <span>25k</span>
-            <span>20k</span>
-            <span>15k</span>
-            <span>10k</span>
-            <span>5k</span>
-            <span>0</span>
-          </div>
-
           {/* Legend */}
           {showLegend && (
-            <div className="flex flex-col items-center space-y-2 mt-4 flex-grow flex justify-center">
+            <div className="flex justify-center space-x-6 mt-4">
               <div className="flex items-center space-x-1">
                 <div className={`w-2 h-2 ${currentColors.previous} rounded flex-shrink-0`}></div>
                 <span className="text-xs text-gray-600 dark:text-gray-300">Período Anterior</span>

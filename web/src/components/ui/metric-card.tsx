@@ -13,7 +13,7 @@ export interface MetricCardProps
     label: string
     isPositive?: boolean
   }
-  variant?: 'default' | 'success' | 'warning' | 'danger' | 'blue' | 'blue-light' | 'dark'
+  variant?: 'default' | 'success' | 'warning' | 'danger' | 'blue' | 'blue-light' | 'dark' | 'pink'
 }
 
 const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
@@ -26,6 +26,7 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
       blue: 'border-sherwin-blue bg-gradient-to-br from-sherwin-blue to-sherwin-blue-light text-white dark:from-sherwin-blue dark:to-sherwin-blue-light',
       'blue-light': 'border-sherwin-blue-light bg-sherwin-blue-light/60 text-white dark:border-sherwin-blue-light dark:bg-sherwin-blue-light/40 dark:text-white',
       dark: 'border-sherwin-black bg-sherwin-black text-white dark:border-gray-600 dark:bg-gray-700',
+      pink: 'border-pink-200 bg-pink-50 dark:border-pink-800 dark:bg-pink-900/20',
     }
 
     return (
