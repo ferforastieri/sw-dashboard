@@ -1,6 +1,7 @@
 import { PageHeader } from '@/components/shared/page-header'
 import { FilterBar } from '@/components/shared/filter-bar'
-import { PaginatedTable } from '@/components/ui/paginated-table'
+import { PaginatedTable } from '@/components/ui'
+import { SkeletonPaginatedTable } from '@/components/loading'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useDetailTableData, useDetailColumns } from '@/api/detail'
@@ -85,21 +86,7 @@ export default function PainterDetailPage() {
   }
 
   // Loading state
-  if (tableLoading || columnsLoading) {
-    return (
-      <div className="space-y-6">
-        <PageHeader
-          title={`Dashboard > Detalhes`}
-          subtitle="Dados detalhados"
-          sidebarCollapsed={sidebarCollapsed}
-          onToggleSidebar={toggleSidebar}
-        />
-        <div className="flex items-center justify-center h-64">
-          <div className="text-lg text-gray-600">Carregando dados...</div>
-        </div>
-      </div>
-    )
-  }
+  const isLoading = tableLoading || columnsLoading
 
   // Use API data or fallback to mock data
   const columns = columnsData?.columns || getColumns()
@@ -138,13 +125,17 @@ export default function PainterDetailPage() {
       {/* Table Section */}
       <div className="space-y-4">
         <div className="overflow-x-auto">
-          <PaginatedTable
-            columns={columns}
-            data={tableDataArray}
-            pageSize={10}
-            totalItems={tableData?.totalItems || tableDataArray.length}
-            onRowClick={handleRowClick}
-          />
+          {isLoading ? (
+            <SkeletonPaginatedTable columns={5} rows={5} />
+          ) : (
+            <PaginatedTable
+              columns={columns}
+              data={tableDataArray}
+              pageSize={10}
+              totalItems={tableData?.totalItems || tableDataArray.length}
+              onRowClick={handleRowClick}
+            />
+          )}
         </div>
       </div>
     </div>

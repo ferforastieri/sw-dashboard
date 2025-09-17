@@ -1,8 +1,15 @@
 import { PageHeader } from '@/components/shared/page-header'
 import { FilterBar } from '@/components/shared/filter-bar'
-import { MetricCard } from '@/components/ui/metric-card'
-import { RegionalBarChart } from '@/components/ui/regional-bar-chart'
-import { PaginatedTable } from '@/components/ui/paginated-table'
+import { 
+  MetricCard, 
+  RegionalBarChart, 
+  PaginatedTable
+} from '@/components/ui'
+import { 
+  SkeletonMetricCard,
+  SkeletonRegionalBarChart,
+  SkeletonPaginatedTable
+} from '@/components/loading'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
 import { useNavigate } from 'react-router-dom'
@@ -30,21 +37,7 @@ export default function RegionViewPage() {
   }
 
   // Loading state
-  if (metricsLoading || chartsLoading || tableLoading) {
-    return (
-      <div className="space-y-6">
-        <PageHeader
-          title="Dashboard > Visão por Região"
-          subtitle="Análise e acompanhamento por região"
-          sidebarCollapsed={sidebarCollapsed}
-          onToggleSidebar={toggleSidebar}
-        />
-        <div className="flex items-center justify-center h-64">
-          <div className="text-lg text-gray-600">Carregando dados...</div>
-        </div>
-      </div>
-    )
-  }
+  const isLoading = metricsLoading || chartsLoading || tableLoading
 
   // Prepare metric cards from API data
   const metricCards = metricsData ? [
@@ -123,46 +116,72 @@ export default function RegionViewPage() {
       
       {/* Metric Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {metricCards.map((card, index) => (
-          <div
-            key={index}
-            onClick={() => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-'))}
-            className="cursor-pointer hover:scale-105 transition-transform duration-200"
-          >
-            <MetricCard
-              title={card.title}
-              value={card.value}
-              trend={card.trend}
-              icon={card.icon}
-              variant={card.variant}
-            />
-          </div>
-        ))}
+        {isLoading ? (
+          <>
+            <SkeletonMetricCard variant="blue" />
+            <SkeletonMetricCard variant="blue" />
+            <SkeletonMetricCard variant="blue" />
+            <SkeletonMetricCard variant="blue" />
+            <SkeletonMetricCard variant="dark" />
+            <SkeletonMetricCard variant="dark" />
+            <SkeletonMetricCard variant="dark" />
+            <SkeletonMetricCard variant="dark" />
+          </>
+        ) : (
+          metricCards.map((card, index) => (
+            <div
+              key={index}
+              onClick={() => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-'))}
+              className="cursor-pointer hover:scale-105 transition-transform duration-200"
+            >
+              <MetricCard
+                title={card.title}
+                value={card.value}
+                trend={card.trend}
+                icon={card.icon}
+                variant={card.variant}
+              />
+            </div>
+          ))
+        )}
       </div>
       
       {/* Regional Bar Charts */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {chartData.map((chart, index) => (
-          <RegionalBarChart
-            key={index}
-            title={chart.title}
-            data={chart.data}
-            maxValue={chart.title === 'R$ Vendido' ? 150000 : 25000}
-            yAxisLabels={chart.title === 'R$ Vendido' ? ['25k', '20k', '15k', '10k', '5k', '0'] : ['25k', '20k', '15k', '10k', '5k', '0']}
-          />
-        ))}
+        {isLoading ? (
+          <>
+            <SkeletonRegionalBarChart title="Pintores" />
+            <SkeletonRegionalBarChart title="R$ Vendido" />
+            <SkeletonRegionalBarChart title="Qtde Vendida" />
+            <SkeletonRegionalBarChart title="Pontos" />
+          </>
+        ) : (
+          chartData.map((chart, index) => (
+            <RegionalBarChart
+              key={index}
+              title={chart.title}
+              data={chart.data}
+              maxValue={chart.title === 'R$ Vendido' ? 150000 : 25000}
+              yAxisLabels={chart.title === 'R$ Vendido' ? ['25k', '20k', '15k', '10k', '5k', '0'] : ['25k', '20k', '15k', '10k', '5k', '0']}
+            />
+          ))
+        )}
       </div>
       
       {/* Paginated Data Table */}
-      <PaginatedTable
-        data={tableData?.data || []}
-        columns={columns}
-        pageSize={10}
-        totalItems={tableData?.totalItems || 0}
-        currentPage={1}
-        onPageChange={() => {}}
-        onPageSizeChange={() => {}}
-      />
+      {isLoading ? (
+        <SkeletonPaginatedTable columns={5} rows={5} />
+      ) : (
+        <PaginatedTable
+          data={tableData?.data || []}
+          columns={columns}
+          pageSize={10}
+          totalItems={tableData?.totalItems || 0}
+          currentPage={1}
+          onPageChange={() => {}}
+          onPageSizeChange={() => {}}
+        />
+      )}
     </div>
   )
 }
