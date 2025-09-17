@@ -1,0 +1,1 @@
+export { SwProCoursesPage } from './SwProCoursesPage'

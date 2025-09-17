@@ -66,18 +66,18 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
         </div>
         
         {/* Table Body */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           {data.map((item, index) => {
             const percentage = (item.value / tableMaxValue) * 100
             return (
               <div key={item.id} className="grid grid-cols-4 gap-4 items-center">
                 {/* Index */}
-                <div className="text-sm font-medium text-gray-600 dark:text-gray-300 text-center">
+                <div className="text-xs font-medium text-gray-600 dark:text-gray-300 text-center">
                   {index + 1}
                 </div>
                 
                 {/* Name */}
-                <div className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                <div className="text-xs font-medium text-gray-900 dark:text-gray-100 truncate">
                   {item.name}
                 </div>
                 
