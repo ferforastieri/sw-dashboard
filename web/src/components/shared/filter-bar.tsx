@@ -1,6 +1,15 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Select, Toggle, DatePicker } from '@/components/ui'
 import { cn } from '@/lib'
+import { 
+  useRegions, 
+  useCities, 
+  useCoordinators, 
+  useStores, 
+  useStoreTypes,
+  STATES,
+  CLUSTERS 
+} from '@/api/filters'
 
 interface FilterBarProps {
   onFiltersChange?: (filters: FilterState) => void
@@ -75,51 +84,93 @@ export function FilterBar({
     activityLast30Days: false,
   })
 
+  // API queries
+  const { data: regionsData } = useRegions()
+  const { data: citiesData } = useCities({ 
+    stateCode: filters.state || undefined,
+    regionId: filters.region || undefined 
+  })
+  const { data: coordinatorsData } = useCoordinators({ 
+    regionId: filters.region || undefined 
+  })
+  const { data: storesData } = useStores({ 
+    cityId: filters.city || undefined,
+    storeTypeId: filters.storeType || undefined,
+    coordinatorId: filters.coordinator || undefined 
+  })
+  const { data: storeTypesData } = useStoreTypes()
+
   const handleFilterChange = (key: keyof FilterState, value: string | boolean) => {
     const newFilters = { ...filters, [key]: value }
+    
+    // Reset dependent filters when parent changes
+    if (key === 'region') {
+      newFilters.city = ''
+      newFilters.coordinator = ''
+      newFilters.store = ''
+    }
+    if (key === 'state') {
+      newFilters.city = ''
+      newFilters.store = ''
+    }
+    if (key === 'city' || key === 'storeType' || key === 'coordinator') {
+      newFilters.store = ''
+    }
+    
     setFilters(newFilters)
     onFiltersChange?.(newFilters)
   }
 
-  const regionOptions = [
-    { value: 'SP1', label: 'SP1' },
-    { value: 'SP2', label: 'SP2' },
-    { value: 'RJ', label: 'RJ' },
-  ]
+  // Transform API data to select options
+  const regionOptions = useMemo(() => 
+    regionsData?.items.map(region => ({ 
+      value: region.id, 
+      label: region.name 
+    })) || [], 
+    [regionsData]
+  )
 
-  const stateOptions = [
-    { value: 'SP', label: 'SP' },
-    { value: 'RJ', label: 'RJ' },
-    { value: 'MG', label: 'MG' },
-  ]
+  const stateOptions = STATES.map(state => ({ 
+    value: state.value, 
+    label: state.label 
+  }))
 
-  const cityOptions = [
-    { value: 'taboao-da-serra', label: 'Taboão da Serra' },
-    { value: 'sao-paulo', label: 'São Paulo' },
-    { value: 'rio-de-janeiro', label: 'Rio de Janeiro' },
-  ]
+  const cityOptions = useMemo(() => 
+    citiesData?.items.map(city => ({ 
+      value: city.id, 
+      label: city.name 
+    })) || [], 
+    [citiesData]
+  )
 
-  const coordinatorOptions = [
-    { value: 'joao-silva', label: 'João da Silva' },
-    { value: 'maria-santos', label: 'Maria Santos' },
-  ]
+  const coordinatorOptions = useMemo(() => 
+    coordinatorsData?.items.map(coordinator => ({ 
+      value: coordinator.id, 
+      label: coordinator.name 
+    })) || [], 
+    [coordinatorsData]
+  )
 
-  const storeTypeOptions = [
-    { value: 'revenda-master', label: 'Revenda Master' },
-    { value: 'revenda-plus', label: 'Revenda Plus' },
-    { value: 'loja-propria', label: 'Loja Própria' },
-  ]
+  const storeTypeOptions = useMemo(() => 
+    storeTypesData?.items.map(storeType => ({ 
+      value: storeType.id, 
+      label: storeType.name 
+    })) || [], 
+    [storeTypesData]
+  )
 
-  const storeOptions = [
-    { value: 'loja-cassol-fortaleza-centro', label: 'Loja Cassol - Fortaleza - Centro' },
-    { value: 'loja-tintas-mc', label: 'Loja Tintas MC' },
-  ]
+  const storeOptions = useMemo(() => 
+    storesData?.items.map(store => ({ 
+      value: store.id, 
+      label: store.name 
+    })) || [], 
+    [storesData]
+  )
 
-  const clusterOptions = [
-    { value: 'ouro', label: 'Ouro' },
-    { value: 'prata', label: 'Prata' },
-    { value: 'bronze', label: 'Bronze' },
-  ]
+  const clusterOptions = CLUSTERS.map(cluster => ({ 
+    value: cluster.value, 
+    label: cluster.label 
+  }))
 
   const selectFields = [
     { key: 'region', label: 'Região', options: regionOptions, visible: visibleFields.region },
