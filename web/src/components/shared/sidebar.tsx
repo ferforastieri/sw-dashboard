@@ -12,7 +12,8 @@ import {
   KeyIcon,
 } from '@heroicons/react/24/outline'
 import { Fragment, useRef, useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 import { ThemeToggle } from '@/components/theme'
 import { Avatar } from '@/components/ui/avatar'
@@ -42,6 +43,7 @@ export function Sidebar({
   collapsed = false,
 }: SidebarProps) {
   const location = useLocation()
+  const navigate = useNavigate()
   const sidebarRef = useRef<HTMLDivElement>(null)
   const [touchStart, setTouchStart] = useState<number>(0)
   const [touchEnd, setTouchEnd] = useState<number>(0)
@@ -74,8 +76,12 @@ export function Sidebar({
   }
 
   const handleLogout = () => {
-    console.log('Logout clicked')
     setUserMenuOpen(false)
+    toast.success('Até mais!', {
+      description: 'Você foi desconectado com sucesso',
+      duration: 3000,
+    })
+    navigate('/login')
   }
 
   const handleChangePassword = () => {
@@ -85,9 +91,16 @@ export function Sidebar({
 
   // Fechar dropdown quando clicar fora
   useEffect(() => {
-    const handleClickOutside = () => {
+    const handleClickOutside = (event: MouseEvent) => {
       if (userMenuOpen) {
-        setUserMenuOpen(false)
+        const target = event.target as Element
+        const dropdown = document.querySelector('[data-user-dropdown]')
+        const button = document.querySelector('[data-user-button]')
+        
+        // Verifica se o clique foi fora do dropdown e do botão
+        if (dropdown && !dropdown.contains(target) && button && !button.contains(target)) {
+          setUserMenuOpen(false)
+        }
       }
     }
 
@@ -216,7 +229,11 @@ export function Sidebar({
                     
                     {/* Seção do usuário */}
                     <div className="border-t border-white/20 dark:border-gray-600 pt-4 pb-4 px-6">
-                      <div className="flex items-center space-x-3 group relative">
+                      <button 
+                        data-user-button
+                        onClick={handleUserMenuToggle}
+                        className="w-full flex items-center space-x-3 group relative cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors text-left"
+                      >
                         <Avatar 
                           size="sm" 
                           fallback="Admin" 
@@ -228,17 +245,14 @@ export function Sidebar({
                             <p className="text-xs text-white/60">admin@sw.com</p>
                           </div>
                         )}
-                        <button 
-                          onClick={handleUserMenuToggle}
-                          className="text-white/60 hover:text-white transition-colors"
-                        >
+                        <div className="text-white/60 group-hover:text-white transition-colors">
                           <ChevronDownIcon className="h-4 w-4" />
-                        </button>
-                      </div>
+                        </div>
+                      </button>
                       
                       {/* Dropdown do usuário */}
                       {userMenuOpen && (
-                        <div className="absolute bottom-16 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
+                        <div data-user-dropdown className="absolute bottom-16 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
                           <button
                             onClick={handleChangePassword}
                             className="flex items-center space-x-3 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
@@ -325,7 +339,11 @@ export function Sidebar({
             
             {/* Seção do usuário */}
             <div className="border-t border-white/20 dark:border-gray-600 pt-4 pb-4 px-6">
-              <div className="flex items-center space-x-3 group relative">
+              <button 
+                data-user-button
+                onClick={handleUserMenuToggle}
+                className="w-full flex items-center space-x-3 group relative cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors text-left"
+              >
                 <Avatar 
                   size="sm" 
                   fallback="Admin" 
@@ -337,17 +355,14 @@ export function Sidebar({
                     <p className="text-xs text-white/60">admin@sw.com</p>
                   </div>
                 )}
-                <button 
-                  onClick={handleUserMenuToggle}
-                  className="text-white/60 hover:text-white transition-colors"
-                >
+                <div className="text-white/60 group-hover:text-white transition-colors">
                   <ChevronDownIcon className="h-4 w-4" />
-                </button>
-              </div>
+                </div>
+              </button>
               
               {/* Dropdown do usuário */}
               {userMenuOpen && (
-                <div className="absolute bottom-16 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
+                <div data-user-dropdown className="absolute bottom-16 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
                   <button
                     onClick={handleChangePassword}
                     className="flex items-center space-x-3 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
