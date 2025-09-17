@@ -3,7 +3,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import { SidebarLayout } from './components/layout/sidebar-layout'
 import { Error as ErrorPage } from './components/shared/error'
 import { NotFound } from './components/shared/not-found'
-import { LoginPage } from './pages/auth'
+import { LoginPage, ForgotPasswordPage } from './pages/auth'
 import { FindYourPainterPage } from './pages/find-your-painter'
 import { OverviewPage } from './pages/overview'
 import { PrizeViewPage } from './pages/prize-view'
@@ -21,6 +21,11 @@ export const router = createBrowserRouter([
   {
     path: '/login',
     element: <LoginPage />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: '/esqueci-a-senha',
+    element: <ForgotPasswordPage />,
     errorElement: <ErrorPage />,
   },
   {

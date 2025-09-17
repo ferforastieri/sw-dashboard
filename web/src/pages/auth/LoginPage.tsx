@@ -11,26 +11,53 @@ import { ThemeToggle } from '@/components/theme'
 import { Button, Checkbox, Input } from '@/components/ui'
 import { formatAndValidateCPF } from '@/utils'
 import { useToast } from '@/contexts/toast-context'
+import { useLogin } from '@/api/auth'
 
 export function LoginPage() {
   const navigate = useNavigate()
   const { showToast } = useToast()
   const [showPassword, setShowPassword] = useState(false)
-  const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
     cpf: '',
     password: '',
   })
 
+  const loginMutation = useLogin({
+    onSuccess: (data) => {
+      showToast('success', 'Login realizado!', 'Bem-vindo de volta!')
+      // Salvar token no localStorage
+      if (data.data?.token) {
+        localStorage.setItem('token', data.data.token)
+        localStorage.setItem('refreshToken', data.data.refreshToken)
+        localStorage.setItem('user', JSON.stringify(data.data.user))
+      }
+      navigate('/visao-geral')
+    },
+    onError: (error) => {
+      showToast('error', 'Erro no login', error.message || 'Credenciais inválidas')
+    },
+  })
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setLoading(true)
+    
+    // Validação básica
+    if (!formData.cpf || !formData.password) {
+      showToast('error', 'Campos obrigatórios', 'Por favor, preencha todos os campos')
+      return
+    }
 
+    // Validar CPF antes de enviar
+    const cleanCPF = formData.cpf.replace(/\D/g, '')
+    if (cleanCPF.length !== 11) {
+      showToast('error', 'CPF inválido', 'Por favor, verifique o CPF digitado')
+      return
+    }
 
-    await new Promise((resolve) => setTimeout(resolve, 2000))
-
-
-    navigate('/visao-geral')
+    loginMutation.mutate({
+      cpf: formData.cpf,
+      password: formData.password,
+    })
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -137,7 +164,7 @@ export function LoginPage() {
                 className="text-white/80 dark:text-gray-300"
               />
               <Link
-                to="/forgot-password"
+                to="/esqueci-a-senha"
                 className="text-white hover:text-white/80 dark:text-gray-300 dark:hover:text-gray-100 transition-colors"
               >
                 Esqueci minha senha
@@ -148,10 +175,10 @@ export function LoginPage() {
               type="submit"
               variant="outline"
               size="lg"
-              loading={loading}
+              loading={loginMutation.isPending}
               className="w-full bg-white border-sherwin-blue text-sherwin-blue hover:bg-sherwin-blue hover:text-white"
             >
-              {loading ? 'Entrando...' : 'Entrar'}
+              {loginMutation.isPending ? 'Entrando...' : 'Entrar'}
             </Button>
           </form>
 
