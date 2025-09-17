@@ -1,9 +1,10 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter } from 'react-router-dom'
 
-import { SidebarLayout } from './components/layout/sidebar-layout';
-import { Error as ErrorPage } from './components/shared/error';
-import { NotFound } from './components/shared/not-found';
-import { LoginPage } from './pages/auth';
+import { SidebarLayout } from './components/layout/sidebar-layout'
+import { Error as ErrorPage } from './components/shared/error'
+import { NotFound } from './components/shared/not-found'
+import { LoginPage } from './pages/auth'
+import { ProPainterClubPage } from './pages/pro-painter-club'
 
 export const router = createBrowserRouter([
   {
@@ -23,7 +24,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <div className="p-6"><h1 className="text-2xl font-bold">Dashboard em breve...</h1></div>,
+        element: <ProPainterClubPage />,
       },
     ],
   },
@@ -31,4 +32,4 @@ export const router = createBrowserRouter([
     path: '*',
     element: <NotFound />,
   },
-]);
+])

@@ -1,4 +1,4 @@
-import { Search, Home, ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Home, Search } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 export function NotFound() {
@@ -17,9 +17,7 @@ export function NotFound() {
       <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-8 text-center">
         <div className="mb-6">
           <Search className="w-16 h-16 text-blue-500 mx-auto mb-4" />
-          <h1 className="text-6xl font-bold text-gray-900 mb-2">
-            404
-          </h1>
+          <h1 className="text-6xl font-bold text-gray-900 mb-2">404</h1>
           <h2 className="text-xl font-semibold text-gray-700 mb-2">
             Página não encontrada
           </h2>
@@ -27,7 +25,7 @@ export function NotFound() {
             A página que você está procurando não existe ou foi movida.
           </p>
         </div>
-        
+
         <div className="space-y-3">
           <button
             onClick={handleGoHome}
@@ -36,7 +34,7 @@ export function NotFound() {
             <Home className="w-4 h-4" />
             Ir para o Início
           </button>
-          
+
           <button
             onClick={handleGoBack}
             className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors flex items-center justify-center gap-2"
@@ -45,7 +43,7 @@ export function NotFound() {
             Voltar
           </button>
         </div>
-        
+
         <div className="mt-6 text-xs text-gray-400">
           Verifique se o endereço foi digitado corretamente.
         </div>

@@ -16,18 +16,18 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
       sm: {
         container: 'w-8 h-4',
         thumb: 'w-3 h-3',
-        translate: 'translate-x-4'
+        translate: 'translate-x-4',
       },
       md: {
         container: 'w-11 h-6',
         thumb: 'w-5 h-5',
-        translate: 'translate-x-5'
+        translate: 'translate-x-5',
       },
       lg: {
         container: 'w-14 h-7',
         thumb: 'w-6 h-6',
-        translate: 'translate-x-7'
-      }
+        translate: 'translate-x-7',
+      },
     }
 
     const sizeConfig = sizes[size]
@@ -56,7 +56,9 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
             )}
             onClick={() => {
               if (toggleId && !props.disabled) {
-                const input = document.getElementById(toggleId) as HTMLInputElement
+                const input = document.getElementById(
+                  toggleId
+                ) as HTMLInputElement
                 if (input) {
                   input.click()
                 }
@@ -73,7 +75,7 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
             />
           </div>
         </div>
-        
+
         {(label || description) && (
           <div className="flex-1 min-w-0">
             {label && (
@@ -89,10 +91,12 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
               </label>
             )}
             {description && (
-              <p className={cn(
-                'text-sm text-gray-500 dark:text-gray-400 mt-1',
-                props.disabled && 'opacity-50'
-              )}>
+              <p
+                className={cn(
+                  'text-sm text-gray-500 dark:text-gray-400 mt-1',
+                  props.disabled && 'opacity-50'
+                )}
+              >
                 {description}
               </p>
             )}

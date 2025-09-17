@@ -1,10 +1,14 @@
+import {
+  EyeIcon,
+  EyeSlashIcon,
+  LockClosedIcon,
+  UserIcon,
+} from '@heroicons/react/24/outline'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { EyeIcon, EyeSlashIcon, UserIcon, LockClosedIcon } from '@heroicons/react/24/outline'
-
-import { Button, Input, Checkbox } from '@/components/ui'
-import { ThemeToggle } from '@/components/theme'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
+import { ThemeToggle } from '@/components/theme'
+import { Button, Checkbox, Input } from '@/components/ui'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -12,34 +16,44 @@ export function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
     email: '',
-    password: ''
+    password: '',
   })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
-    
+
     // Simula o tempo de carregamento do login
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+
     // Redireciona para o dashboard sempre, independente dos dados
     navigate('/dashboard')
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     }))
   }
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 relative">
       {}
-      <div className="absolute inset-0 dark:hidden" style={{ background: 'linear-gradient(135deg, #003C82 0%, #002a5c 100%)' }}></div>
-      
+      <div
+        className="absolute inset-0 dark:hidden"
+        style={{
+          background: 'linear-gradient(135deg, #003C82 0%, #002a5c 100%)',
+        }}
+      ></div>
+
       {}
-      <div className="absolute inset-0 hidden dark:block" style={{ background: 'linear-gradient(135deg, #001a3d 0%, #003C82 100%)' }}></div>
+      <div
+        className="absolute inset-0 hidden dark:block"
+        style={{
+          background: 'linear-gradient(135deg, #001a3d 0%, #003C82 100%)',
+        }}
+      ></div>
       {}
       <div className="absolute top-4 right-4 z-10">
         <ThemeToggle />
@@ -47,14 +61,14 @@ export function LoginPage() {
 
       {}
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
-      
+
       <div className="w-full max-w-md relative z-10">
         {}
         <div className="text-center mb-8">
           <div className="inline-block mb-6">
-            <img 
-              src={logoSwDark} 
-              alt="Sherwin Williams PRO" 
+            <img
+              src={logoSwDark}
+              alt="Sherwin Williams PRO"
               className="h-24 w-auto mx-auto"
             />
           </div>

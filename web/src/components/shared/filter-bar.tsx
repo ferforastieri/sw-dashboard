@@ -1,15 +1,15 @@
-import { useState, useMemo } from 'react'
-import { Select, Toggle, DatePicker } from '@/components/ui'
-import { cn } from '@/lib'
-import { 
-  useRegions, 
-  useCities, 
-  useCoordinators, 
-  useStores, 
-  useStoreTypes,
+import { useMemo, useState } from 'react'
+import {
+  CLUSTERS,
   STATES,
-  CLUSTERS 
+  useCities,
+  useCoordinators,
+  useRegions,
+  useStores,
+  useStoreTypes,
 } from '@/api/filters'
+import { DatePicker, Select, Toggle } from '@/components/ui'
+import { cn } from '@/lib'
 
 interface FilterBarProps {
   onFiltersChange?: (filters: FilterState) => void
@@ -48,8 +48,8 @@ interface FilterState {
   activityLast30Days: boolean
 }
 
-export function FilterBar({ 
-  onFiltersChange, 
+export function FilterBar({
+  onFiltersChange,
   className,
   visibleFields = {
     region: true,
@@ -65,7 +65,7 @@ export function FilterBar({
     sentNote: true,
     redeemed: true,
     activityLast30Days: true,
-  }
+  },
 }: FilterBarProps) {
   const [filters, setFilters] = useState<FilterState>({
     region: '',
@@ -86,23 +86,26 @@ export function FilterBar({
 
   // API queries
   const { data: regionsData } = useRegions()
-  const { data: citiesData } = useCities({ 
+  const { data: citiesData } = useCities({
     stateCode: filters.state || undefined,
-    regionId: filters.region || undefined 
+    regionId: filters.region || undefined,
   })
-  const { data: coordinatorsData } = useCoordinators({ 
-    regionId: filters.region || undefined 
+  const { data: coordinatorsData } = useCoordinators({
+    regionId: filters.region || undefined,
   })
-  const { data: storesData } = useStores({ 
+  const { data: storesData } = useStores({
     cityId: filters.city || undefined,
     storeTypeId: filters.storeType || undefined,
-    coordinatorId: filters.coordinator || undefined 
+    coordinatorId: filters.coordinator || undefined,
   })
   const { data: storeTypesData } = useStoreTypes()
 
-  const handleFilterChange = (key: keyof FilterState, value: string | boolean) => {
+  const handleFilterChange = (
+    key: keyof FilterState,
+    value: string | boolean
+  ) => {
     const newFilters = { ...filters, [key]: value }
-    
+
     // Reset dependent filters when parent changes
     if (key === 'region') {
       newFilters.city = ''
@@ -116,82 +119,139 @@ export function FilterBar({
     if (key === 'city' || key === 'storeType' || key === 'coordinator') {
       newFilters.store = ''
     }
-    
+
     setFilters(newFilters)
     onFiltersChange?.(newFilters)
   }
 
   // Transform API data to select options
-  const regionOptions = useMemo(() => 
-    regionsData?.items.map(region => ({ 
-      value: region.id, 
-      label: region.name 
-    })) || [], 
+  const regionOptions = useMemo(
+    () =>
+      regionsData?.items.map((region) => ({
+        value: region.id,
+        label: region.name,
+      })) || [],
     [regionsData]
   )
 
-  const stateOptions = STATES.map(state => ({ 
-    value: state.value, 
-    label: state.label 
+  const stateOptions = STATES.map((state) => ({
+    value: state.value,
+    label: state.label,
   }))
 
-  const cityOptions = useMemo(() => 
-    citiesData?.items.map(city => ({ 
-      value: city.id, 
-      label: city.name 
-    })) || [], 
+  const cityOptions = useMemo(
+    () =>
+      citiesData?.items.map((city) => ({
+        value: city.id,
+        label: city.name,
+      })) || [],
     [citiesData]
   )
 
-  const coordinatorOptions = useMemo(() => 
-    coordinatorsData?.items.map(coordinator => ({ 
-      value: coordinator.id, 
-      label: coordinator.name 
-    })) || [], 
+  const coordinatorOptions = useMemo(
+    () =>
+      coordinatorsData?.items.map((coordinator) => ({
+        value: coordinator.id,
+        label: coordinator.name,
+      })) || [],
     [coordinatorsData]
   )
 
-  const storeTypeOptions = useMemo(() => 
-    storeTypesData?.items.map(storeType => ({ 
-      value: storeType.id, 
-      label: storeType.name 
-    })) || [], 
+  const storeTypeOptions = useMemo(
+    () =>
+      storeTypesData?.items.map((storeType) => ({
+        value: storeType.id,
+        label: storeType.name,
+      })) || [],
     [storeTypesData]
   )
 
-  const storeOptions = useMemo(() => 
-    storesData?.items.map(store => ({ 
-      value: store.id, 
-      label: store.name 
-    })) || [], 
+  const storeOptions = useMemo(
+    () =>
+      storesData?.items.map((store) => ({
+        value: store.id,
+        label: store.name,
+      })) || [],
     [storesData]
   )
 
-  const clusterOptions = CLUSTERS.map(cluster => ({ 
-    value: cluster.value, 
-    label: cluster.label 
+  const clusterOptions = CLUSTERS.map((cluster) => ({
+    value: cluster.value,
+    label: cluster.label,
   }))
 
   const selectFields = [
-    { key: 'region', label: 'Região', options: regionOptions, visible: visibleFields.region },
-    { key: 'state', label: 'UF', options: stateOptions, visible: visibleFields.state },
-    { key: 'city', label: 'Cidade', options: cityOptions, visible: visibleFields.city },
-    { key: 'coordinator', label: 'Coordenador', options: coordinatorOptions, visible: visibleFields.coordinator },
-    { key: 'storeType', label: 'Tipo de Loja', options: storeTypeOptions, visible: visibleFields.storeType },
-    { key: 'store', label: 'Loja', options: storeOptions, visible: visibleFields.store },
-    { key: 'cluster', label: 'Cluster', options: clusterOptions, visible: visibleFields.cluster },
-  ].filter(field => field.visible)
+    {
+      key: 'region',
+      label: 'Região',
+      options: regionOptions,
+      visible: visibleFields.region,
+    },
+    {
+      key: 'state',
+      label: 'UF',
+      options: stateOptions,
+      visible: visibleFields.state,
+    },
+    {
+      key: 'city',
+      label: 'Cidade',
+      options: cityOptions,
+      visible: visibleFields.city,
+    },
+    {
+      key: 'coordinator',
+      label: 'Coordenador',
+      options: coordinatorOptions,
+      visible: visibleFields.coordinator,
+    },
+    {
+      key: 'storeType',
+      label: 'Tipo de Loja',
+      options: storeTypeOptions,
+      visible: visibleFields.storeType,
+    },
+    {
+      key: 'store',
+      label: 'Loja',
+      options: storeOptions,
+      visible: visibleFields.store,
+    },
+    {
+      key: 'cluster',
+      label: 'Cluster',
+      options: clusterOptions,
+      visible: visibleFields.cluster,
+    },
+  ].filter((field) => field.visible)
 
   const toggleFields = [
-    { key: 'paintersWithCourse', label: 'PINTORES COM CURSO', visible: visibleFields.paintersWithCourse },
-    { key: 'inFindYourPainter', label: 'NO ACHE SEU PINTOR', visible: visibleFields.inFindYourPainter },
+    {
+      key: 'paintersWithCourse',
+      label: 'PINTORES COM CURSO',
+      visible: visibleFields.paintersWithCourse,
+    },
+    {
+      key: 'inFindYourPainter',
+      label: 'NO ACHE SEU PINTOR',
+      visible: visibleFields.inFindYourPainter,
+    },
     { key: 'sentNote', label: 'ENVIOU NOTA', visible: visibleFields.sentNote },
     { key: 'redeemed', label: 'RESGATOU', visible: visibleFields.redeemed },
-    { key: 'activityLast30Days', label: 'COM ATIVIDADE 30 DIAS', visible: visibleFields.activityLast30Days },
-  ].filter(field => field.visible)
+    {
+      key: 'activityLast30Days',
+      label: 'COM ATIVIDADE 30 DIAS',
+      visible: visibleFields.activityLast30Days,
+    },
+  ].filter((field) => field.visible)
 
   return (
-    <div className={cn('bg-card border rounded-lg p-6 shadow-sm space-y-6', className)}>
+    <div
+      className={cn(
+        'bg-card border rounded-lg p-6 shadow-sm space-y-6',
+        className
+      )}
+    >
       {selectFields.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
           {selectFields.map((field) => (
@@ -201,7 +261,12 @@ export function FilterBar({
               placeholder="Selecione..."
               options={field.options}
               value={filters[field.key as keyof FilterState] as string}
-              onChange={(e) => handleFilterChange(field.key as keyof FilterState, e.target.value)}
+              onChange={(e) =>
+                handleFilterChange(
+                  field.key as keyof FilterState,
+                  e.target.value
+                )
+              }
             />
           ))}
         </div>
@@ -230,7 +295,12 @@ export function FilterBar({
               key={field.key}
               label={field.label}
               checked={filters[field.key as keyof FilterState] as boolean}
-              onChange={(e) => handleFilterChange(field.key as keyof FilterState, e.target.checked)}
+              onChange={(e) =>
+                handleFilterChange(
+                  field.key as keyof FilterState,
+                  e.target.checked
+                )
+              }
             />
           ))}
         </div>

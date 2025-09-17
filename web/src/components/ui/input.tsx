@@ -10,7 +10,10 @@ export interface InputProps
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type, label, error, leftIcon, rightIcon, id, ...props }, ref) => {
+  (
+    { className, type, label, error, leftIcon, rightIcon, id, ...props },
+    ref
+  ) => {
     const inputId = id || label?.toLowerCase().replace(/\s+/g, '-')
 
     return (

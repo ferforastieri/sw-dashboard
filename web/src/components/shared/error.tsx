@@ -5,9 +5,9 @@ interface ErrorProps {
   onRetry?: () => void
 }
 
-export function Error({ 
+export function Error({
   message = 'Ops! Algo deu errado. Tente novamente mais tarde.',
-  onRetry
+  onRetry,
 }: ErrorProps) {
   const handleGoHome = () => {
     window.location.href = '/'
@@ -29,11 +29,9 @@ export function Error({
           <h1 className="text-2xl font-bold text-gray-900 mb-2">
             Erro no Sistema
           </h1>
-          <p className="text-gray-600 text-sm">
-            {message}
-          </p>
+          <p className="text-gray-600 text-sm">{message}</p>
         </div>
-        
+
         <div className="space-y-3">
           <button
             onClick={handleRetry}
@@ -42,7 +40,7 @@ export function Error({
             <RefreshCw className="w-4 h-4" />
             Tentar Novamente
           </button>
-          
+
           <button
             onClick={handleGoHome}
             className="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors flex items-center justify-center gap-2"
@@ -51,7 +49,7 @@ export function Error({
             Voltar ao Início
           </button>
         </div>
-        
+
         <div className="mt-6 text-xs text-gray-400">
           Se o problema persistir, entre em contato com o suporte.
         </div>
