@@ -248,7 +248,7 @@ export function FilterBar({
   return (
     <div
       className={cn(
-        'bg-card border rounded-lg p-6 shadow-sm space-y-6',
+        'bg-card border rounded-2xl p-6 shadow-sm space-y-6',
         className
       )}
     >
