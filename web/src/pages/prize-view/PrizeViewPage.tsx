@@ -208,9 +208,9 @@ export default function PrizeViewPage() {
       <FilterBar />
 
       {/* Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 lg:gap-6">
         {/* Main Bar Chart */}
-        <div className="lg:col-span-2">
+        <div className="xl:col-span-2">
           <DailyBarChart
             title="R$ Resgatado x Mês"
             data={monthlyRedemptionData}
@@ -219,7 +219,7 @@ export default function PrizeViewPage() {
         </div>
 
         {/* Comparison Charts */}
-        <div className="lg:col-span-3 grid grid-cols-3 gap-2">
+        <div className="xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-2">
           {comparisonCharts.map((chart, index) => (
             <BarChart
               key={index}
@@ -233,7 +233,7 @@ export default function PrizeViewPage() {
       </div>
 
       {/* Metric Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-4">
         {metricCards.map((card, index) => (
           <MetricCard
             key={index}
@@ -250,12 +250,14 @@ export default function PrizeViewPage() {
         <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
           Loja / Revenda
         </h2>
-        <PaginatedTable
-          columns={columns}
-          data={tableData}
-          pageSize={10}
-          totalItems={42}
-        />
+        <div className="overflow-x-auto">
+          <PaginatedTable
+            columns={columns}
+            data={tableData}
+            pageSize={10}
+            totalItems={42}
+          />
+        </div>
       </div>
     </div>
   )
