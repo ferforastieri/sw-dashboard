@@ -8,6 +8,7 @@ import {
   StatsGrid 
 } from '@/components/ui'
 import { useNavigate } from 'react-router-dom'
+import { useCourseMetrics, useCourseCharts } from '@/api/courses'
 import { 
   PlusIcon, 
   ChatBubbleLeftRightIcon, 
@@ -23,8 +24,12 @@ export function SwProCoursesPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
+  // Fetch data from APIs
+  const { data: metricsData, isLoading: metricsLoading } = useCourseMetrics()
+  const { data: chartsData, isLoading: chartsLoading } = useCourseCharts()
+
   const handleCardClick = (cardType: string) => {
-    // Navega para página de detalhes baseada no tipo do card
+    // Navigate to details page based on card type
     navigate(`/detalhes/courses/${cardType}`)
   }
 
@@ -32,34 +37,27 @@ export function SwProCoursesPage() {
     console.log('Filtros aplicados:', filters)
   }
 
-  // Dados para o gráfico de barras diário (conforme a imagem)
-  const dailyBarChartData = [
-    { date: '05/02', value: 200 },
-    { date: '06/02', value: 180 },
-    { date: '07/02', value: 180 },
-    { date: '08/02', value: 120 },
-    { date: '09/02', value: 110 },
-    { date: '10/02', value: 100 },
-    { date: '11/02', value: 100 },
-    { date: '12/02', value: 100 },
-    { date: '13/02', value: 90 },
-    { date: '14/02', value: 90 },
-  ]
+  // Loading state
+  if (metricsLoading || chartsLoading) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="SW PRO CURSOS"
+          subtitle="Análise e acompanhamento de cursos e aulas"
+          sidebarCollapsed={sidebarCollapsed}
+          onToggleSidebar={toggleSidebar}
+        />
+        <div className="flex items-center justify-center h-64">
+          <div className="text-lg text-gray-600">Carregando dados...</div>
+        </div>
+      </div>
+    )
+  }
 
-  // Dados para as tabelas de progresso (conforme a imagem)
-  const topAulasData = [
-    { id: 1, name: 'Aplicação Efeitos Especiais', percentage: 25, value: 4500, color: 'blue' as const },
-    { id: 2, name: 'Efeito Especial Pérola', percentage: 15, value: 2900, color: 'green' as const },
-    { id: 3, name: 'Marketing', percentage: 90, value: 1800, color: 'purple' as const },
-    { id: 4, name: 'Como fazer orçamento', percentage: 25, value: 500, color: 'orange' as const },
-  ]
-
-  const topCursosData = [
-    { id: 1, name: 'Efeito Especial', percentage: 25, value: 3400, color: 'blue' as const },
-    { id: 2, name: 'Marketing', percentage: 15, value: 2900, color: 'green' as const },
-    { id: 3, name: 'Dicas para negócios', percentage: 90, value: 1900, color: 'purple' as const },
-    { id: 4, name: 'Cores para pintores', percentage: 25, value: 800, color: 'orange' as const },
-  ]
+  // Prepare data from API
+  const dailyBarChartData = chartsData?.dailyChart || []
+  const topAulasData = chartsData?.topClasses || []
+  const topCursosData = chartsData?.topCourses || []
 
   return (
     <div className="space-y-6">
@@ -98,8 +96,8 @@ export function SwProCoursesPage() {
           >
             <MetricCard
               title="Certificados Emitidos"
-              value="15,7 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.certificatesIssued.value || '0'}
+              trend={metricsData?.certificatesIssued.trend}
               icon={PlusIcon}
               variant="blue-light"
             />
@@ -110,8 +108,8 @@ export function SwProCoursesPage() {
           >
             <MetricCard
               title="Pintores sem certificado"
-              value="215,7 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.paintersWithoutCertificate.value || '0'}
+              trend={metricsData?.paintersWithoutCertificate.trend}
               icon={ChatBubbleLeftRightIcon}
               variant="blue-light"
             />
@@ -122,8 +120,8 @@ export function SwProCoursesPage() {
           >
             <MetricCard
               title="Aulas Assistidas"
-              value="7,2 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.classesWatched.value || '0'}
+              trend={metricsData?.classesWatched.trend}
               icon={SunIcon}
               variant="blue"
             />
@@ -134,8 +132,8 @@ export function SwProCoursesPage() {
           >
             <MetricCard
               title="Aulas não concluídas"
-              value="3,6 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.classesNotCompleted.value || '0'}
+              trend={metricsData?.classesNotCompleted.trend}
               icon={TrophyIcon}
               variant="blue"
             />
@@ -150,8 +148,8 @@ export function SwProCoursesPage() {
           >
             <MetricCard
               title="No Ache Seu Pintor"
-              value="2,7 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.inFindYourPainter.value || '0'}
+              trend={metricsData?.inFindYourPainter.trend}
               icon={UserIcon}
               variant="dark"
             />
@@ -162,8 +160,8 @@ export function SwProCoursesPage() {
           >
             <MetricCard
               title="Pintores com Resgate"
-              value="1,2 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.paintersWithRedemption.value || '0'}
+              trend={metricsData?.paintersWithRedemption.trend}
               icon={CameraIcon}
               variant="dark"
             />
@@ -174,8 +172,8 @@ export function SwProCoursesPage() {
           >
             <MetricCard
               title="Com Todos os Curso"
-              value="2,7 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.withAllCourses.value || '0'}
+              trend={metricsData?.withAllCourses.trend}
               icon={AcademicCapIcon}
               variant="dark"
             />
@@ -186,8 +184,8 @@ export function SwProCoursesPage() {
           >
             <MetricCard
               title="Pintores com Resgate"
-              value="1,2 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.paintersWithRedemption2.value || '0'}
+              trend={metricsData?.paintersWithRedemption2.trend}
               icon={GiftIcon}
               variant="dark"
             />

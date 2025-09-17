@@ -6,6 +6,7 @@ import { PaginatedTable } from '@/components/ui/paginated-table'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
 import { useNavigate } from 'react-router-dom'
+import { useStoreMetrics, useStoreCharts, useStoreTableData } from '@/api/store'
 import { 
   PlusIcon, 
   ChatBubbleLeftRightIcon, 
@@ -17,184 +18,67 @@ export default function StoreViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
+  // Fetch data from APIs
+  const { data: metricsData, isLoading: metricsLoading } = useStoreMetrics()
+  const { data: chartsData, isLoading: chartsLoading } = useStoreCharts()
+  const { data: tableData, isLoading: tableLoading } = useStoreTableData({ page: 1, pageSize: 10 })
+
   const handleCardClick = (cardType: string) => {
-    // Navega para página de detalhes baseada no tipo do card
+    // Navigate to details page based on card type
     navigate(`/detalhes/store/${cardType}`)
   }
 
-  // Mock data for metric cards
-  const metricCards = [
+  // Loading state
+  if (metricsLoading || chartsLoading || tableLoading) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="Dashboard > Visão por Lojas"
+          subtitle="Análise e acompanhamento por loja/revenda"
+          sidebarCollapsed={sidebarCollapsed}
+          onToggleSidebar={toggleSidebar}
+        />
+        <div className="flex items-center justify-center h-64">
+          <div className="text-lg text-gray-600">Carregando dados...</div>
+        </div>
+      </div>
+    )
+  }
+
+  // Prepare metric cards from API data
+  const metricCards = metricsData ? [
     {
       title: 'Pintores Cadastrados',
-      value: '52,2 mil',
-      trend: { value: 1.0, label: 'mil', isPositive: true },
+      value: metricsData.registeredPainters.value,
+      trend: metricsData.registeredPainters.trend,
       icon: PlusIcon,
       variant: 'blue' as const
     },
     {
       title: 'Pintores Ativos',
-      value: '31,6 mil',
-      subtitle: '20,6 mil Inativos',
+      value: metricsData.activePainters.value,
+      subtitle: metricsData.activePainters.subtitle,
       icon: ChatBubbleLeftRightIcon,
       variant: 'blue' as const
     },
     {
       title: 'Pontos Entregues',
-      value: '215,7 mil',
-      trend: { value: 1.0, label: 'mil', isPositive: true },
+      value: metricsData.pointsDelivered.value,
+      trend: metricsData.pointsDelivered.trend,
       icon: CogIcon,
       variant: 'blue' as const
     },
     {
       title: 'Pontos utilizados',
-      value: '215,7 mil',
-      trend: { value: 1.0, label: 'mil', isPositive: true },
+      value: metricsData.pointsUsed.value,
+      trend: metricsData.pointsUsed.trend,
       icon: TrophyIcon,
       variant: 'blue' as const
     }
-  ]
+  ] : []
 
-  // Mock data for bar charts
-  const chartData = [
-    {
-      title: 'Notas Enviadas',
-      data: {
-        label: 'Notas Enviadas',
-        previousPeriod: 12000,
-        selectedPeriod: 15000
-      }
-    },
-    {
-      title: 'Qtde. Vendido',
-      data: {
-        label: 'Qtde. Vendido',
-        previousPeriod: 12000,
-        selectedPeriod: 15000
-      }
-    },
-    {
-      title: 'R$ Vendido',
-      data: {
-        label: 'R$ Vendido',
-        previousPeriod: 12000,
-        selectedPeriod: 15000
-      }
-    }
-  ]
-
-  // Mock data for table
-  const tableData = [
-    {
-      id: 1,
-      loja: 'Sherwin-Williams - ANANINDEUA GUANABARA',
-      cnpj: '60872306012680',
-      regiao: 'SPI',
-      pintoresClube: '700',
-      enviouNf: '800',
-      enviouVoucher: '500',
-      acheSeuPintor: '158',
-      swProCursos: '158'
-    },
-    {
-      id: 2,
-      loja: 'Sherwin-Williams - ANANINDEUA GUANABARA',
-      cnpj: '60872306012680',
-      regiao: 'SPI',
-      pintoresClube: '700',
-      enviouNf: '800',
-      enviouVoucher: '500',
-      acheSeuPintor: '158',
-      swProCursos: '158'
-    },
-    {
-      id: 3,
-      loja: 'Sherwin-Williams - ANANINDEUA GUANABARA',
-      cnpj: '60872306012680',
-      regiao: 'SPI',
-      pintoresClube: '700',
-      enviouNf: '800',
-      enviouVoucher: '500',
-      acheSeuPintor: '158',
-      swProCursos: '158'
-    },
-    {
-      id: 4,
-      loja: 'Sherwin-Williams - ANANINDEUA GUANABARA',
-      cnpj: '60872306012680',
-      regiao: 'SPI',
-      pintoresClube: '700',
-      enviouNf: '800',
-      enviouVoucher: '500',
-      acheSeuPintor: '158',
-      swProCursos: '158'
-    },
-    {
-      id: 5,
-      loja: 'Sherwin-Williams - ANANINDEUA GUANABARA',
-      cnpj: '60872306012680',
-      regiao: 'SPI',
-      pintoresClube: '700',
-      enviouNf: '800',
-      enviouVoucher: '500',
-      acheSeuPintor: '158',
-      swProCursos: '158'
-    },
-    {
-      id: 6,
-      loja: 'Sherwin-Williams - ANANINDEUA GUANABARA',
-      cnpj: '60872306012680',
-      regiao: 'SPI',
-      pintoresClube: '700',
-      enviouNf: '800',
-      enviouVoucher: '500',
-      acheSeuPintor: '158',
-      swProCursos: '158'
-    },
-    {
-      id: 7,
-      loja: 'Sherwin-Williams - ANANINDEUA GUANABARA',
-      cnpj: '60872306012680',
-      regiao: 'SPI',
-      pintoresClube: '700',
-      enviouNf: '800',
-      enviouVoucher: '500',
-      acheSeuPintor: '158',
-      swProCursos: '158'
-    },
-    {
-      id: 8,
-      loja: 'Sherwin-Williams - ANANINDEUA GUANABARA',
-      cnpj: '60872306012680',
-      regiao: 'SPI',
-      pintoresClube: '700',
-      enviouNf: '800',
-      enviouVoucher: '500',
-      acheSeuPintor: '158',
-      swProCursos: '158'
-    },
-    {
-      id: 9,
-      loja: 'Sherwin-Williams - ANANINDEUA GUANABARA',
-      cnpj: '60872306012680',
-      regiao: 'SPI',
-      pintoresClube: '700',
-      enviouNf: '800',
-      enviouVoucher: '500',
-      acheSeuPintor: '158',
-      swProCursos: '158'
-    },
-    {
-      id: 10,
-      loja: 'Sherwin-Williams - ANANINDEUA GUANABARA',
-      cnpj: '60872306012680',
-      regiao: 'SPI',
-      pintoresClube: '700',
-      enviouNf: '800',
-      enviouVoucher: '500',
-      acheSeuPintor: '158',
-      swProCursos: '158'
-    }
-  ]
+  // Prepare chart data from API
+  const chartData = chartsData?.charts || []
 
   return (
     <div className="space-y-6">
@@ -248,9 +132,9 @@ export default function StoreViewPage() {
         <div className="overflow-x-auto">
           <PaginatedTable
             columns={columns}
-            data={tableData}
+            data={tableData?.data || []}
             pageSize={10}
-            totalItems={42}
+            totalItems={tableData?.totalItems || 0}
             onRowClick={(row) => handleCardClick(row.id)}
           />
         </div>

@@ -7,6 +7,7 @@ import { PaginatedTable } from '@/components/ui/paginated-table'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
 import { useNavigate } from 'react-router-dom'
+import { usePrizeMetrics, usePrizeCharts, usePrizeTableData } from '@/api/prize'
 import { 
   GiftIcon, 
   CurrencyDollarIcon, 
@@ -19,189 +20,83 @@ export default function PrizeViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
+  // Fetch data from APIs
+  const { data: metricsData, isLoading: metricsLoading } = usePrizeMetrics()
+  const { data: chartsData, isLoading: chartsLoading } = usePrizeCharts()
+  const { data: tableData, isLoading: tableLoading } = usePrizeTableData({ page: 1, pageSize: 10 })
+
   const handleCardClick = (cardType: string) => {
-    // Navega para página de detalhes baseada no tipo do card
+    // Navigate to details page based on card type
     navigate(`/detalhes/prize/${cardType}`)
   }
 
-  // Mock data for metric cards
-  const metricCards = [
+  // Loading state
+  if (metricsLoading || chartsLoading || tableLoading) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="Dashboard > Visão por Prêmios"
+          subtitle="Análise e acompanhamento de resgates e prêmios"
+          sidebarCollapsed={sidebarCollapsed}
+          onToggleSidebar={toggleSidebar}
+        />
+        <div className="flex items-center justify-center h-64">
+          <div className="text-lg text-gray-600">Carregando dados...</div>
+        </div>
+      </div>
+    )
+  }
+
+  // Prepare metric cards from API data
+  const metricCards = metricsData ? [
     {
       title: 'Pintores com Resgate',
-      value: '8.900',
+      value: metricsData.paintersWithRedemption.value,
       icon: GiftIcon,
       variant: 'pink' as const
     },
     {
       title: 'Qtde. Produtos Resgatados',
-      value: '1.233.900.000',
+      value: metricsData.productsRedeemed.value,
       icon: ShoppingBagIcon,
       variant: 'pink' as const
     },
     {
       title: 'R$ Produtos Resgatados',
-      value: 'R$ 2.500.000.000',
+      value: metricsData.valueRedeemed.value,
       icon: CurrencyDollarIcon,
       variant: 'pink' as const
     },
     {
       title: 'R$ Produtos Pontuados',
-      value: 'R$ 15.000.000.000',
+      value: metricsData.valuePoints.value,
       icon: ChartBarIcon,
       variant: 'pink' as const
     },
     {
       title: '% Custo de Resgates',
-      value: '0,02%',
+      value: metricsData.redemptionCost.value,
       icon: CalculatorIcon,
       variant: 'pink' as const
     }
-  ]
+  ] : []
 
-  // Mock data for main bar chart (R$ Resgatado x Mês)
-  const monthlyRedemptionData = [
-    { date: '02/2025', value: 190 },
-    { date: '03/2025', value: 185 },
-    { date: '04/2025', value: 170 },
-    { date: '05/2025', value: 160 },
-    { date: '06/2025', value: 150 },
-    { date: '07/2025', value: 140 },
-    { date: '08/2025', value: 130 },
-    { date: '09/2025', value: 120 },
-    { date: '10/2025', value: 90 }
-  ]
-
-  // Mock data for comparison bar charts
-  const comparisonCharts = [
+  // Prepare chart data from API
+  const monthlyRedemptionData = chartsData?.monthlyRedemption || []
+  const comparisonCharts = chartsData ? [
     {
       title: 'Pintores c/ Resgate',
-      data: {
-        label: 'Pintores c/ Resgate',
-        previousPeriod: 8500,
-        selectedPeriod: 8900
-      }
+      data: chartsData.comparison.paintersWithRedemption
     },
     {
       title: 'Qtde. Resgatado',
-      data: {
-        label: 'Qtde. Resgatado',
-        previousPeriod: 1200000,
-        selectedPeriod: 1233900
-      }
+      data: chartsData.comparison.quantityRedeemed
     },
     {
       title: 'R$. Resgatado',
-      data: {
-        label: 'R$. Resgatado',
-        previousPeriod: 18500,
-        selectedPeriod: 20000
-      }
+      data: chartsData.comparison.valueRedeemed
     }
-  ]
-
-  // Mock data for table
-  const tableData = [
-    {
-      id: 1,
-      loja: 'Desempenadeira Alisatex Canto',
-      pintoresUnicos: 700,
-      qtdeTotal: 800,
-      valorTotal: 'R$ 5.500',
-      dataCadastro: '10/01/2025',
-      primeiroResgate: '20/03/2025',
-      ultimoResgate: '29/03/2025'
-    },
-    {
-      id: 2,
-      loja: 'Desempenadeira Alisatex Canto',
-      pintoresUnicos: 700,
-      qtdeTotal: 800,
-      valorTotal: 'R$ 5.500',
-      dataCadastro: '10/01/2025',
-      primeiroResgate: '20/03/2025',
-      ultimoResgate: '29/03/2025'
-    },
-    {
-      id: 3,
-      loja: 'Desempenadeira Alisatex Canto',
-      pintoresUnicos: 700,
-      qtdeTotal: 800,
-      valorTotal: 'R$ 5.500',
-      dataCadastro: '10/01/2025',
-      primeiroResgate: '20/03/2025',
-      ultimoResgate: '29/03/2025'
-    },
-    {
-      id: 4,
-      loja: 'Desempenadeira Alisatex Canto',
-      pintoresUnicos: 700,
-      qtdeTotal: 800,
-      valorTotal: 'R$ 5.500',
-      dataCadastro: '10/01/2025',
-      primeiroResgate: '20/03/2025',
-      ultimoResgate: '29/03/2025'
-    },
-    {
-      id: 5,
-      loja: 'Desempenadeira Alisatex Canto',
-      pintoresUnicos: 700,
-      qtdeTotal: 800,
-      valorTotal: 'R$ 5.500',
-      dataCadastro: '10/01/2025',
-      primeiroResgate: '20/03/2025',
-      ultimoResgate: '29/03/2025'
-    },
-    {
-      id: 6,
-      loja: 'Desempenadeira Alisatex Canto',
-      pintoresUnicos: 700,
-      qtdeTotal: 800,
-      valorTotal: 'R$ 5.500',
-      dataCadastro: '10/01/2025',
-      primeiroResgate: '20/03/2025',
-      ultimoResgate: '29/03/2025'
-    },
-    {
-      id: 7,
-      loja: 'Desempenadeira Alisatex Canto',
-      pintoresUnicos: 700,
-      qtdeTotal: 800,
-      valorTotal: 'R$ 5.500',
-      dataCadastro: '10/01/2025',
-      primeiroResgate: '20/03/2025',
-      ultimoResgate: '29/03/2025'
-    },
-    {
-      id: 8,
-      loja: 'Desempenadeira Alisatex Canto',
-      pintoresUnicos: 700,
-      qtdeTotal: 800,
-      valorTotal: 'R$ 5.500',
-      dataCadastro: '10/01/2025',
-      primeiroResgate: '20/03/2025',
-      ultimoResgate: '29/03/2025'
-    },
-    {
-      id: 9,
-      loja: 'Desempenadeira Alisatex Canto',
-      pintoresUnicos: 700,
-      qtdeTotal: 800,
-      valorTotal: 'R$ 5.500',
-      dataCadastro: '10/01/2025',
-      primeiroResgate: '20/03/2025',
-      ultimoResgate: '29/03/2025'
-    },
-    {
-      id: 10,
-      loja: 'Desempenadeira Alisatex Canto',
-      pintoresUnicos: 700,
-      qtdeTotal: 800,
-      valorTotal: 'R$ 5.500',
-      dataCadastro: '10/01/2025',
-      primeiroResgate: '20/03/2025',
-      ultimoResgate: '29/03/2025'
-    }
-  ]
+  ] : []
 
   return (
     <div className="space-y-6">
@@ -267,9 +162,9 @@ export default function PrizeViewPage() {
         <div className="overflow-x-auto">
           <PaginatedTable
             columns={columns}
-            data={tableData}
+            data={tableData?.data || []}
             pageSize={10}
-            totalItems={42}
+            totalItems={tableData?.totalItems || 0}
           />
         </div>
       </div>

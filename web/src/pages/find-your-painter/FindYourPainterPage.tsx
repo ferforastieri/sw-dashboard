@@ -8,6 +8,7 @@ import {
   StatsGrid 
 } from '@/components/ui'
 import { useNavigate } from 'react-router-dom'
+import { usePainterMetrics, usePainterCharts } from '@/api/painter'
 import { 
   PlusIcon, 
   ChatBubbleLeftRightIcon, 
@@ -23,8 +24,12 @@ export function FindYourPainterPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
+  // Fetch data from APIs
+  const { data: metricsData, isLoading: metricsLoading } = usePainterMetrics()
+  const { data: chartsData, isLoading: chartsLoading } = usePainterCharts()
+
   const handleCardClick = (cardType: string) => {
-    // Navega para página de detalhes baseada no tipo do card
+    // Navigate to details page based on card type
     navigate(`/detalhes/painter/${cardType}`)
   }
 
@@ -32,41 +37,28 @@ export function FindYourPainterPage() {
     console.log('Filtros aplicados:', filters)
   }
 
-  // Dados para o gráfico de barras diário (conforme a imagem)
-  const dailyBarChartData = [
-    { date: '05/02', value: 200 },
-    { date: '06/02', value: 180 },
-    { date: '07/02', value: 180 },
-    { date: '08/02', value: 120 },
-    { date: '09/02', value: 110 },
-    { date: '10/02', value: 100 },
-    { date: '11/02', value: 100 },
-    { date: '12/02', value: 100 },
-    { date: '13/02', value: 90 },
-    { date: '14/02', value: 90 },
-  ]
+  // Loading state
+  if (metricsLoading || chartsLoading) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title="Ache seu Pintor"
+          subtitle="Análise e acompanhamento de pintores cadastrados"
+          sidebarCollapsed={sidebarCollapsed}
+          onToggleSidebar={toggleSidebar}
+        />
+        <div className="flex items-center justify-center h-64">
+          <div className="text-lg text-gray-600">Carregando dados...</div>
+        </div>
+      </div>
+    )
+  }
 
-  // Dados para as tabelas de progresso (conforme a imagem)
-  const regionData = [
-    { id: 1, name: 'SPI', percentage: 25, value: 450, color: 'blue' as const },
-    { id: 2, name: 'NE', percentage: 15, value: 290, color: 'green' as const },
-    { id: 3, name: 'SE', percentage: 90, value: 1800, color: 'purple' as const },
-    { id: 4, name: 'SUL', percentage: 25, value: 500, color: 'orange' as const },
-  ]
-
-  const stateData = [
-    { id: 1, name: 'SPI', percentage: 25, value: 450, color: 'blue' as const },
-    { id: 2, name: 'NE', percentage: 15, value: 290, color: 'green' as const },
-    { id: 3, name: 'SE', percentage: 90, value: 1800, color: 'purple' as const },
-    { id: 4, name: 'SUL', percentage: 25, value: 500, color: 'orange' as const },
-  ]
-
-  const cityData = [
-    { id: 1, name: 'São Paulo', percentage: 25, value: 450, color: 'blue' as const },
-    { id: 2, name: 'Fortaleza', percentage: 15, value: 290, color: 'green' as const },
-    { id: 3, name: 'Campinas', percentage: 90, value: 1800, color: 'purple' as const },
-    { id: 4, name: 'Rio de Janeiro', percentage: 25, value: 500, color: 'orange' as const },
-  ]
+  // Prepare data from API
+  const dailyBarChartData = chartsData?.dailyChart || []
+  const regionData = chartsData?.regionData || []
+  const stateData = chartsData?.stateData || []
+  const cityData = chartsData?.cityData || []
 
   return (
     <div className="space-y-6">
@@ -105,8 +97,8 @@ export function FindYourPainterPage() {
           >
             <MetricCard
               title="Pintores Inscritos"
-              value="9,2 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.registeredPainters.value || '0'}
+              trend={metricsData?.registeredPainters.trend}
               icon={PlusIcon}
               variant="blue-light"
             />
@@ -117,8 +109,8 @@ export function FindYourPainterPage() {
           >
             <MetricCard
               title="Pintores com Nota"
-              value="1,6 mil"
-              trend={{ value: 7.6, label: 'sem nota', isPositive: true }}
+              value={metricsData?.paintersWithNote.value || '0'}
+              trend={metricsData?.paintersWithNote.trend}
               icon={ChatBubbleLeftRightIcon}
               variant="blue-light"
             />
@@ -129,8 +121,8 @@ export function FindYourPainterPage() {
           >
             <MetricCard
               title="Pintores com Contato"
-              value="15,7 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.paintersWithContact.value || '0'}
+              trend={metricsData?.paintersWithContact.trend}
               icon={SunIcon}
               variant="blue"
             />
@@ -141,8 +133,8 @@ export function FindYourPainterPage() {
           >
             <MetricCard
               title="Clusterizados"
-              value="5,7 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.clustered.value || '0'}
+              trend={metricsData?.clustered.trend}
               icon={TrophyIcon}
               variant="blue"
             />
@@ -157,8 +149,8 @@ export function FindYourPainterPage() {
           >
             <MetricCard
               title="Com Foto de Perfil"
-              value="7,2 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.withProfilePhoto.value || '0'}
+              trend={metricsData?.withProfilePhoto.trend}
               icon={UserIcon}
               variant="dark"
             />
@@ -169,8 +161,8 @@ export function FindYourPainterPage() {
           >
             <MetricCard
               title="Com fotos de trabalhos"
-              value="1,6 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.withWorkPhotos.value || '0'}
+              trend={metricsData?.withWorkPhotos.trend}
               icon={CameraIcon}
               variant="dark"
             />
@@ -181,8 +173,8 @@ export function FindYourPainterPage() {
           >
             <MetricCard
               title="Com Todos os Curso"
-              value="2,7 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.withAllCourses.value || '0'}
+              trend={metricsData?.withAllCourses.trend}
               icon={AcademicCapIcon}
               variant="dark"
             />
@@ -193,8 +185,8 @@ export function FindYourPainterPage() {
           >
             <MetricCard
               title="Pintores com Resgate"
-              value="1,2 mil"
-              trend={{ value: 1.0, label: 'mil', isPositive: true }}
+              value={metricsData?.paintersWithRedemption.value || '0'}
+              trend={metricsData?.paintersWithRedemption.trend}
               icon={GiftIcon}
               variant="dark"
             />

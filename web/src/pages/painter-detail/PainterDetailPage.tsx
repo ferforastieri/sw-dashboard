@@ -3,6 +3,7 @@ import { FilterBar } from '@/components/shared/filter-bar'
 import { PaginatedTable } from '@/components/ui/paginated-table'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { useParams, useNavigate } from 'react-router-dom'
+import { useDetailTableData, useDetailColumns } from '@/api/detail'
 import { ArrowLeftIcon } from '@heroicons/react/24/outline'
 
 export default function PainterDetailPage() {
@@ -10,7 +11,17 @@ export default function PainterDetailPage() {
   const { origin, id } = useParams()
   const navigate = useNavigate()
 
-  // Função para gerar colunas dinâmicas baseadas na origem
+  // Fetch data from APIs
+  const { data: tableData, isLoading: tableLoading } = useDetailTableData({
+    origin: origin!,
+    id: id!,
+    page: 1,
+    pageSize: 10
+  })
+
+  const { data: columnsData, isLoading: columnsLoading } = useDetailColumns(origin!)
+
+  // Função para gerar colunas dinâmicas baseadas na origem (fallback)
   const getColumns = () => {
     switch (origin) {
       case 'overview':
@@ -73,198 +84,26 @@ export default function PainterDetailPage() {
     }
   }
 
-  // Função para gerar dados específicos baseados na origem
-  const getTableData = () => {
-    switch (origin) {
-      case 'overview':
-        return [
-          {
-            id: 1,
-            pintor: 'José Edson da Silva',
-            regiao: 'SPI',
-            cursos: '3',
-            aulas: '10',
-            acheSeuPintor: 'SIM',
-            notas: '15.800',
-            vendido: 'R$ 120.203',
-            qtdeVendida: '1.500.000',
-            resgates: '10',
-            resgatado: 'R$ 2.500'
-          },
-          {
-            id: 2,
-            pintor: 'Maria Santos Oliveira',
-            regiao: 'SPI',
-            cursos: '2',
-            aulas: '8',
-            acheSeuPintor: 'NÃO',
-            notas: '12.400',
-            vendido: 'R$ 95.600',
-            qtdeVendida: '1.200.000',
-            resgates: '7',
-            resgatado: 'R$ 1.800'
-          },
-          {
-            id: 3,
-            pintor: 'Carlos Eduardo Lima',
-            regiao: 'SPI',
-            cursos: '4',
-            aulas: '15',
-            acheSeuPintor: 'SIM',
-            notas: '18.200',
-            vendido: 'R$ 145.300',
-            qtdeVendida: '1.800.000',
-            resgates: '12',
-            resgatado: 'R$ 3.200'
-          }
-        ]
-      case 'prize':
-        return [
-          {
-            id: 1,
-            pintor: 'José Edson da Silva',
-            resgates: '10',
-            resgatado: 'R$ 2.500',
-            pontos: '15.800',
-            premio: 'Tinta Premium'
-          },
-          {
-            id: 2,
-            pintor: 'Maria Santos Oliveira',
-            resgates: '7',
-            resgatado: 'R$ 1.800',
-            pontos: '12.400',
-            premio: 'Rolo Profissional'
-          },
-          {
-            id: 3,
-            pintor: 'Carlos Eduardo Lima',
-            resgates: '12',
-            resgatado: 'R$ 3.200',
-            pontos: '18.200',
-            premio: 'Kit Completo'
-          }
-        ]
-      case 'region':
-        return [
-          {
-            id: 1,
-            regiao: 'SPI',
-            pintores: '156',
-            vendido: 'R$ 120.203',
-            qtdeVendida: '1.500.000',
-            pontos: '15.800'
-          },
-          {
-            id: 2,
-            regiao: 'SPII',
-            pintores: '98',
-            vendido: 'R$ 95.600',
-            qtdeVendida: '1.200.000',
-            pontos: '12.400'
-          },
-          {
-            id: 3,
-            regiao: 'RJ',
-            pintores: '87',
-            vendido: 'R$ 145.300',
-            qtdeVendida: '1.800.000',
-            pontos: '18.200'
-          }
-        ]
-      case 'store':
-        return [
-          {
-            id: 1,
-            loja: 'Loja Centro',
-            pintores: '156',
-            vendido: 'R$ 120.203',
-            qtdeVendida: '1.500.000',
-            pontos: '15.800'
-          },
-          {
-            id: 2,
-            loja: 'Loja Norte',
-            pintores: '98',
-            vendido: 'R$ 95.600',
-            qtdeVendida: '1.200.000',
-            pontos: '12.400'
-          },
-          {
-            id: 3,
-            loja: 'Loja Sul',
-            pintores: '87',
-            vendido: 'R$ 145.300',
-            qtdeVendida: '1.800.000',
-            pontos: '18.200'
-          }
-        ]
-      case 'painter':
-        return [
-          {
-            id: 1,
-            pintor: 'José Edson da Silva',
-            regiao: 'SPI',
-            cursos: '3',
-            aulas: '10',
-            acheSeuPintor: 'SIM',
-            notas: '15.800'
-          },
-          {
-            id: 2,
-            pintor: 'Maria Santos Oliveira',
-            regiao: 'SPI',
-            cursos: '2',
-            aulas: '8',
-            acheSeuPintor: 'NÃO',
-            notas: '12.400'
-          },
-          {
-            id: 3,
-            pintor: 'Carlos Eduardo Lima',
-            regiao: 'SPI',
-            cursos: '4',
-            aulas: '15',
-            acheSeuPintor: 'SIM',
-            notas: '18.200'
-          }
-        ]
-      case 'courses':
-        return [
-          {
-            id: 1,
-            pintor: 'José Edson da Silva',
-            certificado: 'SIM',
-            aulas: '10',
-            cursos: '3',
-            progresso: '85%',
-            notas: '15.800'
-          },
-          {
-            id: 2,
-            pintor: 'Maria Santos Oliveira',
-            certificado: 'NÃO',
-            aulas: '8',
-            cursos: '2',
-            progresso: '60%',
-            notas: '12.400'
-          },
-          {
-            id: 3,
-            pintor: 'Carlos Eduardo Lima',
-            certificado: 'SIM',
-            aulas: '15',
-            cursos: '4',
-            progresso: '95%',
-            notas: '18.200'
-          }
-        ]
-      default:
-        return []
-    }
+  // Loading state
+  if (tableLoading || columnsLoading) {
+    return (
+      <div className="space-y-6">
+        <PageHeader
+          title={`Dashboard > Detalhes`}
+          subtitle="Dados detalhados"
+          sidebarCollapsed={sidebarCollapsed}
+          onToggleSidebar={toggleSidebar}
+        />
+        <div className="flex items-center justify-center h-64">
+          <div className="text-lg text-gray-600">Carregando dados...</div>
+        </div>
+      </div>
+    )
   }
 
-  const tableData = getTableData()
+  // Use API data or fallback to mock data
+  const columns = columnsData?.columns || getColumns()
+  const tableDataArray = tableData?.data || []
 
   const handleBackClick = () => {
     navigate(-1) // Volta para a página anterior
@@ -300,10 +139,10 @@ export default function PainterDetailPage() {
       <div className="space-y-4">
         <div className="overflow-x-auto">
           <PaginatedTable
-            columns={getColumns()}
-            data={tableData}
+            columns={columns}
+            data={tableDataArray}
             pageSize={10}
-            totalItems={tableData.length}
+            totalItems={tableData?.totalItems || tableDataArray.length}
             onRowClick={handleRowClick}
           />
         </div>

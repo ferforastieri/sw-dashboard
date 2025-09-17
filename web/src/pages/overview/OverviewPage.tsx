@@ -3,11 +3,10 @@ import { FilterBar } from '@/components/shared/filter-bar'
 import { PageHeader } from '@/components/shared/page-header'
 import { MetricCard, StatsGrid, SummaryTable } from '@/components/ui'
 import { useNavigate } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
 import { 
-  getOverviewMetrics,
-  getNotesData,
-  getSalesData
+  useOverviewMetrics,
+  useNotesData,
+  useSalesData
 } from '@/api/overview'
 import { 
   PlusIcon, 
@@ -31,20 +30,9 @@ export function OverviewPage() {
   }
 
   // Queries para buscar dados da API
-  const { data: metricsData, isLoading: metricsLoading } = useQuery({
-    queryKey: ['overview-metrics'],
-    queryFn: getOverviewMetrics
-  })
-
-  const { data: notesData, isLoading: notesLoading } = useQuery({
-    queryKey: ['overview-notes'],
-    queryFn: getNotesData
-  })
-
-  const { data: salesData, isLoading: salesLoading } = useQuery({
-    queryKey: ['overview-sales'],
-    queryFn: getSalesData
-  })
+  const { data: metricsData, isLoading: metricsLoading } = useOverviewMetrics()
+  const { data: notesData, isLoading: notesLoading } = useNotesData()
+  const { data: salesData, isLoading: salesLoading } = useSalesData()
 
   // Loading state
   const isLoading = metricsLoading || notesLoading || salesLoading
@@ -189,12 +177,18 @@ export function OverviewPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <SummaryTable
             title="Notas Enviadas x Vendas"
-            data={notesData?.data || []}
+            data={notesData?.data?.map(item => ({
+              label: item.painter,
+              value: item.notes
+            })) || []}
             variant="blue"
           />
           <SummaryTable
             title="Produtos Resgatados"
-            data={salesData?.data || []}
+            data={salesData?.data?.map(item => ({
+              label: item.region,
+              value: item.sold
+            })) || []}
             variant="pink"
           />
         </div>
