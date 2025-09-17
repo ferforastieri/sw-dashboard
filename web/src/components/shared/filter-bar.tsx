@@ -252,42 +252,41 @@ export function FilterBar({
         className
       )}
     >
-      {selectFields.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
-          {selectFields.map((field) => (
-            <Select
-              key={field.key}
-              label={field.label}
-              placeholder="Selecione..."
-              options={field.options}
-              value={filters[field.key as keyof FilterState] as string}
-              onChange={(e) =>
-                handleFilterChange(
-                  field.key as keyof FilterState,
-                  e.target.value
-                )
-              }
+      {/* Primeira linha - Todos os selects e filtros de data */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-9 gap-4">
+        {selectFields.map((field) => (
+          <Select
+            key={field.key}
+            label={field.label}
+            placeholder="Selecione..."
+            options={field.options}
+            value={filters[field.key as keyof FilterState] as string}
+            onChange={(e) =>
+              handleFilterChange(
+                field.key as keyof FilterState,
+                e.target.value
+              )
+            }
+          />
+        ))}
+        
+        {visibleFields.dateRange && (
+          <>
+            <DatePicker
+              label="De:"
+              value={filters.startDate}
+              onChange={(e) => handleFilterChange('startDate', e.target.value)}
             />
-          ))}
-        </div>
-      )}
+            <DatePicker
+              label="Até:"
+              value={filters.endDate}
+              onChange={(e) => handleFilterChange('endDate', e.target.value)}
+            />
+          </>
+        )}
+      </div>
 
-      {visibleFields.dateRange && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <DatePicker
-            label="De:"
-            value={filters.startDate}
-            onChange={(e) => handleFilterChange('startDate', e.target.value)}
-          />
-
-          <DatePicker
-            label="Até:"
-            value={filters.endDate}
-            onChange={(e) => handleFilterChange('endDate', e.target.value)}
-          />
-        </div>
-      )}
-
+      {/* Segunda linha - Toggles */}
       {toggleFields.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {toggleFields.map((field) => (

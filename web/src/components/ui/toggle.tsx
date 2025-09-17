@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useState } from 'react'
 import { cn } from '@/lib'
 
 export interface ToggleProps
@@ -9,78 +9,61 @@ export interface ToggleProps
 }
 
 const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
-  ({ className, label, description, size = 'md', id, ...props }, ref) => {
+  ({ className, label, description, size = 'md', id, checked, onChange, ...props }, ref) => {
     const toggleId = id || label?.toLowerCase().replace(/\s+/g, '-')
+    const [isChecked, setIsChecked] = useState(checked || false)
 
-    const sizes = {
-      sm: {
-        container: 'w-8 h-4',
-        thumb: 'w-3 h-3',
-        translate: 'translate-x-4',
-      },
-      md: {
-        container: 'w-11 h-6',
-        thumb: 'w-5 h-5',
-        translate: 'translate-x-5',
-      },
-      lg: {
-        container: 'w-14 h-7',
-        thumb: 'w-6 h-6',
-        translate: 'translate-x-7',
-      },
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      setIsChecked(e.target.checked)
+      onChange?.(e)
     }
 
-    const sizeConfig = sizes[size]
+    const isActive = checked !== undefined ? checked : isChecked
 
     return (
       <div className="flex items-center space-x-3">
-        <div className="relative">
+        <label
+          htmlFor={toggleId}
+          className={cn(
+            'relative inline-flex items-center rounded-full border-2 transition-all duration-200 cursor-pointer',
+            size === 'sm' && 'w-8 h-4',
+            size === 'md' && 'w-11 h-6', 
+            size === 'lg' && 'w-14 h-7',
+            'border-gray-300 bg-gray-200',
+            props.disabled && 'opacity-50 cursor-not-allowed',
+            isActive && 'bg-sherwin-blue border-sherwin-blue',
+            'dark:border-gray-600 dark:bg-gray-700',
+            isActive && 'dark:bg-sherwin-blue dark:border-sherwin-blue',
+            className
+          )}
+        >
           <input
             type="checkbox"
             id={toggleId}
-            className="sr-only peer"
+            className="sr-only"
             ref={ref}
+            checked={isActive}
+            onChange={handleChange}
             {...props}
           />
           <div
             className={cn(
-              'relative inline-flex items-center rounded-full border-2 transition-all duration-200 cursor-pointer',
-              'border-gray-300 bg-gray-200',
-              'peer-checked:bg-sherwin-blue peer-checked:border-sherwin-blue',
-              'peer-focus-visible:ring-2 peer-focus-visible:ring-sherwin-blue peer-focus-visible:ring-offset-2',
-              'peer-disabled:opacity-50 peer-disabled:cursor-not-allowed',
-              'dark:border-gray-600 dark:bg-gray-700',
-              'dark:peer-checked:bg-sherwin-blue dark:peer-checked:border-sherwin-blue',
-              sizeConfig.container,
-              className
+              'absolute bg-white rounded-full shadow-lg transition-transform duration-200',
+              size === 'sm' && 'w-3 h-3',
+              size === 'md' && 'w-5 h-5',
+              size === 'lg' && 'w-6 h-6',
+              'left-0.5',
+              isActive && size === 'sm' && 'translate-x-4',
+              isActive && size === 'md' && 'translate-x-5',
+              isActive && size === 'lg' && 'translate-x-7'
             )}
-            onClick={() => {
-              if (toggleId && !props.disabled) {
-                const input = document.getElementById(
-                  toggleId
-                ) as HTMLInputElement
-                if (input) {
-                  input.click()
-                }
-              }
-            }}
-          >
-            <div
-              className={cn(
-                'absolute left-0.5 bg-white rounded-full shadow-lg transition-transform duration-200',
-                'peer-checked:bg-white',
-                sizeConfig.thumb,
-                `peer-checked:${sizeConfig.translate}`
-              )}
-            />
-          </div>
-        </div>
+          />
+        </label>
 
         {(label || description) && (
           <div className="flex-1 min-w-0">
             {label && (
-              <label
-                htmlFor={toggleId}
+              <span
                 className={cn(
                   'text-sm font-medium cursor-pointer select-none',
                   'text-gray-900 dark:text-gray-100',
@@ -88,7 +71,7 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
                 )}
               >
                 {label}
-              </label>
+              </span>
             )}
             {description && (
               <p
