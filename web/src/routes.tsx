@@ -8,6 +8,7 @@ import { FindYourPainterPage } from './pages/find-your-painter'
 import { OverviewPage } from './pages/overview'
 import { PrizeViewPage } from './pages/prize-view'
 import { RegionViewPage } from './pages/region-view'
+import { StoreViewPage } from './pages/store-view'
 import { SwProCoursesPage } from './pages/sw-pro-courses'
 
 export const router = createBrowserRouter([
@@ -73,6 +74,17 @@ export const router = createBrowserRouter([
         {
           index: true,
           element: <PrizeViewPage />,
+        },
+    ],
+  },
+  {
+    path: '/visao-por-lojas',
+    element: <SidebarLayout />,
+    errorElement: <ErrorPage />,
+    children: [
+        {
+          index: true,
+          element: <StoreViewPage />,
         },
     ],
   },
