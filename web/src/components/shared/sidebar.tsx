@@ -14,6 +14,7 @@ import {
 import { Fragment, useRef, useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useToast } from '@/contexts/toast-context'
+import { useAuth } from '@/hooks/useAuth'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 import { ThemeToggle } from '@/components/theme'
 import { Avatar } from '@/components/ui/avatar'
@@ -45,6 +46,7 @@ export function Sidebar({
   const location = useLocation()
   const navigate = useNavigate()
   const { showToast } = useToast()
+  const { user, logout } = useAuth()
   const sidebarRef = useRef<HTMLDivElement>(null)
   const [touchStart, setTouchStart] = useState<number>(0)
   const [touchEnd, setTouchEnd] = useState<number>(0)
@@ -79,6 +81,7 @@ export function Sidebar({
   const handleLogout = () => {
     setUserMenuOpen(false)
     showToast('success', 'Até mais!', 'Você foi desconectado com sucesso')
+    logout()
     navigate('/login')
   }
 
@@ -234,13 +237,13 @@ export function Sidebar({
                       >
                         <Avatar 
                           size="sm" 
-                          fallback="Admin" 
+                          fallback={user?.name || "Admin"} 
                           className="bg-white/20 text-white border border-white/30"
                         />
                         {!collapsed && (
                           <div className="flex-1">
-                            <p className="text-sm text-white/80">Admin</p>
-                            <p className="text-xs text-white/60">admin@sw.com</p>
+                            <p className="text-sm text-white/80">{user?.name || "Admin"}</p>
+                            <p className="text-xs text-white/60">{user?.email || "admin@sw.com"}</p>
                           </div>
                         )}
                         <div className="text-white/60 group-hover:text-white transition-colors">
@@ -344,13 +347,13 @@ export function Sidebar({
               >
                 <Avatar 
                   size="sm" 
-                  fallback="Admin" 
+                  fallback={user?.name || "Admin"} 
                   className="bg-white/20 text-white border border-white/30"
                 />
                 {!collapsed && (
                   <div className="flex-1">
-                    <p className="text-sm text-white/80">Admin</p>
-                    <p className="text-xs text-white/60">admin@sw.com</p>
+                    <p className="text-sm text-white/80">{user?.name || "Admin"}</p>
+                    <p className="text-xs text-white/60">{user?.email || "admin@sw.com"}</p>
                   </div>
                 )}
                 <div className="text-white/60 group-hover:text-white transition-colors">

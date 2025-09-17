@@ -11,11 +11,13 @@ import { ThemeToggle } from '@/components/theme'
 import { Button, Checkbox, Input } from '@/components/ui'
 import { formatAndValidateCPF } from '@/utils'
 import { useToast } from '@/contexts/toast-context'
+import { useAuth } from '@/hooks/useAuth'
 import { useLogin } from '@/api/auth'
 
 export function LoginPage() {
   const navigate = useNavigate()
   const { showToast } = useToast()
+  const { login } = useAuth()
   const [showPassword, setShowPassword] = useState(false)
   const [formData, setFormData] = useState({
     cpf: '',
@@ -25,39 +27,29 @@ export function LoginPage() {
   const loginMutation = useLogin({
     onSuccess: (data) => {
       showToast('success', 'Login realizado!', 'Bem-vindo de volta!')
-      // Salvar token no localStorage
-      if (data.data?.token) {
-        localStorage.setItem('token', data.data.token)
-        localStorage.setItem('refreshToken', data.data.refreshToken)
-        localStorage.setItem('user', JSON.stringify(data.data.user))
+      // Usar o método login do AuthProvider
+      if (data.data?.token && data.data?.user) {
+        login(data.data.user, data.data.token, data.data.refreshToken)
       }
       navigate('/visao-geral')
     },
-    onError: (error) => {
+    onError: () => {
       // Por enquanto, sempre passar independente do erro
       showToast('success', 'Login realizado!', 'Bem-vindo de volta!')
       
       // Dados mock para simular login bem-sucedido
-      const mockData = {
-        success: true,
-        message: 'Login realizado com sucesso',
-        data: {
-          user: {
-            id: '1',
-            name: 'Admin',
-            email: 'admin@sw.com',
-            cpf: formData.cpf,
-            role: 'admin'
-          },
-          token: 'mock-jwt-token-' + Date.now(),
-          refreshToken: 'mock-refresh-token-' + Date.now()
-        }
+      const mockUser = {
+        id: '1',
+        name: 'Admin',
+        email: 'admin@sw.com',
+        cpf: formData.cpf,
+        role: 'admin'
       }
+      const mockToken = 'mock-jwt-token-' + Date.now()
+      const mockRefreshToken = 'mock-refresh-token-' + Date.now()
       
-      // Salvar dados mock no localStorage
-      localStorage.setItem('token', mockData.data.token)
-      localStorage.setItem('refreshToken', mockData.data.refreshToken)
-      localStorage.setItem('user', JSON.stringify(mockData.data.user))
+      // Usar o método login do AuthProvider
+      login(mockUser, mockToken, mockRefreshToken)
       
       navigate('/visao-geral')
     },
