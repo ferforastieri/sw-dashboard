@@ -27,7 +27,7 @@ export function LoginPage() {
     await new Promise((resolve) => setTimeout(resolve, 2000))
 
     // Redireciona para o dashboard sempre, independente dos dados
-    navigate('/dashboard')
+    navigate('/visao-geral')
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

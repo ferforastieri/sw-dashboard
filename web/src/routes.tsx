@@ -4,7 +4,8 @@ import { SidebarLayout } from './components/layout/sidebar-layout'
 import { Error as ErrorPage } from './components/shared/error'
 import { NotFound } from './components/shared/not-found'
 import { LoginPage } from './pages/auth'
-import { ProPainterClubPage } from './pages/pro-painter-club'
+import { FindYourPainterPage } from './pages/find-your-painter'
+import { OverviewPage } from './pages/overview'
 
 export const router = createBrowserRouter([
   {
@@ -18,14 +19,25 @@ export const router = createBrowserRouter([
     errorElement: <ErrorPage />,
   },
   {
-    path: '/dashboard',
+    path: '/visao-geral',
     element: <SidebarLayout />,
     errorElement: <ErrorPage />,
     children: [
-      {
-        index: true,
-        element: <ProPainterClubPage />,
-      },
+        {
+          index: true,
+          element: <OverviewPage />,
+        },
+    ],
+  },
+  {
+    path: '/ache-seu-pintor',
+    element: <SidebarLayout />,
+    errorElement: <ErrorPage />,
+    children: [
+        {
+          index: true,
+          element: <FindYourPainterPage />,
+        },
     ],
   },
   {

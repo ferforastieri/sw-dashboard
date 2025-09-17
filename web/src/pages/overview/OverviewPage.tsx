@@ -10,7 +10,7 @@ import {
   DocumentTextIcon
 } from '@heroicons/react/24/outline'
 
-export function ProPainterClubPage() {
+export function OverviewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
 
   const handleFiltersChange = (filters: unknown) => {
@@ -52,8 +52,8 @@ export function ProPainterClubPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Clube Pro Pintor"
-        subtitle="Gestão e acompanhamento do programa de fidelidade"
+        title="Visão Geral"
+        subtitle="Dashboard principal com métricas e indicadores gerais"
         sidebarCollapsed={sidebarCollapsed}
         onToggleSidebar={toggleSidebar}
       />

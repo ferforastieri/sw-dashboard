@@ -15,8 +15,8 @@ import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 import { ThemeToggle } from '@/components/theme'
 
 const navigation = [
-  { name: 'VISÃO GERAL', href: '/', icon: EyeIcon },
-  { name: 'ACHE SEU PINTOR', href: '/pintor', icon: PaintBrushIcon },
+  { name: 'VISÃO GERAL', href: '/visao-geral', icon: EyeIcon },
+  { name: 'ACHE SEU PINTOR', href: '/ache-seu-pintor', icon: PaintBrushIcon },
   { name: 'SW PRO CURSOS', href: '/cursos', icon: AcademicCapIcon },
   { name: 'RESCATES', href: '/rescates', icon: DocumentTextIcon },
   { name: 'NOTAS ENVIADAS', href: '/notas', icon: PaperAirplaneIcon },

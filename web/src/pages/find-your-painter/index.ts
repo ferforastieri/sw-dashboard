@@ -1,0 +1,1 @@
+export { FindYourPainterPage } from './FindYourPainterPage'
