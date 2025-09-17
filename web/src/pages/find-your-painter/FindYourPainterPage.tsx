@@ -2,7 +2,7 @@ import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { FilterBar } from '@/components/shared/filter-bar'
 import { PageHeader } from '@/components/shared/page-header'
 import { 
-  LineChart, 
+  DailyBarChart, 
   MetricCard, 
   ProgressTable, 
   StatsGrid 
@@ -25,40 +25,40 @@ export function FindYourPainterPage() {
     console.log('Filtros aplicados:', filters)
   }
 
-  // Dados para o gráfico de linha
-  const lineChartData = [
+  // Dados para o gráfico de barras diário (conforme a imagem)
+  const dailyBarChartData = [
     { date: '05/02', value: 200 },
     { date: '06/02', value: 180 },
-    { date: '07/02', value: 150 },
+    { date: '07/02', value: 180 },
     { date: '08/02', value: 120 },
-    { date: '09/02', value: 140 },
-    { date: '10/02', value: 160 },
-    { date: '11/02', value: 170 },
-    { date: '12/02', value: 190 },
-    { date: '13/02', value: 180 },
-    { date: '14/02', value: 200 },
+    { date: '09/02', value: 110 },
+    { date: '10/02', value: 100 },
+    { date: '11/02', value: 100 },
+    { date: '12/02', value: 100 },
+    { date: '13/02', value: 90 },
+    { date: '14/02', value: 90 },
   ]
 
-  // Dados para as tabelas de progresso
+  // Dados para as tabelas de progresso (conforme a imagem)
   const regionData = [
-    { id: 1, name: 'SPI', percentage: 15, value: 450, color: 'blue' as const },
-    { id: 2, name: 'NE', percentage: 10, value: 290, color: 'green' as const },
-    { id: 3, name: 'SE', percentage: 60, value: 1800, color: 'purple' as const },
-    { id: 4, name: 'SUL', percentage: 17, value: 500, color: 'orange' as const },
+    { id: 1, name: 'SPI', percentage: 25, value: 450, color: 'blue' as const },
+    { id: 2, name: 'NE', percentage: 15, value: 290, color: 'green' as const },
+    { id: 3, name: 'SE', percentage: 90, value: 1800, color: 'purple' as const },
+    { id: 4, name: 'SUL', percentage: 25, value: 500, color: 'orange' as const },
   ]
 
   const stateData = [
-    { id: 1, name: 'SPI', percentage: 15, value: 450, color: 'blue' as const },
-    { id: 2, name: 'NE', percentage: 10, value: 290, color: 'green' as const },
-    { id: 3, name: 'SE', percentage: 60, value: 1800, color: 'purple' as const },
-    { id: 4, name: 'SUL', percentage: 17, value: 500, color: 'orange' as const },
+    { id: 1, name: 'SPI', percentage: 25, value: 450, color: 'blue' as const },
+    { id: 2, name: 'NE', percentage: 15, value: 290, color: 'green' as const },
+    { id: 3, name: 'SE', percentage: 90, value: 1800, color: 'purple' as const },
+    { id: 4, name: 'SUL', percentage: 25, value: 500, color: 'orange' as const },
   ]
 
   const cityData = [
-    { id: 1, name: 'São Paulo', percentage: 15, value: 450, color: 'blue' as const },
-    { id: 2, name: 'Fortaleza', percentage: 10, value: 290, color: 'green' as const },
-    { id: 3, name: 'Campinas', percentage: 60, value: 1800, color: 'purple' as const },
-    { id: 4, name: 'Rio de Janeiro', percentage: 17, value: 500, color: 'orange' as const },
+    { id: 1, name: 'São Paulo', percentage: 25, value: 450, color: 'blue' as const },
+    { id: 2, name: 'Fortaleza', percentage: 15, value: 290, color: 'green' as const },
+    { id: 3, name: 'Campinas', percentage: 90, value: 1800, color: 'purple' as const },
+    { id: 4, name: 'Rio de Janeiro', percentage: 25, value: 500, color: 'orange' as const },
   ]
 
   return (
@@ -111,14 +111,14 @@ export function FindYourPainterPage() {
             value="15,7 mil"
             trend={{ value: 1.0, label: 'mil', isPositive: true }}
             icon={SunIcon}
-            variant="blue-light"
+            variant="blue"
           />
           <MetricCard
             title="Clusterizados"
             value="5,7 mil"
             trend={{ value: 1.0, label: 'mil', isPositive: true }}
             icon={TrophyIcon}
-            variant="blue-light"
+            variant="blue"
           />
         </StatsGrid>
 
@@ -154,14 +154,13 @@ export function FindYourPainterPage() {
           />
         </StatsGrid>
 
-        {/* Gráfico de linha */}
+        {/* Gráfico de barras diário */}
         <div className="space-y-4">
-          <LineChart
+          <DailyBarChart
             title="Pintores cadastrados por dia"
-            data={lineChartData}
+            data={dailyBarChartData}
             maxValue={200}
-            color="#003C82"
-            className="h-80"
+            className="h-64 sm:h-72 md:h-80 lg:h-96"
           />
         </div>
 

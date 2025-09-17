@@ -1,6 +1,7 @@
 export { Avatar } from './avatar'
 export { BarChart } from './bar-chart'
 export { Button } from './button'
+export { DailyBarChart } from './daily-bar-chart'
 export { Checkbox } from './checkbox'
 export { DataTable } from './data-table'
 export { DatePicker } from './date-picker'
