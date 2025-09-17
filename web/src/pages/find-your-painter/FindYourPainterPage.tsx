@@ -29,12 +29,10 @@ export function FindYourPainterPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
-  // Fetch data from APIs
   const { data: metricsData, isLoading: metricsLoading } = usePainterMetrics()
   const { data: chartsData, isLoading: chartsLoading } = usePainterCharts()
 
   const handleCardClick = (cardType: string) => {
-    // Navigate to details page based on card type
     navigate(`/detalhes/painter/${cardType}`)
   }
 
@@ -42,10 +40,8 @@ export function FindYourPainterPage() {
     console.log('Filtros aplicados:', filters)
   }
 
-  // Loading state
   const isLoading = metricsLoading || chartsLoading
 
-  // Prepare data from API
   const dailyBarChartData = chartsData?.dailyChart || []
   const regionData = chartsData?.regionData || []
   const stateData = chartsData?.stateData || []
@@ -80,7 +76,6 @@ export function FindYourPainterPage() {
       />
 
       <div className="space-y-6">
-        {/* Primeira linha de cards - Azul claro */}
         <StatsGrid columns={4}>
           {isLoading ? (
             <>
@@ -143,7 +138,6 @@ export function FindYourPainterPage() {
           )}
         </StatsGrid>
 
-        {/* Segunda linha de cards - Escuro */}
         <StatsGrid columns={4}>
           {isLoading ? (
             <>
@@ -206,7 +200,6 @@ export function FindYourPainterPage() {
           )}
         </StatsGrid>
 
-        {/* Gráfico de barras diário */}
         <div className="space-y-4">
           {isLoading ? (
             <SkeletonDailyBarChart title="Pintores cadastrados por dia" />
@@ -220,7 +213,6 @@ export function FindYourPainterPage() {
           )}
         </div>
 
-        {/* Tabelas de progresso */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {isLoading ? (
             <>

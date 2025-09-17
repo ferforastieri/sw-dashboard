@@ -29,15 +29,15 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
       pink: 'border-pink-200 bg-pink-50 dark:border-pink-800 dark:bg-pink-900/20',
     }
 
-    // Função para determinar o tamanho da fonte baseado no valor
+
     const getValueFontSize = (value: string | number) => {
       const valueStr = value.toString()
       const length = valueStr.length
       
-      if (length <= 6) return 'text-3xl' // Até 6 caracteres: 1.000
-      if (length <= 9) return 'text-2xl' // 7-9 caracteres: 1.000.000
-      if (length <= 12) return 'text-xl' // 10-12 caracteres: 1.000.000.000
-      return 'text-lg' // Mais de 12 caracteres
+      if (length <= 6) return 'text-3xl' 
+      if (length <= 9) return 'text-2xl' 
+      if (length <= 12) return 'text-xl' 
+      return 'text-lg' 
     }
 
     return (

@@ -28,20 +28,20 @@ export default function PrizeViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
-  // Fetch data from APIs
+
   const { data: metricsData, isLoading: metricsLoading } = usePrizeMetrics()
   const { data: chartsData, isLoading: chartsLoading } = usePrizeCharts()
   const { data: tableData, isLoading: tableLoading } = usePrizeTableData({ page: 1, pageSize: 10 })
 
   const handleCardClick = (cardType: string) => {
-    // Navigate to details page based on card type
+
     navigate(`/detalhes/prize/${cardType}`)
   }
 
-  // Loading state
+
   const isLoading = metricsLoading || chartsLoading || tableLoading
 
-  // Prepare metric cards from API data
+
   const metricCards = metricsData ? [
     {
       title: 'Pintores com Resgate',
@@ -75,7 +75,7 @@ export default function PrizeViewPage() {
     }
   ] : []
 
-  // Prepare chart data from API
+
   const monthlyRedemptionData = chartsData?.monthlyRedemption || []
   const comparisonCharts = chartsData ? [
     {
@@ -95,7 +95,7 @@ export default function PrizeViewPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Dashboard > Visão por Prêmios"
+        title="Visão por Prêmios"
         subtitle="Análise e acompanhamento de resgates e prêmios"
         sidebarCollapsed={sidebarCollapsed}
         onToggleSidebar={toggleSidebar}
@@ -103,9 +103,7 @@ export default function PrizeViewPage() {
 
       <FilterBar />
 
-      {/* Charts Section */}
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 lg:gap-6">
-        {/* Main Bar Chart */}
         <div className="xl:col-span-2">
           {isLoading ? (
             <SkeletonDailyBarChart title="R$ Resgatado x Mês" />
@@ -118,7 +116,6 @@ export default function PrizeViewPage() {
           )}
         </div>
 
-        {/* Comparison Charts */}
         <div className="xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-2">
           {isLoading ? (
             <>
@@ -140,7 +137,6 @@ export default function PrizeViewPage() {
         </div>
       </div>
 
-      {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-4">
         {isLoading ? (
           <>
@@ -152,7 +148,7 @@ export default function PrizeViewPage() {
           </>
         ) : (
           metricCards.map((card, index) => {
-            // Cards rosa (pink) não são clicáveis
+
             const isClickable = card.variant !== 'pink'
             
             return (
@@ -173,7 +169,6 @@ export default function PrizeViewPage() {
         )}
       </div>
 
-      {/* Table Section */}
       <div className="space-y-4">
         <div className="overflow-x-auto">
           {isLoading ? (

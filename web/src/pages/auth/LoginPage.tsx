@@ -23,10 +23,10 @@ export function LoginPage() {
     e.preventDefault()
     setLoading(true)
 
-    // Simula o tempo de carregamento do login
+
     await new Promise((resolve) => setTimeout(resolve, 2000))
 
-    // Redireciona para o dashboard sempre, independente dos dados
+
     navigate('/visao-geral')
   }
 

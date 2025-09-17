@@ -34,8 +34,7 @@ export function useCities(
   return useQuery({
     queryKey: ['cities', params],
     queryFn: () => getCities(params),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-    enabled: !!params.stateCode || !!params.regionId, // Only fetch if we have filters
+    enabled: !!params.stateCode || !!params.regionId, 
     ...options,
   })
 }

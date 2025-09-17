@@ -41,7 +41,6 @@ export function useStores(
   return useQuery({
     queryKey: ['stores', params],
     queryFn: () => getStores(params),
-    staleTime: 5 * 60 * 1000, // 5 minutes
     ...options,
   })
 }

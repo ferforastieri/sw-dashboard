@@ -49,9 +49,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
         </h3>
         
         <div className="h-full flex flex-col">
-          {/* Chart Area */}
           <div className="flex-1 flex items-end justify-between px-4 py-2">
-            {/* Previous Period Bar */}
             <div className="flex flex-col items-center flex-1">
               <div
                 className={`w-12 ${currentColors.previous} rounded-t-lg transition-all duration-500 hover:opacity-80`}
@@ -62,7 +60,6 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
               </span>
             </div>
             
-            {/* Selected Period Bar */}
             <div className="flex flex-col items-center flex-1">
               <div
                 className={`w-12 ${currentColors.selected} rounded-t-lg transition-all duration-500 hover:opacity-80`}
@@ -74,7 +71,6 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             </div>
           </div>
 
-          {/* Legend */}
           {showLegend && (
             <div className="flex justify-center space-x-6 mt-4">
               <div className="flex items-center space-x-1">

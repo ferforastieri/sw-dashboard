@@ -26,7 +26,7 @@ export function useStoreTypes(
   return useQuery({
     queryKey: ['store-types'],
     queryFn: () => getStoreTypes(),
-    staleTime: 10 * 60 * 1000, // 10 minutes (changes rarely)
+    staleTime: 10 * 60 * 1000, 
     ...options,
   })
 }

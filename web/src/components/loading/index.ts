@@ -1,4 +1,4 @@
-// Export all loading components
+
 export { Shimmer } from './shimmer'
 export { SkeletonBarChart } from './skeleton-bar-chart'
 export { SkeletonDailyBarChart } from './skeleton-daily-bar-chart'

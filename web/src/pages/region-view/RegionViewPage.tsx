@@ -26,20 +26,20 @@ export default function RegionViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
-  // Fetch data from APIs
+
   const { data: metricsData, isLoading: metricsLoading } = useRegionMetrics()
   const { data: chartsData, isLoading: chartsLoading } = useRegionCharts()
   const { data: tableData, isLoading: tableLoading } = useRegionTableData({ page: 1, pageSize: 10 })
 
   const handleCardClick = (cardType: string) => {
-    // Navigate to details page based on card type
+
     navigate(`/detalhes/region/${cardType}`)
   }
 
-  // Loading state
+
   const isLoading = metricsLoading || chartsLoading || tableLoading
 
-  // Prepare metric cards from API data
+
   const metricCards = metricsData ? [
     {
       title: 'Pintores Cadastrados',
@@ -99,14 +99,14 @@ export default function RegionViewPage() {
     }
   ] : []
 
-  // Prepare chart data from API
+
   const chartData = chartsData?.charts || []
 
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Dashboard > Visão por Região"
+        title="Visão por Região"
         subtitle="Análise e acompanhamento por região"
         sidebarCollapsed={sidebarCollapsed}
         onToggleSidebar={toggleSidebar}
@@ -114,7 +114,6 @@ export default function RegionViewPage() {
       
       <FilterBar />
       
-      {/* Metric Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {isLoading ? (
           <>
@@ -145,8 +144,7 @@ export default function RegionViewPage() {
           ))
         )}
       </div>
-      
-      {/* Regional Bar Charts */}
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {isLoading ? (
           <>
@@ -168,7 +166,6 @@ export default function RegionViewPage() {
         )}
       </div>
       
-      {/* Paginated Data Table */}
       {isLoading ? (
         <SkeletonPaginatedTable columns={5} rows={5} />
       ) : (

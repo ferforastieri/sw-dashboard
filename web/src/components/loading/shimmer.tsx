@@ -14,7 +14,7 @@ export function Shimmer({ className = '', children }: ShimmerProps) {
   )
 }
 
-// CSS para o shimmer effect (será adicionado ao global.css)
+
 export const shimmerStyles = `
 @keyframes shimmer {
   0% { transform: translateX(-100%); }

@@ -17,17 +17,17 @@ export interface LineChartProps
 
 const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
   ({ className, title, data, maxValue, color = '#003C82', showGrid = true, ...props }, ref) => {
-    // Calculate max value if not provided
+
     const chartMaxValue = maxValue || Math.max(...data.map(d => d.value)) * 1.1
 
-    // Calculate points for the line
+
     const points = data.map((item, index) => {
       const x = (index / (data.length - 1)) * 100
       const y = 100 - (item.value / chartMaxValue) * 100
       return `${x},${y}`
     }).join(' ')
 
-    // Calculate area under the line
+
     const areaPoints = `0,100 ${points} 100,100`
 
     return (
@@ -49,7 +49,6 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
             className="w-full h-full"
             preserveAspectRatio="none"
           >
-            {/* Grid lines */}
             {showGrid && (
               <>
                 {[0, 25, 50, 75, 100].map((y) => (
@@ -79,14 +78,12 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
               </>
             )}
 
-            {/* Area under the line */}
             <polygon
               points={areaPoints}
               fill={color}
               fillOpacity="0.1"
             />
 
-            {/* Line */}
             <polyline
               points={points}
               fill="none"
@@ -96,7 +93,6 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
               strokeLinejoin="round"
             />
 
-            {/* Data points */}
             {data.map((item, index) => {
               const x = (index / (data.length - 1)) * 100
               const y = 100 - (item.value / chartMaxValue) * 100
@@ -113,7 +109,6 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
             })}
           </svg>
 
-          {/* Y-axis labels */}
           <div className="absolute left-0 top-0 h-full flex flex-col justify-between text-xs text-gray-500 dark:text-gray-400">
             <span>{Math.round(chartMaxValue)}</span>
             <span>{Math.round(chartMaxValue * 0.75)}</span>
@@ -122,7 +117,6 @@ const LineChart = forwardRef<HTMLDivElement, LineChartProps>(
             <span>0</span>
           </div>
 
-          {/* X-axis labels */}
           <div className="absolute bottom-0 left-0 right-0 flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-2">
             {data.map((item, index) => (
               <span key={index} className="text-center">

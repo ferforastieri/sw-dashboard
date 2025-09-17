@@ -1,7 +1,7 @@
 import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
 
-// Types for prize table data
+
 export interface PrizeTableRow {
   id: number
   store: string
@@ -25,7 +25,7 @@ interface GetPrizeTableParams {
   pageSize?: number
 }
 
-// API function to fetch prize table data
+
 export async function fetchPrizeTableData(
   params: GetPrizeTableParams = {}
 ): Promise<PrizeTableData> {
@@ -33,7 +33,7 @@ export async function fetchPrizeTableData(
   return response.data
 }
 
-// React Query hook for prize table data
+
 export function usePrizeTableData(
   params: GetPrizeTableParams = {},
   options?: Partial<UseQueryOptions<PrizeTableData, Error>>
@@ -41,7 +41,6 @@ export function usePrizeTableData(
   return useQuery({
     queryKey: ['prize-table', params],
     queryFn: () => fetchPrizeTableData(params),
-    staleTime: 5 * 60 * 1000, // 5 minutes
     ...options,
   })
 }

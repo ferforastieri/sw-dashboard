@@ -29,12 +29,12 @@ export function SwProCoursesPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
-  // Fetch data from APIs
+
   const { data: metricsData, isLoading: metricsLoading } = useCourseMetrics()
   const { data: chartsData, isLoading: chartsLoading } = useCourseCharts()
 
   const handleCardClick = (cardType: string) => {
-    // Navigate to details page based on card type
+
     navigate(`/detalhes/courses/${cardType}`)
   }
 
@@ -42,10 +42,10 @@ export function SwProCoursesPage() {
     console.log('Filtros aplicados:', filters)
   }
 
-  // Loading state
+
   const isLoading = metricsLoading || chartsLoading
 
-  // Prepare data from API
+
   const dailyBarChartData = chartsData?.dailyChart || []
   const topAulasData = chartsData?.topClasses || []
   const topCursosData = chartsData?.topCourses || []
@@ -79,7 +79,6 @@ export function SwProCoursesPage() {
       />
 
       <div className="space-y-6">
-        {/* Primeira linha de cards - Azul claro */}
         <StatsGrid columns={4}>
           {isLoading ? (
             <>
@@ -142,7 +141,6 @@ export function SwProCoursesPage() {
           )}
         </StatsGrid>
 
-        {/* Segunda linha de cards - Escuro */}
         <StatsGrid columns={4}>
           {isLoading ? (
             <>
@@ -205,7 +203,6 @@ export function SwProCoursesPage() {
           )}
         </StatsGrid>
 
-        {/* Gráfico de barras diário */}
         <div className="space-y-4">
           {isLoading ? (
             <SkeletonDailyBarChart title="Aulas assistidas por dia" />
@@ -219,7 +216,6 @@ export function SwProCoursesPage() {
           )}
         </div>
 
-        {/* Tabelas de progresso */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {isLoading ? (
             <>

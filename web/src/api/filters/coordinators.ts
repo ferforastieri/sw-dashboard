@@ -35,7 +35,6 @@ export function useCoordinators(
   return useQuery({
     queryKey: ['coordinators', params],
     queryFn: () => getCoordinators(params),
-    staleTime: 5 * 60 * 1000, // 5 minutes
     ...options,
   })
 }

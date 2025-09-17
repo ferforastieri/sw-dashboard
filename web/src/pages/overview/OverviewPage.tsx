@@ -33,16 +33,13 @@ export function OverviewPage() {
   }
 
   const handleCardClick = (cardType: string) => {
-    // Navega para página de detalhes baseada no tipo do card
     navigate(`/detalhes/overview/${cardType}`)
   }
 
-  // Queries para buscar dados da API
   const { data: metricsData, isLoading: metricsLoading } = useOverviewMetrics()
   const { data: notesData, isLoading: notesLoading } = useNotesData()
   const { data: salesData, isLoading: salesLoading } = useSalesData()
 
-  // Loading state
   const isLoading = metricsLoading || notesLoading || salesLoading
 
   return (
@@ -74,7 +71,6 @@ export function OverviewPage() {
       />
 
       <div className="space-y-6">
-        {/* Primeira linha de cards - Azul claro */}
         <StatsGrid columns={4}>
           {isLoading ? (
             <>
@@ -137,7 +133,6 @@ export function OverviewPage() {
           )}
         </StatsGrid>
 
-        {/* Segunda linha de cards - Escuro */}
         <StatsGrid columns={4}>
           {isLoading ? (
             <>
@@ -200,7 +195,6 @@ export function OverviewPage() {
           )}
         </StatsGrid>
 
-        {/* Tabelas de resumo */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {isLoading ? (
             <>

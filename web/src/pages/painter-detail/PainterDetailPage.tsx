@@ -12,7 +12,7 @@ export default function PainterDetailPage() {
   const { origin, id } = useParams()
   const navigate = useNavigate()
 
-  // Fetch data from APIs
+
   const { data: tableData, isLoading: tableLoading } = useDetailTableData({
     origin: origin!,
     id: id!,
@@ -22,7 +22,6 @@ export default function PainterDetailPage() {
 
   const { data: columnsData, isLoading: columnsLoading } = useDetailColumns(origin!)
 
-  // Função para gerar colunas dinâmicas baseadas na origem (fallback)
   const getColumns = () => {
     switch (origin) {
       case 'overview':
@@ -85,15 +84,13 @@ export default function PainterDetailPage() {
     }
   }
 
-  // Loading state
   const isLoading = tableLoading || columnsLoading
 
-  // Use API data or fallback to mock data
   const columns = columnsData?.columns || getColumns()
   const tableDataArray = tableData?.data || []
 
   const handleBackClick = () => {
-    navigate(-1) // Volta para a página anterior
+    navigate(-1) 
   }
 
   const handleRowClick = (row: any) => {
@@ -103,13 +100,12 @@ export default function PainterDetailPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Dashboard > Detalhes`}
+        title={`Detalhes`}
         subtitle="Dados detalhados"
         sidebarCollapsed={sidebarCollapsed}
         onToggleSidebar={toggleSidebar}
       />
       
-      {/* Back Button */}
       <div className="flex items-center space-x-2">
         <button
           onClick={handleBackClick}
@@ -122,7 +118,6 @@ export default function PainterDetailPage() {
       
       <FilterBar />
       
-      {/* Table Section */}
       <div className="space-y-4">
         <div className="overflow-x-auto">
           {isLoading ? (

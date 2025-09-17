@@ -25,7 +25,6 @@ export function useRegions(
   return useQuery({
     queryKey: ['regions'],
     queryFn: () => getRegions(),
-    staleTime: 5 * 60 * 1000, // 5 minutes
     ...options,
   })
 }

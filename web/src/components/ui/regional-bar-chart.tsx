@@ -33,7 +33,6 @@ const RegionalBarChart = forwardRef<HTMLDivElement, RegionalBarChartProps>(
         </h3>
         
         <div className="space-y-4 h-full flex flex-col">
-          {/* Chart Area */}
           <div className="relative h-28 flex items-end justify-center space-x-6 flex-shrink-0">
             {data.map((item, index) => {
               const barHeight = Math.max((item.value / maxValue) * maxBarHeight, 8)
@@ -51,7 +50,6 @@ const RegionalBarChart = forwardRef<HTMLDivElement, RegionalBarChartProps>(
             })}
           </div>
 
-          {/* Y-axis labels */}
           {showYAxis && (
             <div className="absolute left-2 top-6 h-28 flex flex-col justify-between text-xs text-gray-500 dark:text-gray-400">
               {yAxisLabels.map((label, index) => (

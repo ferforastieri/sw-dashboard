@@ -1,4 +1,3 @@
-import React from 'react'
 import { Shimmer } from './shimmer'
 
 interface SkeletonSummaryTableProps {
@@ -26,12 +25,10 @@ export function SkeletonSummaryTable({
   return (
     <Shimmer className={`bg-white rounded-lg border ${getVariantClasses()} ${className}`}>
       <div className="p-6">
-        {/* Título */}
         {title && (
           <div className="h-6 bg-gray-300 rounded w-40 mb-4"></div>
         )}
         
-        {/* Itens da tabela */}
         <div className="space-y-3">
           {Array.from({ length: 6 }).map((_, index) => (
             <div key={index} className="flex items-center justify-between">

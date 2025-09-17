@@ -23,7 +23,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
     const radius = (size - strokeWidth) / 2
     const circumference = radius * 2 * Math.PI
 
-    // Calculate the main segment (first data point)
+
     const mainData = data[0]
     const mainPercentage = mainData.percentage
     const mainOffset = circumference - (mainPercentage / 100) * circumference
@@ -47,10 +47,8 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
         </div>
         
         <div className="flex flex-col items-center h-full">
-          {/* SVG Donut Chart */}
           <div className="relative flex-shrink-0">
             <svg width={size} height={size} className="transform -rotate-90">
-              {/* Background circle */}
               <circle
                 cx={size / 2}
                 cy={size / 2}
@@ -59,7 +57,6 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                 stroke="#e5e7eb"
                 strokeWidth={strokeWidth}
               />
-              {/* Main segment */}
               <circle
                 cx={size / 2}
                 cy={size / 2}
@@ -74,7 +71,6 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
               />
             </svg>
             
-            {/* Center percentage */}
             <div className="absolute inset-0 flex items-center justify-center">
               <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">
                 {mainPercentage}%
@@ -82,7 +78,6 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
             </div>
           </div>
 
-          {/* Legend */}
           <div className="mt-4 space-y-2 flex-grow flex flex-col justify-center">
             {data.map((item, index) => (
               <div key={index} className="flex items-center space-x-2">

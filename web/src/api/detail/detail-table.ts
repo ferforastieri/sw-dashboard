@@ -1,7 +1,7 @@
 import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
 
-// Types for detail table data
+
 export interface DetailTableRow {
   id: number
   [key: string]: string | number
@@ -21,7 +21,7 @@ interface GetDetailTableParams {
   pageSize?: number
 }
 
-// API function to fetch detail table data
+
 export async function fetchDetailTableData(
   params: GetDetailTableParams
 ): Promise<DetailTableData> {
@@ -32,7 +32,7 @@ export async function fetchDetailTableData(
   return response.data
 }
 
-// React Query hook for detail table data
+
 export function useDetailTableData(
   params: GetDetailTableParams,
   options?: Partial<UseQueryOptions<DetailTableData, Error>>
@@ -40,7 +40,6 @@ export function useDetailTableData(
   return useQuery({
     queryKey: ['detail-table', params.origin, params.id, params.page, params.pageSize],
     queryFn: () => fetchDetailTableData(params),
-    staleTime: 5 * 60 * 1000, // 5 minutes
     enabled: !!params.origin && !!params.id,
     ...options,
   })

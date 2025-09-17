@@ -15,11 +15,11 @@ export interface DailyBarChartProps
 
 const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
   ({ className, title, data, maxValue, ...props }, ref) => {
-    // Se maxValue não for fornecido, calcula automaticamente baseado nos dados
+
     const calculatedMaxValue = maxValue || Math.max(...data.map(d => d.value))
     const maxBarHeight = 120
 
-    // Valores para o eixo Y
+
     const yAxisValues = [200, 150, 100, 50, 0]
 
     return (
@@ -35,9 +35,7 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
           {title}
         </h3>
         
-        {/* Chart Area */}
         <div className="relative h-32 sm:h-40 md:h-48 lg:h-52 xl:h-56">
-          {/* Y-axis labels */}
           <div className="absolute left-0 top-0 h-full flex flex-col justify-between text-xs text-gray-500 dark:text-gray-400 z-10 w-8">
             {yAxisValues.map((value) => (
               <span key={value} className="text-right">
@@ -46,7 +44,6 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
             ))}
           </div>
 
-          {/* Grid lines - atrás das barras */}
           <div className="absolute inset-0 ml-10">
             {yAxisValues.map((value, index) => (
               <div
@@ -57,9 +54,7 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
             ))}
           </div>
 
-          {/* Chart content */}
           <div className="flex items-end justify-between h-full gap-1 ml-10 relative z-20">
-            {/* Barras */}
             {data.map((item, index) => {
               const barHeight = (item.value / calculatedMaxValue) * maxBarHeight
               return (
@@ -73,7 +68,6 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
                       }}
                     />
                   </div>
-                  {/* Datas - apenas no desktop */}
                   <div className="hidden sm:block mt-1 h-4 flex items-center justify-center">
                     <span className="text-xs text-gray-600 dark:text-gray-300 font-medium text-center">
                       {item.date}

@@ -25,20 +25,20 @@ export default function StoreViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
-  // Fetch data from APIs
+
   const { data: metricsData, isLoading: metricsLoading } = useStoreMetrics()
   const { data: chartsData, isLoading: chartsLoading } = useStoreCharts()
   const { data: tableData, isLoading: tableLoading } = useStoreTableData({ page: 1, pageSize: 10 })
 
   const handleCardClick = (cardType: string) => {
-    // Navigate to details page based on card type
+
     navigate(`/detalhes/store/${cardType}`)
   }
 
-  // Loading state
+
   const isLoading = metricsLoading || chartsLoading || tableLoading
 
-  // Prepare metric cards from API data
+
   const metricCards = metricsData ? [
     {
       title: 'Pintores Cadastrados',
@@ -70,13 +70,13 @@ export default function StoreViewPage() {
     }
   ] : []
 
-  // Prepare chart data from API
+
   const chartData = chartsData?.charts || []
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Dashboard > Visão por Lojas"
+        title="Visão por Lojas"
         subtitle="Análise e acompanhamento por loja/revenda"
         sidebarCollapsed={sidebarCollapsed}
         onToggleSidebar={toggleSidebar}
@@ -84,9 +84,7 @@ export default function StoreViewPage() {
       
       <FilterBar />
       
-      {/* Main Content Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 lg:gap-6">
-        {/* Left Side - Metric Cards */}
         <div className="xl:col-span-2 grid grid-cols-2 gap-3 lg:gap-4">
           {isLoading ? (
             <>
@@ -115,7 +113,6 @@ export default function StoreViewPage() {
           )}
         </div>
         
-        {/* Right Side - Bar Charts */}
         <div className="xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6">
           {isLoading ? (
             <>
@@ -137,7 +134,6 @@ export default function StoreViewPage() {
         </div>
       </div>
       
-      {/* Table Section */}
       <div className="space-y-4">
         <div className="overflow-x-auto">
           {isLoading ? (

@@ -84,7 +84,7 @@ export function FilterBar({
     activityLast30Days: false,
   })
 
-  // API queries
+
   const { data: regionsData } = useRegions()
   const { data: citiesData } = useCities({
     stateCode: filters.state || undefined,
@@ -106,7 +106,7 @@ export function FilterBar({
   ) => {
     const newFilters = { ...filters, [key]: value }
 
-    // Reset dependent filters when parent changes
+
     if (key === 'region') {
       newFilters.city = ''
       newFilters.coordinator = ''
@@ -124,7 +124,7 @@ export function FilterBar({
     onFiltersChange?.(newFilters)
   }
 
-  // Transform API data to select options
+
   const regionOptions = useMemo(
     () =>
       regionsData?.items.map((region) => ({
@@ -252,7 +252,6 @@ export function FilterBar({
         className
       )}
     >
-      {/* Primeira linha - Todos os selects e filtros de data */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-9 gap-4">
         {selectFields.map((field) => (
           <Select
@@ -286,7 +285,6 @@ export function FilterBar({
         )}
       </div>
 
-      {/* Segunda linha - Toggles */}
       {toggleFields.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {toggleFields.map((field) => (
