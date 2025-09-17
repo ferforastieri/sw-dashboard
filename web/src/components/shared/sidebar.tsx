@@ -7,11 +7,15 @@ import {
   PaintBrushIcon,
   PaperAirplaneIcon,
   XMarkIcon,
+  ChevronDownIcon,
+  ArrowRightOnRectangleIcon,
+  KeyIcon,
 } from '@heroicons/react/24/outline'
-import { Fragment, useRef, useState } from 'react'
+import { Fragment, useRef, useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 import { ThemeToggle } from '@/components/theme'
+import { Avatar } from '@/components/ui/avatar'
 
 const navigation = [
   { name: 'VISÃO GERAL', href: '/visao-geral', icon: EyeIcon },
@@ -41,6 +45,7 @@ export function Sidebar({
   const sidebarRef = useRef<HTMLDivElement>(null)
   const [touchStart, setTouchStart] = useState<number>(0)
   const [touchEnd, setTouchEnd] = useState<number>(0)
+  const [userMenuOpen, setUserMenuOpen] = useState(false)
 
   const minSwipeDistance = 50
 
@@ -63,6 +68,37 @@ export function Sidebar({
       setSidebarOpen(false)
     }
   }
+
+  const handleUserMenuToggle = () => {
+    setUserMenuOpen(!userMenuOpen)
+  }
+
+  const handleLogout = () => {
+    console.log('Logout clicked')
+    setUserMenuOpen(false)
+  }
+
+  const handleChangePassword = () => {
+    console.log('Change password clicked')
+    setUserMenuOpen(false)
+  }
+
+  // Fechar dropdown quando clicar fora
+  useEffect(() => {
+    const handleClickOutside = () => {
+      if (userMenuOpen) {
+        setUserMenuOpen(false)
+      }
+    }
+
+    if (userMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [userMenuOpen])
 
   return (
     <>
@@ -125,13 +161,13 @@ export function Sidebar({
                     </button>
                   </div>
                 </Transition.Child>
-                <div className="flex grow flex-col gap-y-5 overflow-y-auto px-6 pb-4 relative bg-sherwin-blue dark:bg-gradient-to-b dark:from-gray-900 dark:to-gray-800">
+                <div className="flex grow flex-col overflow-y-auto relative bg-sherwin-blue dark:bg-gradient-to-b dark:from-gray-900 dark:to-gray-800">
                   <div className="absolute inset-0 bg-gradient-to-b from-sherwin-blue to-sherwin-blue-dark dark:from-gray-900 dark:to-gray-800"></div>
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-30"></div>
                   {}
                   <div className="absolute top-4 right-2 w-1 h-8 bg-white/30 rounded-full lg:hidden"></div>
-                  <div className="relative z-10">
-                    <div className="flex h-28 shrink-0 items-center justify-center pt-6 mb-6">
+                  <div className="relative z-10 flex flex-col h-full">
+                    <div className="flex h-28 shrink-0 items-center justify-center pt-6 mb-6 px-6">
                       <div className="p-3 transition-all duration-300 hover:scale-105">
                         <img
                           src={logoSwDark}
@@ -140,7 +176,7 @@ export function Sidebar({
                         />
                       </div>
                     </div>
-                    <nav className="flex flex-1 flex-col">
+                    <nav className="flex flex-1 flex-col px-6">
                       <ul role="list" className="flex flex-1 flex-col gap-y-7">
                         <li>
                           <ul role="list" className="-mx-2 space-y-1">
@@ -165,18 +201,61 @@ export function Sidebar({
                             ))}
                           </ul>
                         </li>
-                        <li className="mt-auto">
-                   <div className={`flex ${collapsed ? 'justify-center' : 'items-center justify-between'} border-t border-white/20 dark:border-gray-600 pt-4`}>
-                     {!collapsed && (
-                       <span className="text-sm text-white/80 dark:text-gray-300">
-                         Tema
-                       </span>
-                     )}
-                     <ThemeToggle />
-                   </div>
-                        </li>
                       </ul>
                     </nav>
+                    
+                    {/* Seção do tema */}
+                    <div className={`flex ${collapsed ? 'justify-center' : 'items-center justify-between'} border-t border-white/20 dark:border-gray-600 pt-4 mb-4 px-6`}>
+                      {!collapsed && (
+                        <span className="text-sm text-white/80 dark:text-gray-300">
+                          Tema
+                        </span>
+                      )}
+                      <ThemeToggle />
+                    </div>
+                    
+                    {/* Seção do usuário */}
+                    <div className="border-t border-white/20 dark:border-gray-600 pt-4 pb-4 px-6">
+                      <div className="flex items-center space-x-3 group relative">
+                        <Avatar 
+                          size="sm" 
+                          fallback="Admin" 
+                          className="bg-white/20 text-white border border-white/30"
+                        />
+                        {!collapsed && (
+                          <div className="flex-1">
+                            <p className="text-sm text-white/80">Admin</p>
+                            <p className="text-xs text-white/60">admin@sw.com</p>
+                          </div>
+                        )}
+                        <button 
+                          onClick={handleUserMenuToggle}
+                          className="text-white/60 hover:text-white transition-colors"
+                        >
+                          <ChevronDownIcon className="h-4 w-4" />
+                        </button>
+                      </div>
+                      
+                      {/* Dropdown do usuário */}
+                      {userMenuOpen && (
+                        <div className="absolute bottom-16 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
+                          <button
+                            onClick={handleChangePassword}
+                            className="flex items-center space-x-3 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                          >
+                            <KeyIcon className="h-4 w-4" />
+                            <span>Alterar Senha</span>
+                          </button>
+                          <button
+                            onClick={handleLogout}
+                            className="flex items-center space-x-3 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                          >
+                            <ArrowRightOnRectangleIcon className="h-4 w-4" />
+                            <span>Sair</span>
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               </Dialog.Panel>
@@ -189,20 +268,20 @@ export function Sidebar({
       <div
         className={`hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:flex-col transition-all duration-300 ${collapsed ? 'lg:w-20' : 'lg:w-72'}`}
       >
-        <div className="flex grow flex-col gap-y-5 overflow-y-auto px-6 pb-4 relative bg-sherwin-blue dark:bg-gradient-to-b dark:from-gray-900 dark:to-gray-800">
+        <div className="flex grow flex-col overflow-y-auto relative bg-sherwin-blue dark:bg-gradient-to-b dark:from-gray-900 dark:to-gray-800">
           <div className="absolute inset-0 bg-gradient-to-b from-sherwin-blue to-sherwin-blue-dark dark:from-gray-900 dark:to-gray-800"></div>
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-30"></div>
-          <div className="relative z-10">
-          <div className={`flex shrink-0 items-center justify-center pt-6 mb-6 transition-all duration-300 overflow-hidden ${collapsed ? 'h-0 opacity-0 -translate-y-4' : 'h-28 opacity-100 translate-y-0'}`}>
-            <div className="p-3 transition-all duration-300 hover:scale-105">
-              <img
-                src={logoSwDark}
-                alt="Sherwin Williams PRO"
-                className="h-24 w-auto transition-all duration-300"
-              />
+          <div className="relative z-10 flex flex-col h-full">
+            <div className={`flex shrink-0 items-center justify-center pt-6 mb-6 transition-all duration-300 overflow-hidden px-6 ${collapsed ? 'h-0 opacity-0 -translate-y-4' : 'h-28 opacity-100 translate-y-0'}`}>
+              <div className="p-3 transition-all duration-300 hover:scale-105">
+                <img
+                  src={logoSwDark}
+                  alt="Sherwin Williams PRO"
+                  className="h-24 w-auto transition-all duration-300"
+                />
+              </div>
             </div>
-          </div>
-            <nav className="flex flex-1 flex-col">
+            <nav className="flex flex-1 flex-col px-6">
               <ul role="list" className="flex flex-1 flex-col gap-y-7">
                 <li>
                   <ul role="list" className="-mx-2 space-y-1">
@@ -231,18 +310,61 @@ export function Sidebar({
                     ))}
                   </ul>
                 </li>
-                <li className="mt-auto">
-                   <div className={`flex ${collapsed ? 'justify-center' : 'items-center justify-between'} border-t border-white/20 dark:border-gray-600 pt-4`}>
-                     {!collapsed && (
-                       <span className="text-sm text-white/80 dark:text-gray-300">
-                         Tema
-                       </span>
-                     )}
-                     <ThemeToggle />
-                   </div>
-                </li>
               </ul>
             </nav>
+            
+            {/* Seção do tema */}
+            <div className={`flex ${collapsed ? 'justify-center' : 'items-center justify-between'} border-t border-white/20 dark:border-gray-600 pt-4 mb-4 px-6`}>
+              {!collapsed && (
+                <span className="text-sm text-white/80 dark:text-gray-300">
+                  Tema
+                </span>
+              )}
+              <ThemeToggle />
+            </div>
+            
+            {/* Seção do usuário */}
+            <div className="border-t border-white/20 dark:border-gray-600 pt-4 pb-4 px-6">
+              <div className="flex items-center space-x-3 group relative">
+                <Avatar 
+                  size="sm" 
+                  fallback="Admin" 
+                  className="bg-white/20 text-white border border-white/30"
+                />
+                {!collapsed && (
+                  <div className="flex-1">
+                    <p className="text-sm text-white/80">Admin</p>
+                    <p className="text-xs text-white/60">admin@sw.com</p>
+                  </div>
+                )}
+                <button 
+                  onClick={handleUserMenuToggle}
+                  className="text-white/60 hover:text-white transition-colors"
+                >
+                  <ChevronDownIcon className="h-4 w-4" />
+                </button>
+              </div>
+              
+              {/* Dropdown do usuário */}
+              {userMenuOpen && (
+                <div className="absolute bottom-16 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
+                  <button
+                    onClick={handleChangePassword}
+                    className="flex items-center space-x-3 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  >
+                    <KeyIcon className="h-4 w-4" />
+                    <span>Alterar Senha</span>
+                  </button>
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center space-x-3 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  >
+                    <ArrowRightOnRectangleIcon className="h-4 w-4" />
+                    <span>Sair</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
