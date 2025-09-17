@@ -9,13 +9,16 @@ import { Link, useNavigate } from 'react-router-dom'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 import { ThemeToggle } from '@/components/theme'
 import { Button, Checkbox, Input } from '@/components/ui'
+import { formatAndValidateCPF } from '@/utils'
+import { useToast } from '@/contexts/toast-context'
 
 export function LoginPage() {
   const navigate = useNavigate()
+  const { showToast } = useToast()
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
-    email: '',
+    cpf: '',
     password: '',
   })
 
@@ -31,10 +34,22 @@ export function LoginPage() {
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }))
+    const { name, value } = e.target
+    
+    if (name === 'cpf') {
+      const formattedCPF = formatAndValidateCPF(value, () => {
+        showToast('error', 'CPF inválido', 'Por favor, verifique o CPF digitado')
+      })
+      setFormData((prev) => ({
+        ...prev,
+        [name]: formattedCPF,
+      }))
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }))
+    }
   }
 
   return (
@@ -84,12 +99,12 @@ export function LoginPage() {
         <div className="bg-white/10 dark:bg-gray-800/50 backdrop-blur-lg rounded-2xl p-8 shadow-2xl border border-white/20 dark:border-gray-700">
           <form onSubmit={handleSubmit} className="space-y-6">
             <Input
-              label="E-mail"
-              type="email"
-              name="email"
-              value={formData.email}
+              label="CPF"
+              type="text"
+              name="cpf"
+              value={formData.cpf}
               onChange={handleInputChange}
-              placeholder="seu@email.com"
+              placeholder="000.000.000-00"
               leftIcon={<UserIcon />}
               required
               className="bg-white/90 dark:bg-gray-700 border-white/30 dark:border-gray-600"
@@ -140,17 +155,6 @@ export function LoginPage() {
             </Button>
           </form>
 
-          <div className="mt-8 pt-6 border-t border-white/20 dark:border-gray-600 text-center">
-            <p className="text-white/80 dark:text-gray-300 text-sm">
-              Não tem uma conta?{' '}
-              <Link
-                to="/register"
-                className="text-white hover:text-white/80 dark:text-gray-100 font-medium transition-colors"
-              >
-                Cadastre-se
-              </Link>
-            </p>
-          </div>
         </div>
 
         {}

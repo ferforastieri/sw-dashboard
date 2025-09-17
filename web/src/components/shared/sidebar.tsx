@@ -13,7 +13,7 @@ import {
 } from '@heroicons/react/24/outline'
 import { Fragment, useRef, useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { toast } from 'sonner'
+import { useToast } from '@/contexts/toast-context'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 import { ThemeToggle } from '@/components/theme'
 import { Avatar } from '@/components/ui/avatar'
@@ -44,6 +44,7 @@ export function Sidebar({
 }: SidebarProps) {
   const location = useLocation()
   const navigate = useNavigate()
+  const { showToast } = useToast()
   const sidebarRef = useRef<HTMLDivElement>(null)
   const [touchStart, setTouchStart] = useState<number>(0)
   const [touchEnd, setTouchEnd] = useState<number>(0)
@@ -77,10 +78,7 @@ export function Sidebar({
 
   const handleLogout = () => {
     setUserMenuOpen(false)
-    toast.success('Até mais!', {
-      description: 'Você foi desconectado com sucesso',
-      duration: 3000,
-    })
+    showToast('success', 'Até mais!', 'Você foi desconectado com sucesso')
     navigate('/login')
   }
 
