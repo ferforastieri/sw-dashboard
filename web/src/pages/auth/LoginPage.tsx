@@ -33,10 +33,10 @@ export function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center p-4 relative">
       {}
-      <div className="absolute inset-0 dark:hidden" style={{ background: 'linear-gradient(135deg, #5382ea 0%, #4a73d1 100%)' }}></div>
+      <div className="absolute inset-0 dark:hidden" style={{ background: 'linear-gradient(135deg, #003C82 0%, #002a5c 100%)' }}></div>
       
       {}
-      <div className="absolute inset-0 hidden dark:block" style={{ background: 'linear-gradient(135deg, rgb(17 24 39) 0%, rgb(31 41 55) 100%)' }}></div>
+      <div className="absolute inset-0 hidden dark:block" style={{ background: 'linear-gradient(135deg, #001a3d 0%, #003C82 100%)' }}></div>
       {}
       <div className="absolute top-4 right-4 z-10">
         <ThemeToggle />
@@ -90,7 +90,7 @@ export function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="hover:text-sherwin-blue transition-colors"
+                  className="hover:text-sherwin-blue transition-colors text-gray-500"
                 >
                   {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
                 </button>
@@ -114,9 +114,10 @@ export function LoginPage() {
 
             <Button
               type="submit"
+              variant="outline"
               size="lg"
               loading={loading}
-              className="w-full bg-white text-sherwin-blue hover:bg-gray-100 shadow-lg font-semibold"
+              className="w-full bg-white border-sherwin-blue text-sherwin-blue hover:bg-sherwin-blue hover:text-white"
             >
               {loading ? 'Entrando...' : 'Entrar'}
             </Button>

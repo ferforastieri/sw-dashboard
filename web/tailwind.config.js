@@ -27,8 +27,8 @@ export default {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
         },
-        'sherwin-blue': '#5382ea',
-        'sherwin-blue-dark': '#4a73d1',
+        'sherwin-blue': '#003C82',
+        'sherwin-blue-dark': '#002a5c',
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',
