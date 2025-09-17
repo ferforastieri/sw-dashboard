@@ -4,7 +4,6 @@ import {
   ChartBarIcon,
   DocumentTextIcon,
   EyeIcon,
-  InboxIcon,
   PaintBrushIcon,
   PaperAirplaneIcon,
   XMarkIcon,
@@ -18,10 +17,9 @@ const navigation = [
   { name: 'VISÃO GERAL', href: '/visao-geral', icon: EyeIcon },
   { name: 'ACHE SEU PINTOR', href: '/ache-seu-pintor', icon: PaintBrushIcon },
   { name: 'SW PRO CURSOS', href: '/cursos', icon: AcademicCapIcon },
-  { name: 'RESCATES', href: '/rescates', icon: DocumentTextIcon },
-  { name: 'NOTAS ENVIADAS', href: '/notas', icon: PaperAirplaneIcon },
-  { name: 'COMPARATIVOS', href: '/comparativos', icon: ChartBarIcon },
-  { name: 'RECIÃO', href: '/reciao', icon: InboxIcon },
+  { name: 'VISÃO POR REGIÃO', href: '/visao-por-regiao', icon: DocumentTextIcon },
+  { name: 'VISAO POR PREMIOS', href: '/visao-por-premios', icon: PaperAirplaneIcon },
+  { name: 'VISAO POR LOJAS', href: '/visao-por-lojas', icon: ChartBarIcon },
 ]
 
 function classNames(...classes: string[]) {

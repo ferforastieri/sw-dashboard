@@ -6,6 +6,7 @@ import { NotFound } from './components/shared/not-found'
 import { LoginPage } from './pages/auth'
 import { FindYourPainterPage } from './pages/find-your-painter'
 import { OverviewPage } from './pages/overview'
+import { StoreViewPage } from './pages/store-view'
 import { SwProCoursesPage } from './pages/sw-pro-courses'
 
 export const router = createBrowserRouter([
@@ -49,6 +50,17 @@ export const router = createBrowserRouter([
         {
           index: true,
           element: <SwProCoursesPage />,
+        },
+    ],
+  },
+  {
+    path: '/visao-por-regiao',
+    element: <SidebarLayout />,
+    errorElement: <ErrorPage />,
+    children: [
+        {
+          index: true,
+          element: <StoreViewPage />,
         },
     ],
   },
