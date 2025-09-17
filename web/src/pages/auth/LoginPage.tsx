@@ -160,7 +160,7 @@ export function LoginPage() {
         {}
         <div className="text-center mt-8">
           <p className="text-white/60 dark:text-gray-400 text-xs">
-            © 2024 Sherwin Williams PRO. Todos os direitos reservados.
+            © {new Date().getFullYear()} Sherwin Williams PRO. Todos os direitos reservados.
           </p>
         </div>
       </div>
