@@ -13,7 +13,7 @@ import {
   AcademicCapIcon
 } from '@heroicons/react/24/outline'
 
-export default function StoreViewPage() {
+export default function RegionViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
 
   // Mock data for metric cards

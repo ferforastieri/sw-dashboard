@@ -7,7 +7,7 @@ import { LoginPage } from './pages/auth'
 import { FindYourPainterPage } from './pages/find-your-painter'
 import { OverviewPage } from './pages/overview'
 import { PrizeViewPage } from './pages/prize-view'
-import { StoreViewPage } from './pages/store-view'
+import { RegionViewPage } from './pages/region-view'
 import { SwProCoursesPage } from './pages/sw-pro-courses'
 
 export const router = createBrowserRouter([
@@ -61,7 +61,7 @@ export const router = createBrowserRouter([
     children: [
         {
           index: true,
-          element: <StoreViewPage />,
+          element: <RegionViewPage />,
         },
     ],
   },
