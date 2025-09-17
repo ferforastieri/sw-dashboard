@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { EyeIcon, EyeSlashIcon, UserIcon, LockClosedIcon } from '@heroicons/react/24/outline'
 
 import { Button, Input, Checkbox } from '@/components/ui'
@@ -7,6 +7,7 @@ import { ThemeToggle } from '@/components/theme'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 
 export function LoginPage() {
+  const navigate = useNavigate()
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
@@ -18,9 +19,11 @@ export function LoginPage() {
     e.preventDefault()
     setLoading(true)
     
+    // Simula o tempo de carregamento do login
     await new Promise(resolve => setTimeout(resolve, 2000))
     
-    setLoading(false)
+    // Redireciona para o dashboard sempre, independente dos dados
+    navigate('/dashboard')
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
