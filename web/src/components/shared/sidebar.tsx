@@ -48,28 +48,46 @@ export function Sidebar({
   const { showToast } = useToast()
   const { user, logout } = useAuth()
   const sidebarRef = useRef<HTMLDivElement>(null)
-  const [touchStart, setTouchStart] = useState<number>(0)
-  const [touchEnd, setTouchEnd] = useState<number>(0)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
+  const [mobileUserMenuOpen, setMobileUserMenuOpen] = useState(false)
+  const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null)
+  const [touchEnd, setTouchEnd] = useState<{ x: number; y: number } | null>(null)
 
   const minSwipeDistance = 50
 
   const onTouchStart = (e: React.TouchEvent) => {
-    setTouchEnd(0)
-    setTouchStart(e.targetTouches[0].clientX)
+    setTouchEnd(null)
+    setTouchStart({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY
+    })
   }
 
   const onTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX)
+    setTouchEnd({
+      x: e.targetTouches[0].clientX,
+      y: e.targetTouches[0].clientY
+    })
   }
 
   const onTouchEnd = () => {
     if (!touchStart || !touchEnd) return
 
-    const distance = touchStart - touchEnd
-    const isLeftSwipe = distance > minSwipeDistance
+    const distanceX = touchStart.x - touchEnd.x
+    const distanceY = touchStart.y - touchEnd.y
+    const isLeftSwipe = distanceX > minSwipeDistance
+    const isUpSwipe = distanceY > minSwipeDistance
+    const isHorizontalSwipe = Math.abs(distanceX) > Math.abs(distanceY)
+    const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX)
+    const maxVerticalSwipe = 100
 
-    if (isLeftSwipe) {
+    // Swipe horizontal (direita para esquerda) - fechar sidebar
+    if (isLeftSwipe && isHorizontalSwipe && Math.abs(distanceY) < maxVerticalSwipe) {
+      setSidebarOpen(false)
+    }
+
+    // Swipe vertical (baixo para cima) - fechar sidebar
+    if (isUpSwipe && isVerticalSwipe && Math.abs(distanceX) < maxVerticalSwipe) {
       setSidebarOpen(false)
     }
   }
@@ -103,16 +121,27 @@ export function Sidebar({
           setUserMenuOpen(false)
         }
       }
+
+      if (mobileUserMenuOpen) {
+        const target = event.target as Element
+        const mobileDropdown = document.querySelector('[data-mobile-user-dropdown]')
+        const mobileButton = document.querySelector('[data-mobile-user-button]')
+        
+        // Verifica se o clique foi fora do dropdown mobile e do botão
+        if (mobileDropdown && !mobileDropdown.contains(target) && mobileButton && !mobileButton.contains(target)) {
+          setMobileUserMenuOpen(false)
+        }
+      }
     }
 
-    if (userMenuOpen) {
+    if (userMenuOpen || mobileUserMenuOpen) {
       document.addEventListener('mousedown', handleClickOutside)
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
-  }, [userMenuOpen])
+  }, [userMenuOpen, mobileUserMenuOpen])
 
   return (
     <>
@@ -139,49 +168,37 @@ export function Sidebar({
             <Transition.Child
               as={Fragment}
               enter="transition ease-in-out duration-300 transform"
-              enterFrom="-translate-x-full"
-              enterTo="translate-x-0"
+              enterFrom="-translate-y-full"
+              enterTo="translate-y-0"
               leave="transition ease-in-out duration-300 transform"
-              leaveFrom="translate-x-0"
-              leaveTo="-translate-x-full"
+              leaveFrom="translate-y-0"
+              leaveTo="-translate-y-full"
             >
               <Dialog.Panel
-                className="relative mr-16 flex w-full max-w-xs flex-1"
+                className="relative flex w-full flex-1 flex-col"
                 ref={sidebarRef}
                 onTouchStart={onTouchStart}
                 onTouchMove={onTouchMove}
                 onTouchEnd={onTouchEnd}
               >
-                <Transition.Child
-                  as={Fragment}
-                  enter="ease-in-out duration-300"
-                  enterFrom="opacity-0"
-                  enterTo="opacity-100"
-                  leave="ease-in-out duration-300"
-                  leaveFrom="opacity-100"
-                  leaveTo="opacity-0"
-                >
-                  <div className="absolute left-full top-0 flex w-16 justify-center pt-5">
-                    <button
-                      type="button"
-                      className="-m-2.5 p-2.5"
-                      onClick={() => setSidebarOpen(false)}
-                    >
-                      <span className="sr-only">Fechar sidebar</span>
-                      <XMarkIcon
-                        className="h-6 w-6 text-white"
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </div>
-                </Transition.Child>
+                {/* Barra superior mobile - apenas botão fechar */}
+                <div className="flex items-center justify-end bg-sherwin-blue px-4 py-3 text-white">
+                  <button
+                    type="button"
+                    className="p-2 rounded-lg hover:bg-white/10 transition-colors"
+                    onClick={() => setSidebarOpen(false)}
+                  >
+                    <span className="sr-only">Fechar sidebar</span>
+                    <XMarkIcon className="h-6 w-6" aria-hidden="true" />
+                  </button>
+                </div>
                 <div className="flex grow flex-col overflow-y-auto relative bg-sherwin-blue dark:bg-gradient-to-b dark:from-gray-900 dark:to-gray-800">
                   <div className="absolute inset-0 bg-gradient-to-b from-sherwin-blue to-sherwin-blue-dark dark:from-gray-900 dark:to-gray-800"></div>
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-30"></div>
                   {}
                   <div className="absolute top-4 right-2 w-1 h-8 bg-white/30 rounded-full lg:hidden"></div>
                   <div className="relative z-10 flex flex-col h-full">
-                    <div className="flex h-28 shrink-0 items-center justify-center pt-6 mb-6 px-6">
+                    <div className="flex h-28 shrink-0 items-center justify-center pt-2 mb-6 px-6">
                       <div className="p-3 transition-all duration-300 hover:scale-105">
                         <img
                           src={logoSwDark}
