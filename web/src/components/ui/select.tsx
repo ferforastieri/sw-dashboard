@@ -129,7 +129,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
         )}
         
         <div className="relative w-full" ref={selectRef}>
-          {/* Input/Display - MANTENDO O VISUAL ORIGINAL */}
+          {}
           <div
             className={cn(
               'flex h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm cursor-pointer',
@@ -201,10 +201,10 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
             </div>
           </div>
 
-          {/* Dropdown - POSICIONAMENTO SIMPLES */}
+          {}
           {isOpen && (
             <div className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-60 overflow-hidden">
-              {/* Campo de busca no topo */}
+              {}
               {searchable && (
                 <div className="p-3 border-b border-gray-200 dark:border-gray-600 min-w-0">
                   <div className="flex items-center gap-2 min-w-0">
@@ -223,7 +223,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
                 </div>
               )}
               
-              {/* Lista de opções */}
+              {}
               <div className="overflow-y-auto" style={{ maxHeight: '240px' }}>
                 {filteredOptions.length === 0 ? (
                   <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">

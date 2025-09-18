@@ -58,7 +58,7 @@ export function ForgotPasswordPage() {
   if (step === 'success') {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 relative">
-        {/* Background */}
+        {}
         <div
           className="absolute inset-0 dark:hidden"
           style={{
@@ -73,16 +73,16 @@ export function ForgotPasswordPage() {
           }}
         ></div>
 
-        {/* Theme Toggle */}
+        {}
         <div className="absolute top-4 right-4 z-10">
           <ThemeToggle />
         </div>
 
-        {/* Overlay */}
+        {}
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
 
         <div className="w-full max-w-md relative z-10">
-          {/* Logo */}
+          {}
           <div className="text-center mb-8">
             <div className="inline-block mb-6">
               <img
@@ -99,7 +99,7 @@ export function ForgotPasswordPage() {
             </p>
           </div>
 
-          {/* Success Card */}
+          {}
           <div className="bg-white/10 dark:bg-gray-800/50 backdrop-blur-lg rounded-2xl p-8 shadow-2xl border border-white/20 dark:border-gray-700">
             <div className="text-center">
               <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -136,7 +136,7 @@ export function ForgotPasswordPage() {
             </div>
           </div>
 
-          {/* Footer */}
+          {}
           <div className="text-center mt-8">
             <p className="text-white/60 dark:text-gray-400 text-xs">
               © {new Date().getFullYear()} Sherwin Williams PRO. Todos os direitos reservados.
@@ -149,7 +149,7 @@ export function ForgotPasswordPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 relative">
-      {/* Background */}
+      {}
       <div
         className="absolute inset-0 dark:hidden"
         style={{
@@ -164,16 +164,16 @@ export function ForgotPasswordPage() {
         }}
       ></div>
 
-      {/* Theme Toggle */}
+      {}
       <div className="absolute top-4 right-4 z-10">
         <ThemeToggle />
       </div>
 
-      {/* Overlay */}
+      {}
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
 
       <div className="w-full max-w-md relative z-10">
-        {/* Logo */}
+        {}
         <div className="text-center mb-8">
           <div className="inline-block mb-6">
             <img
@@ -190,7 +190,7 @@ export function ForgotPasswordPage() {
           </p>
         </div>
 
-        {/* Form Card */}
+        {}
         <div className="bg-white/10 dark:bg-gray-800/50 backdrop-blur-lg rounded-2xl p-8 shadow-2xl border border-white/20 dark:border-gray-700">
           <form onSubmit={handleSubmit} className="space-y-6">
             <Input
@@ -226,7 +226,7 @@ export function ForgotPasswordPage() {
           </div>
         </div>
 
-        {/* Footer */}
+        {}
         <div className="text-center mt-8">
           <p className="text-white/60 dark:text-gray-400 text-xs">
             © {new Date().getFullYear()} Sherwin Williams PRO. Todos os direitos reservados.

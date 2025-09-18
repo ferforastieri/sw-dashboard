@@ -88,7 +88,7 @@ export function CustomToast({ id, type, title, description, duration = 4000, onC
       `}>
         <div className="relative p-4">
           <div className="flex items-center space-x-3">
-            {/* Ícone */}
+            {}
             <div className={`
               flex-shrink-0 w-8 h-8 rounded-full
               ${config.iconBg}
@@ -97,7 +97,7 @@ export function CustomToast({ id, type, title, description, duration = 4000, onC
               <Icon className={`w-5 h-5 ${config.iconColor}`} />
             </div>
             
-            {/* Conteúdo */}
+            {}
             <div className="flex-1 min-w-0">
               <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
                 {title}
@@ -109,7 +109,7 @@ export function CustomToast({ id, type, title, description, duration = 4000, onC
               )}
             </div>
             
-            {/* Botão de fechar */}
+            {}
             <button
               onClick={handleClose}
               className="flex-shrink-0 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 transition-colors p-1"
@@ -119,7 +119,7 @@ export function CustomToast({ id, type, title, description, duration = 4000, onC
           </div>
         </div>
         
-        {/* Barra de progresso */}
+        {}
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-sherwin-blue/10 dark:bg-sherwin-blue/20">
           <div 
             className="h-full bg-gradient-to-r from-sherwin-blue to-sherwin-blue-dark transition-all ease-linear"

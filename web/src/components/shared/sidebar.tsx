@@ -181,7 +181,7 @@ export function Sidebar({
                 onTouchMove={onTouchMove}
                 onTouchEnd={onTouchEnd}
               >
-                {/* Barra superior mobile - apenas botão fechar */}
+                {}
                 <div className="flex items-center justify-end bg-sherwin-blue px-4 py-3 text-white">
                   <button
                     type="button"
@@ -235,7 +235,7 @@ export function Sidebar({
                       </ul>
                     </nav>
                     
-                    {/* Seção do tema */}
+                    {}
                     <div className={`flex ${collapsed ? 'justify-center' : 'items-center justify-between'} border-t border-white/20 dark:border-gray-600 pt-4 mb-4 px-6`}>
                       {!collapsed && (
                         <span className="text-sm text-white/80 dark:text-gray-300">
@@ -245,7 +245,7 @@ export function Sidebar({
                       <ThemeToggle />
                     </div>
                     
-                    {/* Seção do usuário */}
+                    {}
                     <div className="border-t border-white/20 dark:border-gray-600 pt-4 pb-4 px-6">
                       <button 
                         data-user-button
@@ -268,7 +268,7 @@ export function Sidebar({
                         </div>
                       </button>
                       
-                      {/* Dropdown do usuário */}
+                      {}
                       {userMenuOpen && (
                         <div data-user-dropdown className="absolute bottom-16 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
                           <button
@@ -345,7 +345,7 @@ export function Sidebar({
               </ul>
             </nav>
             
-            {/* Seção do tema */}
+            {}
             <div className={`flex ${collapsed ? 'justify-center' : 'items-center justify-between'} border-t border-white/20 dark:border-gray-600 pt-4 mb-4 px-6`}>
               {!collapsed && (
                 <span className="text-sm text-white/80 dark:text-gray-300">
@@ -355,7 +355,7 @@ export function Sidebar({
               <ThemeToggle />
             </div>
             
-            {/* Seção do usuário */}
+            {}
             <div className="border-t border-white/20 dark:border-gray-600 pt-4 pb-4 px-6">
               <button 
                 data-user-button
@@ -378,7 +378,7 @@ export function Sidebar({
                 </div>
               </button>
               
-              {/* Dropdown do usuário */}
+              {}
               {userMenuOpen && (
                 <div data-user-dropdown className="absolute bottom-16 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
                   <button

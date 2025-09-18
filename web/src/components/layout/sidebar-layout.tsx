@@ -124,10 +124,10 @@ export function SidebarLayout() {
           collapsed={sidebarCollapsed}
         />
 
-        {/* Barra superior mobile com design correto */}
+        {}
         <div className="sticky top-0 z-40 bg-sherwin-blue dark:bg-blue-900 text-white lg:hidden">
           <div className="flex items-center justify-between px-4 py-3">
-            {/* Botão sidebar e logo juntos */}
+            {}
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -138,7 +138,7 @@ export function SidebarLayout() {
                 <Bars3Icon className="h-6 w-6" aria-hidden="true" />
               </button>
               
-              {/* Logo SW */}
+              {}
               <img
                 src={logoSwDark}
                 alt="Sherwin Williams"
@@ -146,14 +146,14 @@ export function SidebarLayout() {
               />
             </div>
 
-            {/* Botões da direita */}
+            {}
             <div className="flex items-center gap-2">
-              {/* Botão tema */}
+              {}
               <div className="p-2">
                 <ThemeToggle />
               </div>
 
-              {/* Botão usuário */}
+              {}
               <div className="relative">
                 <button
                   type="button"
@@ -165,7 +165,7 @@ export function SidebarLayout() {
                   <UserIcon className="h-6 w-6" aria-hidden="true" />
                 </button>
 
-                {/* Dropdown do usuário */}
+                {}
                 {userMenuOpen && (
                   <div 
                     className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50"
