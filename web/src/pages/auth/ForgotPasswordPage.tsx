@@ -37,7 +37,7 @@ export function ForgotPasswordPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    // Validação básica
+    
     if (!email) {
       showToast('error', 'Email obrigatório', 'Por favor, digite seu email')
       return

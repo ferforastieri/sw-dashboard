@@ -48,7 +48,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
     
     const selectId = id || label?.toLowerCase().replace(/\s+/g, '-')
 
-    // Inicializar valores selecionados
+    
     useEffect(() => {
       if (value) {
         setSelectedValues(Array.isArray(value) ? value : [value])
@@ -57,12 +57,12 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
       }
     }, [value])
 
-    // Filtrar opções baseado na busca
+    
     const filteredOptions = options.filter(option =>
       option.label.toLowerCase().includes(searchTerm.toLowerCase())
     )
 
-    // Obter opções selecionadas
+    
     const selectedOptions = options.filter(option => 
       selectedValues.includes(option.value)
     )
@@ -103,7 +103,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
     }
 
 
-    // Fechar dropdown ao clicar fora
+    
     useEffect(() => {
       const handleClickOutside = (event: MouseEvent) => {
         if (selectRef.current && !selectRef.current.contains(event.target as Node)) {

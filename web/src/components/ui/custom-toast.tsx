@@ -48,10 +48,10 @@ export function CustomToast({ id, type, title, description, duration = 4000, onC
   const Icon = config.icon
 
   useEffect(() => {
-    // Animação de entrada
+    
     const timer = setTimeout(() => setIsVisible(true), 10)
     
-    // Auto close
+    
     const closeTimer = setTimeout(() => {
       handleClose()
     }, duration)
@@ -66,7 +66,7 @@ export function CustomToast({ id, type, title, description, duration = 4000, onC
     setIsLeaving(true)
     setTimeout(() => {
       onClose(id)
-    }, 300) // Tempo da animação de saída
+    }, 300) 
   }
 
   return (
@@ -142,7 +142,7 @@ export function CustomToast({ id, type, title, description, duration = 4000, onC
   )
 }
 
-// Hook para gerenciar toasts
+
 export function useCustomToast() {
   const [toasts, setToasts] = useState<ToastProps[]>([])
 

@@ -40,9 +40,9 @@ export function SidebarLayout() {
     logout()
   }
 
-  // Configurações de swipe
+  
   const minSwipeDistance = 50
-  const maxVerticalSwipe = 100 // Máximo de movimento vertical para considerar swipe horizontal
+  const maxVerticalSwipe = 100 
 
   const onTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null)
@@ -71,28 +71,28 @@ export function SidebarLayout() {
     const isHorizontalSwipe = Math.abs(distanceX) > Math.abs(distanceY)
     const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX)
 
-    // Swipe horizontal (esquerda para direita) - abrir sidebar
+    
     if (isRightSwipe && isHorizontalSwipe && Math.abs(distanceY) < maxVerticalSwipe) {
       setSidebarOpen(true)
     }
     
-    // Swipe horizontal (direita para esquerda) - fechar sidebar
+    
     if (isLeftSwipe && isHorizontalSwipe && Math.abs(distanceY) < maxVerticalSwipe) {
       setSidebarOpen(false)
     }
 
-    // Swipe vertical (cima para baixo) - abrir sidebar
+    
     if (isDownSwipe && isVerticalSwipe && Math.abs(distanceX) < maxVerticalSwipe) {
       setSidebarOpen(true)
     }
 
-    // Swipe vertical (baixo para cima) - fechar sidebar
+    
     if (isUpSwipe && isVerticalSwipe && Math.abs(distanceX) < maxVerticalSwipe) {
       setSidebarOpen(false)
     }
   }
 
-  // Fechar dropdown quando clicar fora
+  
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (userMenuOpen) {

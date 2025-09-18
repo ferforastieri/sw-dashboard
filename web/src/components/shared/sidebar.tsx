@@ -81,12 +81,12 @@ export function Sidebar({
     const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX)
     const maxVerticalSwipe = 100
 
-    // Swipe horizontal (direita para esquerda) - fechar sidebar
+    
     if (isLeftSwipe && isHorizontalSwipe && Math.abs(distanceY) < maxVerticalSwipe) {
       setSidebarOpen(false)
     }
 
-    // Swipe vertical (baixo para cima) - fechar sidebar
+    
     if (isUpSwipe && isVerticalSwipe && Math.abs(distanceX) < maxVerticalSwipe) {
       setSidebarOpen(false)
     }
@@ -108,7 +108,7 @@ export function Sidebar({
     setUserMenuOpen(false)
   }
 
-  // Fechar dropdown quando clicar fora
+  
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (userMenuOpen) {
@@ -116,7 +116,7 @@ export function Sidebar({
         const dropdown = document.querySelector('[data-user-dropdown]')
         const button = document.querySelector('[data-user-button]')
         
-        // Verifica se o clique foi fora do dropdown e do botão
+        
         if (dropdown && !dropdown.contains(target) && button && !button.contains(target)) {
           setUserMenuOpen(false)
         }
@@ -127,7 +127,7 @@ export function Sidebar({
         const mobileDropdown = document.querySelector('[data-mobile-user-dropdown]')
         const mobileButton = document.querySelector('[data-mobile-user-button]')
         
-        // Verifica se o clique foi fora do dropdown mobile e do botão
+        
         if (mobileDropdown && !mobileDropdown.contains(target) && mobileButton && !mobileButton.contains(target)) {
           setMobileUserMenuOpen(false)
         }

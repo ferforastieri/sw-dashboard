@@ -27,17 +27,17 @@ export function LoginPage() {
   const loginMutation = useLogin({
     onSuccess: (data) => {
       showToast('success', 'Login realizado!', 'Bem-vindo de volta!')
-      // Usar o método login do AuthProvider
+      
       if (data.data?.token && data.data?.user) {
         login(data.data.user, data.data.token, data.data.refreshToken)
       }
       navigate('/visao-geral')
     },
     onError: () => {
-      // Por enquanto, sempre passar independente do erro
+      
       showToast('success', 'Login realizado!', 'Bem-vindo de volta!')
       
-      // Dados mock para simular login bem-sucedido
+      
       const mockUser = {
         id: '1',
         name: 'Admin',
@@ -48,7 +48,7 @@ export function LoginPage() {
       const mockToken = 'mock-jwt-token-' + Date.now()
       const mockRefreshToken = 'mock-refresh-token-' + Date.now()
       
-      // Usar o método login do AuthProvider
+      
       login(mockUser, mockToken, mockRefreshToken)
       
       navigate('/visao-geral')
@@ -58,13 +58,13 @@ export function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    // Validação básica
+    
     if (!formData.cpf || !formData.password) {
       showToast('error', 'Campos obrigatórios', 'Por favor, preencha todos os campos')
       return
     }
 
-    // Validar CPF antes de enviar
+    
     const cleanCPF = formData.cpf.replace(/\D/g, '')
     if (cleanCPF.length !== 11) {
       showToast('error', 'CPF inválido', 'Por favor, verifique o CPF digitado')
