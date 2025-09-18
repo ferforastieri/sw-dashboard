@@ -260,12 +260,14 @@ export function FilterBar({
             placeholder="Selecione..."
             options={field.options}
             value={filters[field.key as keyof FilterState] as string}
-            onChange={(e) =>
-              handleFilterChange(
-                field.key as keyof FilterState,
-                e.target.value
-              )
-            }
+             onChange={(value) =>
+               handleFilterChange(
+                 field.key as keyof FilterState,
+                 value as string
+               )
+             }
+             mode="single"
+             searchable={true}
           />
         ))}
         
