@@ -5,7 +5,7 @@ import {
   UserIcon,
 } from '@heroicons/react/24/outline'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 import { ThemeToggle } from '@/components/theme'
 import { Button, Checkbox, Input } from '@/components/ui'
@@ -13,6 +13,7 @@ import { formatAndValidateCPF } from '@/utils'
 import { useToast } from '@/contexts/toast-context'
 import { useAuth } from '@/hooks/useAuth'
 import { useLogin } from '@/api/auth'
+import { ChangePasswordModal } from './components/change-password-modal'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -24,6 +25,7 @@ export function LoginPage() {
     password: '',
   })
   const [rememberMe, setRememberMe] = useState(false)
+  const [forgotPasswordModalOpen, setForgotPasswordModalOpen] = useState(false)
 
   const loginMutation = useLogin({
     onSuccess: (data) => {
@@ -171,13 +173,23 @@ export function LoginPage() {
               labelClassName="text-white dark:text-white"
             />
 
-            <div className="flex items-center justify-start text-sm">
+            <div className="flex items-center justify-between text-sm">
               <Checkbox
                 label="Lembrar de mim"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
                 labelClassName="text-white dark:text-white"
               />
+              <Link
+                to="#"
+                onClick={(e) => {
+                  e.preventDefault()
+                  setForgotPasswordModalOpen(true)
+                }}
+                className="text-white hover:text-white/80 dark:text-gray-300 dark:hover:text-gray-100 transition-colors"
+              >
+                Esqueci minha senha
+              </Link>
             </div>
 
             <Button
@@ -193,13 +205,18 @@ export function LoginPage() {
 
         </div>
 
-        {}
         <div className="text-center mt-8">
           <p className="text-white/60 dark:text-gray-400 text-xs">
             © {new Date().getFullYear()} Sherwin Williams PRO. Todos os direitos reservados.
           </p>
         </div>
       </div>
+
+      <ChangePasswordModal
+        isOpen={forgotPasswordModalOpen}
+        onClose={() => setForgotPasswordModalOpen(false)}
+        isForgotPassword={true}
+      />
     </div>
   )
 }

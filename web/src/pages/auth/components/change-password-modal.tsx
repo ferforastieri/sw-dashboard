@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { LockClosedIcon, EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline'
+import { LockClosedIcon, EyeIcon, EyeSlashIcon, UserIcon } from '@heroicons/react/24/outline'
 import { Modal, Button, Input } from '@/components/ui'
 import { useToast } from '@/contexts/toast-context'
 import { useChangePassword } from '@/api/auth'
@@ -7,14 +7,16 @@ import { useChangePassword } from '@/api/auth'
 interface ChangePasswordModalProps {
   isOpen: boolean
   onClose: () => void
+  isForgotPassword?: boolean
 }
 
-export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProps) {
+export function ChangePasswordModal({ isOpen, onClose, isForgotPassword = false }: ChangePasswordModalProps) {
   const { showToast } = useToast()
   const [showCurrentPassword, setShowCurrentPassword] = useState(false)
   const [showNewPassword, setShowNewPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [formData, setFormData] = useState({
+    cpf: '',
     senhaAntiga: '',
     senha: '',
     confirmarSenha: '',
@@ -32,6 +34,7 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
 
   const handleClose = () => {
     setFormData({
+      cpf: '',
       senhaAntiga: '',
       senha: '',
       confirmarSenha: '',
@@ -42,9 +45,16 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    if (!formData.senhaAntiga || !formData.senha || !formData.confirmarSenha) {
-      showToast('error', 'Campos obrigatórios', 'Por favor, preencha todos os campos')
-      return
+    if (isForgotPassword) {
+      if (!formData.cpf || !formData.senha || !formData.confirmarSenha) {
+        showToast('error', 'Campos obrigatórios', 'Por favor, preencha todos os campos')
+        return
+      }
+    } else {
+      if (!formData.senhaAntiga || !formData.senha || !formData.confirmarSenha) {
+        showToast('error', 'Campos obrigatórios', 'Por favor, preencha todos os campos')
+        return
+      }
     }
 
     if (formData.senha !== formData.confirmarSenha) {
@@ -57,10 +67,16 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
       return
     }
 
-    changePasswordMutation.mutate({
-      senhaAntiga: formData.senhaAntiga,
-      senha: formData.senha,
-    })
+    if (isForgotPassword) {
+      // Para esqueci senha, simular validação do CPF
+      showToast('info', 'Funcionalidade não disponível', 'Entre em contato com o administrador para recuperar sua senha')
+      handleClose()
+    } else {
+      changePasswordMutation.mutate({
+        senhaAntiga: formData.senhaAntiga,
+        senha: formData.senha,
+      })
+    }
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -72,27 +88,42 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Alterar Senha" size="md">
+    <Modal isOpen={isOpen} onClose={handleClose} title={isForgotPassword ? "Recuperar Senha" : "Alterar Senha"} size="md">
       <form onSubmit={handleSubmit} className="space-y-4">
-        <Input
-          label="Senha Atual"
-          type={showCurrentPassword ? 'text' : 'password'}
-          name="senhaAntiga"
-          value={formData.senhaAntiga}
-          onChange={handleInputChange}
-          placeholder="Digite sua senha atual"
-          leftIcon={<LockClosedIcon />}
-          rightIcon={
-            <button
-              type="button"
-              onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-              className="hover:text-sherwin-blue transition-colors text-gray-500"
-            >
-              {showCurrentPassword ? <EyeSlashIcon /> : <EyeIcon />}
-            </button>
-          }
-          required
-        />
+        {isForgotPassword && (
+          <Input
+            label="CPF"
+            type="text"
+            name="cpf"
+            value={formData.cpf}
+            onChange={handleInputChange}
+            placeholder="000.000.000-00"
+            leftIcon={<UserIcon />}
+            required
+          />
+        )}
+
+        {!isForgotPassword && (
+          <Input
+            label="Senha Atual"
+            type={showCurrentPassword ? 'text' : 'password'}
+            name="senhaAntiga"
+            value={formData.senhaAntiga}
+            onChange={handleInputChange}
+            placeholder="Digite sua senha atual"
+            leftIcon={<LockClosedIcon />}
+            rightIcon={
+              <button
+                type="button"
+                onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                className="hover:text-sherwin-blue transition-colors text-gray-500"
+              >
+                {showCurrentPassword ? <EyeSlashIcon /> : <EyeIcon />}
+              </button>
+            }
+            required
+          />
+        )}
 
         <Input
           label="Nova Senha"
@@ -148,7 +179,7 @@ export function ChangePasswordModal({ isOpen, onClose }: ChangePasswordModalProp
             loading={changePasswordMutation.isPending}
             disabled={changePasswordMutation.isPending}
           >
-            {changePasswordMutation.isPending ? 'Alterando...' : 'Alterar Senha'}
+            {changePasswordMutation.isPending ? 'Alterando...' : (isForgotPassword ? 'Recuperar Senha' : 'Alterar Senha')}
           </Button>
         </div>
       </form>
