@@ -5,7 +5,7 @@ import {
   UserIcon,
 } from '@heroicons/react/24/outline'
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 import { ThemeToggle } from '@/components/theme'
 import { Button, Checkbox, Input } from '@/components/ui'
@@ -169,19 +169,13 @@ export function LoginPage() {
               className="bg-white/90 dark:bg-gray-700 border-white/30 dark:border-gray-600"
             />
 
-            <div className="flex items-center justify-between text-sm">
+            <div className="flex items-center justify-end text-sm">
               <Checkbox
                 label="Lembrar de mim"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
                 className="text-white/80 dark:text-gray-300"
               />
-              <Link
-                to="/esqueci-a-senha"
-                className="text-white hover:text-white/80 dark:text-gray-300 dark:hover:text-gray-100 transition-colors"
-              >
-                Esqueci minha senha
-              </Link>
             </div>
 
             <Button
