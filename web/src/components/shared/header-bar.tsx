@@ -59,7 +59,6 @@ export function HeaderBar({ onMenuClick }: HeaderBarProps) {
     const isDownSwipe = distanceY < -minSwipeDistance
     const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX)
 
-    // Swipe de cima para baixo para abrir o sidebar
     if (isDownSwipe && isVerticalSwipe && Math.abs(distanceX) < maxHorizontalSwipe) {
       onMenuClick()
     }

@@ -33,11 +33,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   
   useEffect(() => {
-    // Verificar primeiro no localStorage (lembrar de mim)
     let savedToken = localStorage.getItem('token')
     let savedUser = localStorage.getItem('user')
     
-    // Se não encontrar no localStorage, verificar no sessionStorage
     if (!savedToken || !savedUser) {
       savedToken = sessionStorage.getItem('token')
       savedUser = sessionStorage.getItem('user')
@@ -72,12 +70,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setToken(newToken)
     
     if (rememberMe) {
-      // Salvar no localStorage (persistente)
       localStorage.setItem('token', newToken)
       localStorage.setItem('refreshToken', refreshToken)
       localStorage.setItem('user', JSON.stringify(userData))
     } else {
-      // Salvar no sessionStorage (temporário)
       sessionStorage.setItem('token', newToken)
       sessionStorage.setItem('refreshToken', refreshToken)
       sessionStorage.setItem('user', JSON.stringify(userData))

@@ -68,7 +68,6 @@ export function ChangePasswordModal({ isOpen, onClose, isForgotPassword = false 
     }
 
     if (isForgotPassword) {
-      // Para esqueci senha, simular validação do CPF
       showToast('info', 'Funcionalidade não disponível', 'Entre em contato com o administrador para recuperar sua senha')
       handleClose()
     } else {
