@@ -19,7 +19,6 @@ if (env.VITE_ENABLE_API_DELAY) {
 
 api.interceptors.request.use(
   async (config) => {
-
     const token = localStorage.getItem('token')
     if (token) {
       config.headers.Authorization = `Bearer ${token}`

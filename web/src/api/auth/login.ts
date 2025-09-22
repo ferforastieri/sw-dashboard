@@ -3,7 +3,7 @@ import { api } from '@/lib/axios'
 
 export interface LoginRequest {
   cpf: string
-  password: string
+  senha: string
 }
 
 export interface LoginResponse {

@@ -29,23 +29,20 @@ export function LoginPage() {
       showToast('success', 'Login realizado!', 'Bem-vindo de volta!')
       
       if (data.token && data.usuario) {
-        // Converter o formato do backend para o formato esperado pelo frontend
         const userData = {
-          id: '1', // O backend não retorna ID, vamos usar um valor padrão
           name: data.usuario.nome,
           email: data.usuario.email,
           cpf: data.usuario.cpf,
           role: data.usuario.permissao
         }
         
-        login(userData, data.token, '') // refreshToken vazio pois o backend não retorna
+        login(userData, data.token, '')S
         navigate('/visao-geral')
       } else {
         showToast('error', 'Erro no login', 'Dados de autenticação inválidos')
       }
     },
-    onError: (error) => {
-      console.error('Erro no login:', error)
+    onError: () => {
       showToast('error', 'Erro no login', 'CPF ou senha incorretos')
     },
   })
@@ -53,22 +50,23 @@ export function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    
     if (!formData.cpf || !formData.password) {
       showToast('error', 'Campos obrigatórios', 'Por favor, preencha todos os campos')
       return
     }
 
-    
     const cleanCPF = formData.cpf.replace(/\D/g, '')
+    
     if (cleanCPF.length !== 11) {
       showToast('error', 'CPF inválido', 'Por favor, verifique o CPF digitado')
       return
     }
 
+    const cpfLimpo = formData.cpf.replace(/\D/g, '')
+
     loginMutation.mutate({
-      cpf: formData.cpf,
-      password: formData.password,
+      cpf: cpfLimpo,
+      senha: formData.password,
     })
   }
 

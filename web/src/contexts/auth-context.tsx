@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, ReactNode } from 'react
 import { useValidateToken } from '@/api/auth'
 
 interface User {
-  id: string
+  id?: string
   name: string
   email: string
   cpf: string
@@ -35,7 +35,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const savedToken = localStorage.getItem('token')
     const savedUser = localStorage.getItem('user')
-    const savedRefreshToken = localStorage.getItem('refreshToken')
 
     if (savedToken && savedUser) {
       setToken(savedToken)
