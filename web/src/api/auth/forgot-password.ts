@@ -39,17 +39,17 @@ export interface ValidateResetTokenResponse {
 }
 
 export async function forgotPasswordUser(data: ForgotPasswordRequest): Promise<ForgotPasswordResponse> {
-  const response = await api.post<ForgotPasswordResponse>('/auth/forgot-password', data)
+  const response = await api.post<ForgotPasswordResponse>('/sessoes/parceiro/esqueceu-senha', data)
   return response.data
 }
 
 export async function resetPasswordUser(data: ResetPasswordRequest): Promise<ResetPasswordResponse> {
-  const response = await api.post<ResetPasswordResponse>('/auth/reset-password', data)
+  const response = await api.post<ResetPasswordResponse>('/sessoes/parceiro/atualizar-senha', data)
   return response.data
 }
 
 export async function validateResetTokenUser(data: ValidateResetTokenRequest): Promise<ValidateResetTokenResponse> {
-  const response = await api.post<ValidateResetTokenResponse>('/auth/validate-reset-token', data)
+  const response = await api.post<ValidateResetTokenResponse>('/sessoes/parceiro/validar-recuperacao', data)
   return response.data
 }
 

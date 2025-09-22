@@ -28,30 +28,25 @@ export function LoginPage() {
     onSuccess: (data) => {
       showToast('success', 'Login realizado!', 'Bem-vindo de volta!')
       
-      if (data.data?.token && data.data?.user) {
-        login(data.data.user, data.data.token, data.data.refreshToken)
+      if (data.token && data.usuario) {
+        // Converter o formato do backend para o formato esperado pelo frontend
+        const userData = {
+          id: '1', // O backend não retorna ID, vamos usar um valor padrão
+          name: data.usuario.nome,
+          email: data.usuario.email,
+          cpf: data.usuario.cpf,
+          role: data.usuario.permissao
+        }
+        
+        login(userData, data.token, '') // refreshToken vazio pois o backend não retorna
+        navigate('/visao-geral')
+      } else {
+        showToast('error', 'Erro no login', 'Dados de autenticação inválidos')
       }
-      navigate('/visao-geral')
     },
-    onError: () => {
-      
-      showToast('success', 'Login realizado!', 'Bem-vindo de volta!')
-      
-      
-      const mockUser = {
-        id: '1',
-        name: 'Admin',
-        email: 'admin@sw.com',
-        cpf: formData.cpf,
-        role: 'admin'
-      }
-      const mockToken = 'mock-jwt-token-' + Date.now()
-      const mockRefreshToken = 'mock-refresh-token-' + Date.now()
-      
-      
-      login(mockUser, mockToken, mockRefreshToken)
-      
-      navigate('/visao-geral')
+    onError: (error) => {
+      console.error('Erro no login:', error)
+      showToast('error', 'Erro no login', 'CPF ou senha incorretos')
     },
   })
 

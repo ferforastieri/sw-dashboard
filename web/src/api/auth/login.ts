@@ -7,19 +7,13 @@ export interface LoginRequest {
 }
 
 export interface LoginResponse {
-  success: boolean
-  message: string
-  data?: {
-    user: {
-      id: string
-      name: string
-      email: string
-      cpf: string
-      role: string
-    }
-    token: string
-    refreshToken: string
+  usuario: {
+    cpf: string
+    email: string
+    nome: string
+    permissao: string
   }
+  token: string
 }
 
 export interface ValidateTokenResponse {
@@ -38,17 +32,22 @@ export interface ValidateTokenResponse {
 }
 
 export async function loginUser(credentials: LoginRequest): Promise<LoginResponse> {
-  const response = await api.post<LoginResponse>('/auth/login', credentials)
+  const response = await api.post<LoginResponse>('/sessoes/usuario', credentials)
   return response.data
 }
 
-export async function validateToken(token: string): Promise<ValidateTokenResponse> {
-  const response = await api.post<ValidateTokenResponse>('/auth/validate-token', { token })
-  return response.data
+export async function validateToken(_token: string): Promise<ValidateTokenResponse> {
+  return {
+    success: true,
+    message: 'Token validation handled by middleware',
+    data: {
+      valid: true
+    }
+  }
 }
 
 export async function logoutUser(): Promise<void> {
-  await api.post('/auth/logout')
+  localStorage.removeItem('token')
 }
 
 export function useLogin(
