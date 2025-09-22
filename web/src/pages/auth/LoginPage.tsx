@@ -23,6 +23,7 @@ export function LoginPage() {
     cpf: '',
     password: '',
   })
+  const [rememberMe, setRememberMe] = useState(false)
 
   const loginMutation = useLogin({
     onSuccess: (data) => {
@@ -36,7 +37,7 @@ export function LoginPage() {
           role: data.usuario.permissao
         }
         
-        login(userData, data.token, '')S
+        login(userData, data.token, '', rememberMe)
         navigate('/visao-geral')
       } else {
         showToast('error', 'Erro no login', 'Dados de autenticação inválidos')
@@ -171,6 +172,8 @@ export function LoginPage() {
             <div className="flex items-center justify-between text-sm">
               <Checkbox
                 label="Lembrar de mim"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
                 className="text-white/80 dark:text-gray-300"
               />
               <Link

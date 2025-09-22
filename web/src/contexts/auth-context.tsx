@@ -14,7 +14,7 @@ interface AuthContextType {
   token: string | null
   isAuthenticated: boolean
   isLoading: boolean
-  login: (userData: User, token: string, refreshToken: string) => void
+  login: (userData: User, token: string, refreshToken: string, rememberMe?: boolean) => void
   logout: () => void
   refreshToken: () => Promise<boolean>
 }
@@ -33,8 +33,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   
   useEffect(() => {
-    const savedToken = localStorage.getItem('token')
-    const savedUser = localStorage.getItem('user')
+    // Verificar primeiro no localStorage (lembrar de mim)
+    let savedToken = localStorage.getItem('token')
+    let savedUser = localStorage.getItem('user')
+    
+    // Se não encontrar no localStorage, verificar no sessionStorage
+    if (!savedToken || !savedUser) {
+      savedToken = sessionStorage.getItem('token')
+      savedUser = sessionStorage.getItem('user')
+    }
 
     if (savedToken && savedUser) {
       setToken(savedToken)
@@ -60,12 +67,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [token, tokenValidation, isValidating])
 
-  const login = (userData: User, newToken: string, refreshToken: string) => {
+  const login = (userData: User, newToken: string, refreshToken: string, rememberMe: boolean = false) => {
     setUser(userData)
     setToken(newToken)
-    localStorage.setItem('token', newToken)
-    localStorage.setItem('refreshToken', refreshToken)
-    localStorage.setItem('user', JSON.stringify(userData))
+    
+    if (rememberMe) {
+      // Salvar no localStorage (persistente)
+      localStorage.setItem('token', newToken)
+      localStorage.setItem('refreshToken', refreshToken)
+      localStorage.setItem('user', JSON.stringify(userData))
+    } else {
+      // Salvar no sessionStorage (temporário)
+      sessionStorage.setItem('token', newToken)
+      sessionStorage.setItem('refreshToken', refreshToken)
+      sessionStorage.setItem('user', JSON.stringify(userData))
+    }
   }
 
   const logout = () => {
@@ -74,6 +90,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem('token')
     localStorage.removeItem('refreshToken')
     localStorage.removeItem('user')
+    sessionStorage.removeItem('token')
+    sessionStorage.removeItem('refreshToken')
+    sessionStorage.removeItem('user')
   }
 
   const refreshToken = async (): Promise<boolean> => {
