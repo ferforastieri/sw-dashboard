@@ -178,7 +178,7 @@ export function LoginPage() {
                 label="Lembrar de mim"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                labelClassName="text-white dark:text-white"
+                labelClassName="text-white hover:text-white/80 dark:text-gray-300 dark:hover:text-gray-100 transition-colors"
               />
               <Link
                 to="#"
