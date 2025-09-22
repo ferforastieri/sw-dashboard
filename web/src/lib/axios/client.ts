@@ -19,9 +19,15 @@ if (env.VITE_ENABLE_API_DELAY) {
 
 api.interceptors.request.use(
   async (config) => {
-    const token = localStorage.getItem('token')
+    let token = localStorage.getItem('token')
+    if (!token) {
+      token = sessionStorage.getItem('token')
+    }
+    
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`
+
+      config.headers.Authorization = `${token}|${token}|${token}`
+      config.headers.applocation = 'painel'
     }
     return config
   },
