@@ -248,7 +248,7 @@ export function Sidebar({
                     </div>
                     
                     {}
-                    <div className="border-t border-white/20 dark:border-gray-600 pt-4 pb-4 px-6">
+                    <div className="border-t border-white/20 dark:border-gray-600 pt-4 pb-4 px-6 relative">
                       <button 
                         data-user-button
                         onClick={handleUserMenuToggle}
@@ -257,12 +257,12 @@ export function Sidebar({
                         <Avatar 
                           size="sm" 
                           fallback={user?.name || "Admin"} 
-                          className="bg-white/20 text-white border border-white/30"
+                          className="bg-white/20 text-white border border-white/30 flex-shrink-0"
                         />
                         {!collapsed && (
-                          <div className="flex-1">
-                            <p className="text-sm text-white/80">{user?.name || "Admin"}</p>
-                            <p className="text-xs text-white/60">{user?.email || "admin@sw.com"}</p>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm text-white/80 truncate">{user?.name || "Admin"}</p>
+                            <p className="text-xs text-white/60 truncate">{user?.email || "admin@sw.com"}</p>
                           </div>
                         )}
                         <div className="text-white/60 group-hover:text-white transition-colors">
@@ -272,19 +272,19 @@ export function Sidebar({
                       
                       {}
                       {userMenuOpen && (
-                        <div data-user-dropdown className="absolute bottom-16 left-4 right-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
+                        <div data-user-dropdown className="absolute top-full left-6 right-6 mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
                           <button
                             onClick={handleChangePassword}
                             className="flex items-center space-x-3 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                           >
-                            <KeyIcon className="h-4 w-4" />
+                            <KeyIcon className="h-4 w-4 flex-shrink-0" />
                             <span>Alterar Senha</span>
                           </button>
                           <button
                             onClick={handleLogout}
                             className="flex items-center space-x-3 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                           >
-                            <ArrowRightOnRectangleIcon className="h-4 w-4" />
+                            <ArrowRightOnRectangleIcon className="h-4 w-4 flex-shrink-0" />
                             <span>Sair</span>
                           </button>
                         </div>
@@ -367,12 +367,12 @@ export function Sidebar({
                 <Avatar 
                   size="sm" 
                   fallback={user?.name || "Admin"} 
-                  className="bg-white/20 text-white border border-white/30"
+                  className="bg-white/20 text-white border border-white/30 flex-shrink-0"
                 />
                 {!collapsed && (
-                  <div className="flex-1">
-                    <p className="text-sm text-white/80">{user?.name || "Admin"}</p>
-                    <p className="text-xs text-white/60">{user?.email || "admin@sw.com"}</p>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm text-white/80 truncate">{user?.name || "Admin"}</p>
+                    <p className="text-xs text-white/60 truncate">{user?.email || "admin@sw.com"}</p>
                   </div>
                 )}
                 <div className="text-white/60 group-hover:text-white transition-colors">
@@ -387,14 +387,14 @@ export function Sidebar({
                     onClick={handleChangePassword}
                     className="flex items-center space-x-3 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                   >
-                    <KeyIcon className="h-4 w-4" />
+                    <KeyIcon className="h-4 w-4 flex-shrink-0" />
                     <span>Alterar Senha</span>
                   </button>
                   <button
                     onClick={handleLogout}
                     className="flex items-center space-x-3 w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                   >
-                    <ArrowRightOnRectangleIcon className="h-4 w-4" />
+                    <ArrowRightOnRectangleIcon className="h-4 w-4 flex-shrink-0" />
                     <span>Sair</span>
                   </button>
                 </div>
