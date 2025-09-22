@@ -18,6 +18,7 @@ import { useAuth } from '@/hooks/useAuth'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 import { ThemeToggle } from '@/components/theme'
 import { Avatar } from '@/components/ui/avatar'
+import { ChangePasswordModal } from '@/pages/auth/components/change-password-modal'
 
 const navigation = [
   { name: 'VISÃO GERAL', href: '/visao-geral', icon: EyeIcon },
@@ -50,6 +51,7 @@ export function Sidebar({
   const sidebarRef = useRef<HTMLDivElement>(null)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const [mobileUserMenuOpen, setMobileUserMenuOpen] = useState(false)
+  const [changePasswordModalOpen, setChangePasswordModalOpen] = useState(false)
   const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null)
   const [touchEnd, setTouchEnd] = useState<{ x: number; y: number } | null>(null)
 
@@ -104,7 +106,7 @@ export function Sidebar({
   }
 
   const handleChangePassword = () => {
-    console.log('Change password clicked')
+    setChangePasswordModalOpen(true)
     setUserMenuOpen(false)
   }
 
@@ -401,6 +403,11 @@ export function Sidebar({
           </div>
         </div>
       </div>
+      
+      <ChangePasswordModal 
+        isOpen={changePasswordModalOpen}
+        onClose={() => setChangePasswordModalOpen(false)}
+      />
     </>
   )
 }

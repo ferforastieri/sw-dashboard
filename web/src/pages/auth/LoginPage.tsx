@@ -146,6 +146,7 @@ export function LoginPage() {
               leftIcon={<UserIcon />}
               required
               className="bg-white/90 dark:bg-gray-700 border-white/30 dark:border-gray-600"
+              labelClassName="text-white dark:text-white"
             />
 
             <Input
@@ -167,14 +168,15 @@ export function LoginPage() {
               }
               required
               className="bg-white/90 dark:bg-gray-700 border-white/30 dark:border-gray-600"
+              labelClassName="text-white dark:text-white"
             />
 
-            <div className="flex items-center justify-end text-sm">
+            <div className="flex items-center justify-start text-sm">
               <Checkbox
                 label="Lembrar de mim"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="text-white/80 dark:text-gray-300"
+                labelClassName="text-white dark:text-white"
               />
             </div>
 

@@ -7,6 +7,7 @@ export interface CheckboxProps
   label?: string
   description?: string
   error?: string
+  labelClassName?: string
 }
 
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
@@ -16,6 +17,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       label,
       description,
       error,
+      labelClassName,
       id,
       checked: controlledChecked,
       onChange,
@@ -94,7 +96,8 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                     'text-sm font-medium cursor-pointer select-none',
                     'text-gray-900 dark:text-gray-100',
                     props.disabled && 'opacity-50 cursor-not-allowed',
-                    error && 'text-red-600 dark:text-red-400'
+                    error && 'text-red-600 dark:text-red-400',
+                    labelClassName
                   )}
                 >
                   {label}

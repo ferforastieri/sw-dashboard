@@ -7,11 +7,12 @@ export interface InputProps
   error?: string
   leftIcon?: React.ReactNode
   rightIcon?: React.ReactNode
+  labelClassName?: string
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
   (
-    { className, type, label, error, leftIcon, rightIcon, id, ...props },
+    { className, type, label, error, leftIcon, rightIcon, labelClassName, id, ...props },
     ref
   ) => {
     const inputId = id || label?.toLowerCase().replace(/\s+/g, '-')
@@ -21,7 +22,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-sm font-medium text-gray-900 dark:text-gray-100"
+            className={cn(
+              "text-sm font-medium text-gray-900 dark:text-gray-100",
+              labelClassName
+            )}
           >
             {label}
           </label>
