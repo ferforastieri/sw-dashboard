@@ -71,9 +71,11 @@ export function CustomToast({ id, type, title, description, duration = 4000, onC
 
   return (
     <div className={`
-      fixed top-8 left-1/2 transform -translate-x-1/2 z-50
-      max-w-md w-full mx-4
+      fixed top-16 left-4 right-4 z-50
+      max-w-sm w-full
       transition-all duration-300 ease-out
+      sm:top-20 sm:left-1/2 sm:transform sm:-translate-x-1/2 sm:right-auto
+      lg:top-8 lg:left-1/2 lg:transform lg:-translate-x-1/2 lg:max-w-md lg:right-auto
       ${isVisible && !isLeaving 
         ? 'opacity-100 scale-100 translate-y-0' 
         : 'opacity-0 scale-95 -translate-y-4'
