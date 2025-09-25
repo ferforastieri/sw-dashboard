@@ -72,8 +72,16 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
     }
 
     const handleDateSelect = (date: Date) => {
-      const isoDate = date.toISOString().split('T')[0]
-      const [year, month, day] = isoDate.split('-')
+      // Usar métodos locais para evitar problemas de timezone
+      const year = date.getFullYear()
+      const month = String(date.getMonth() + 1).padStart(2, '0')
+      const day = String(date.getDate()).padStart(2, '0')
+      const isoDate = `${year}-${month}-${day}`
+      
+      console.log('🔍 DEBUG - Data clicada:', date)
+      console.log('🔍 DEBUG - Ano:', year, 'Mês:', month, 'Dia:', day)
+      console.log('🔍 DEBUG - Data final:', isoDate)
+      
       setDisplayValue(`${day}/${month}/${year}`)
       setInputValue(isoDate)
       onChange?.(isoDate)
@@ -86,13 +94,16 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
       const startDate = new Date(firstDay)
       startDate.setDate(startDate.getDate() - firstDay.getDay())
       
+      console.log('🔍 DEBUG - Mês atual do calendário:', currentMonth.getMonth() + 1, currentMonth.getFullYear())
+      
       const days = []
       const currentDate = new Date(startDate)
       
       for (let i = 0; i < 42; i++) {
-        const isCurrentMonth = currentDate.getMonth() === currentMonth.getMonth()
-        const isToday = currentDate.toDateString() === today.toDateString()
-        const isSelected = inputValue && currentDate.toISOString().split('T')[0] === inputValue
+        const buttonDate = new Date(currentDate) // Criar cópia para cada botão
+        const isCurrentMonth = buttonDate.getMonth() === currentMonth.getMonth()
+        const isToday = buttonDate.toDateString() === today.toDateString()
+        const isSelected = inputValue && buttonDate.toISOString().split('T')[0] === inputValue
         
         days.push(
           <button
@@ -105,9 +116,9 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
               isToday && 'bg-sherwin-blue/10 text-sherwin-blue font-semibold',
               isSelected && 'bg-sherwin-blue text-white font-semibold hover:bg-sherwin-blue-dark'
             )}
-            onClick={() => handleDateSelect(currentDate)}
+            onClick={() => handleDateSelect(buttonDate)}
           >
-            {currentDate.getDate()}
+            {buttonDate.getDate()}
           </button>
         )
         
@@ -166,8 +177,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
                 variant="ghost"
                 size="sm"
                 onClick={() => {
-                  const newMonth = new Date(currentMonth)
-                  newMonth.setMonth(newMonth.getMonth() - 1)
+                  const newMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1)
                   setCurrentMonth(newMonth)
                 }}
                 className="h-6 w-6 p-0 hover:bg-sherwin-blue/10"
@@ -183,8 +193,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
                 variant="ghost"
                 size="sm"
                 onClick={() => {
-                  const newMonth = new Date(currentMonth)
-                  newMonth.setMonth(newMonth.getMonth() + 1)
+                  const newMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1)
                   setCurrentMonth(newMonth)
                 }}
                 className="h-6 w-6 p-0 hover:bg-sherwin-blue/10"
