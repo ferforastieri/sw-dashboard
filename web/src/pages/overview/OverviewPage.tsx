@@ -11,6 +11,7 @@ import {
   SkeletonSummaryTable
 } from '@/components/loading'
 import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import { 
   useOverviewMetrics,
   useNotesData,
@@ -27,18 +28,34 @@ import {
 export function OverviewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
+  const [filters, setFilters] = useState({
+    region: '',
+    state: '',
+    city: '',
+    coordinator: '',
+    storeType: '',
+    store: '',
+    cluster: '',
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
+    endDate: new Date().toISOString().split('T')[0], // hoje
+    paintersWithCourse: false,
+    inFindYourPainter: false,
+    sentNote: false,
+    redeemed: false,
+    activityLast30Days: false,
+  })
 
-  const handleFiltersChange = (filters: unknown) => {
-    console.log('Filtros aplicados:', filters)
+  const handleFiltersChange = (newFilters: typeof filters) => {
+    setFilters(newFilters)
   }
 
   const handleCardClick = (cardType: string) => {
     navigate(`/detalhes/overview/${cardType}`)
   }
 
-  const { data: metricsData, isLoading: metricsLoading } = useOverviewMetrics()
-  const { data: notesData, isLoading: notesLoading } = useNotesData()
-  const { data: salesData, isLoading: salesLoading } = useSalesData()
+  const { data: metricsData, isLoading: metricsLoading } = useOverviewMetrics(filters)
+  const { data: notesData, isLoading: notesLoading } = useNotesData(filters)
+  const { data: salesData, isLoading: salesLoading } = useSalesData(filters)
 
   const isLoading = metricsLoading || notesLoading || salesLoading
 

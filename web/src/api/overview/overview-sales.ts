@@ -19,18 +19,36 @@ export interface SalesTableData {
 }
 
 
-export async function fetchSalesData(): Promise<SalesTableData> {
-  const response = await api.get('/overview/sales')
+interface SalesParams {
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
+}
+
+export async function fetchSalesData(params: SalesParams = {}): Promise<SalesTableData> {
+  const response = await api.get('/overview/sales', { params })
   return response.data
 }
 
 
 export function useSalesData(
+  params: SalesParams = {},
   options?: Partial<UseQueryOptions<SalesTableData, Error>>
 ) {
   return useQuery({
-    queryKey: ['overview-sales'],
-    queryFn: () => fetchSalesData(),
+    queryKey: ['overview-sales', params],
+    queryFn: () => fetchSalesData(params),
     ...options,
   })
 }

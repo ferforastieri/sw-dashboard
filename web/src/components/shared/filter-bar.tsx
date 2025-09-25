@@ -75,8 +75,8 @@ export function FilterBar({
     storeType: '',
     store: '',
     cluster: '',
-    startDate: '',
-    endDate: '',
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
+    endDate: new Date().toISOString().split('T')[0], // hoje
     paintersWithCourse: false,
     inFindYourPainter: false,
     sentNote: false,
@@ -284,18 +284,25 @@ export function FilterBar({
         ))}
         
         {visibleFields.dateRange && (
-          <>
-            <DatePicker
-              label="De:"
-              value={filters.startDate}
-              onChange={(e) => handleFilterChange('startDate', e.target.value)}
-            />
-            <DatePicker
-              label="Até:"
-              value={filters.endDate}
-              onChange={(e) => handleFilterChange('endDate', e.target.value)}
-            />
-          </>
+          <div className="col-span-full lg:col-span-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="relative">
+                <DatePicker
+                  label="Data Inicial"
+                  value={filters.startDate}
+                  onChange={(value) => handleFilterChange('startDate', value)}
+                />
+              </div>
+              <div className="relative">
+                <DatePicker
+                  label="Data Final"
+                  value={filters.endDate}
+                  onChange={(value) => handleFilterChange('endDate', value)}
+                  className="[&>div:last-child]:right-0"
+                />
+              </div>
+            </div>
+          </div>
         )}
       </div>
 

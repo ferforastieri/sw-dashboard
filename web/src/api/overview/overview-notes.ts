@@ -24,18 +24,36 @@ export interface NotesTableData {
 }
 
 
-export async function fetchNotesData(): Promise<NotesTableData> {
-  const response = await api.get('/overview/notes')
+interface NotesParams {
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
+}
+
+export async function fetchNotesData(params: NotesParams = {}): Promise<NotesTableData> {
+  const response = await api.get('/overview/notes', { params })
   return response.data
 }
 
 
 export function useNotesData(
+  params: NotesParams = {},
   options?: Partial<UseQueryOptions<NotesTableData, Error>>
 ) {
   return useQuery({
-    queryKey: ['overview-notes'],
-    queryFn: () => fetchNotesData(),
+    queryKey: ['overview-notes', params],
+    queryFn: () => fetchNotesData(params),
     ...options,
   })
 }

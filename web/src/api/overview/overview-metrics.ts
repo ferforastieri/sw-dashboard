@@ -32,18 +32,36 @@ export interface OverviewMetricsData {
 }
 
 
-export async function fetchOverviewMetrics(): Promise<OverviewMetricsData> {
-  const response = await api.get('/overview/metrics')
+interface OverviewMetricsParams {
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
+}
+
+export async function fetchOverviewMetrics(params: OverviewMetricsParams = {}): Promise<OverviewMetricsData> {
+  const response = await api.get('/overview/metrics', { params })
   return response.data
 }
 
 
 export function useOverviewMetrics(
+  params: OverviewMetricsParams = {},
   options?: Partial<UseQueryOptions<OverviewMetricsData, Error>>
 ) {
   return useQuery({
-    queryKey: ['overview-metrics'],
-    queryFn: () => fetchOverviewMetrics(),
+    queryKey: ['overview-metrics', params],
+    queryFn: () => fetchOverviewMetrics(params),
     ...options,
   })
 }
