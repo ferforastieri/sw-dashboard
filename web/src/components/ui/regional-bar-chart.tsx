@@ -1,5 +1,6 @@
 import { forwardRef } from 'react'
 import { cn } from '@/lib'
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts'
 
 export interface RegionalBarChartData {
   label: string
@@ -17,46 +18,54 @@ export interface RegionalBarChartProps
 
 const RegionalBarChart = forwardRef<HTMLDivElement, RegionalBarChartProps>(
   ({ className, title, data, maxValue = 25000, showYAxis = true, yAxisLabels = ['25k', '20k', '15k', '10k', '5k', '0'], ...props }, ref) => {
-    const maxBarHeight = 100
-
     return (
       <div
         ref={ref}
         className={cn(
-          'rounded-2xl border-2 border-gray-200 bg-white p-6 shadow-sm flex flex-col dark:border-gray-700 dark:bg-gray-800',
+          'rounded-2xl border-2 border-gray-200 bg-white p-4 shadow-sm flex flex-col dark:border-gray-700 dark:bg-gray-800',
           className
         )}
         {...props}
       >
-        <h3 className="text-sm font-semibold text-sherwin-blue dark:text-sherwin-blue-light mb-4 flex-shrink-0 leading-tight">
+        <h3 className="text-sm font-semibold text-sherwin-blue dark:text-sherwin-blue-light mb-2 flex-shrink-0 leading-tight">
           {title}
         </h3>
         
-        <div className="space-y-4 h-full flex flex-col">
-          <div className="relative h-28 flex items-end justify-center space-x-6 flex-shrink-0">
-            {data.map((item, index) => {
-              const barHeight = Math.max((item.value / maxValue) * maxBarHeight, 8)
-              return (
-                <div key={index} className="flex flex-col items-center">
-                  <div
-                    className="w-10 bg-sherwin-blue rounded-t-lg transition-all duration-500 hover:opacity-80"
-                    style={{ height: `${barHeight}px` }}
-                  />
-                  <span className="text-xs text-gray-600 dark:text-gray-300 mt-2 font-medium">
-                    {item.value.toLocaleString()}
-                  </span>
-                </div>
-              )
-            })}
-          </div>
-
-          {showYAxis && (
-            <div className="absolute left-2 top-6 h-28 flex flex-col justify-between text-xs text-gray-500 dark:text-gray-400">
-              {yAxisLabels.map((label, index) => (
-                <span key={index}>{label}</span>
-              ))}
-            </div>
-          )}
+        <div className="flex-1 min-h-0">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={data} margin={{ top: 5, right: 5, left: 5, bottom: 20 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+              <XAxis 
+                dataKey="label" 
+                tick={{ fontSize: 10, fill: '#6b7280' }}
+                axisLine={{ stroke: '#d1d5db' }}
+                tickLine={{ stroke: '#d1d5db' }}
+                height={50}
+                angle={-45}
+                textAnchor="end"
+                interval={0}
+              />
+              <YAxis 
+                tick={{ fontSize: 10, fill: '#6b7280' }}
+                axisLine={{ stroke: '#d1d5db' }}
+                tickLine={{ stroke: '#d1d5db' }}
+                domain={[0, maxValue]}
+                width={40}
+                tickFormatter={(value) => {
+                  if (value >= 1000) {
+                    return `${(value / 1000).toFixed(0)}k`
+                  }
+                  return value.toString()
+                }}
+              />
+              <Bar 
+                dataKey="value" 
+                fill="#1e40af" 
+                radius={[4, 4, 0, 0]}
+                maxBarSize={24}
+              />
+            </BarChart>
+          </ResponsiveContainer>
         </div>
       </div>
     )

@@ -155,13 +155,15 @@ export default function RegionViewPage() {
           </>
         ) : (
           chartData.map((chart, index) => (
-            <RegionalBarChart
-              key={index}
-              title={chart.title}
-              data={chart.data}
-              maxValue={chart.title === 'R$ Vendido' ? 150000 : 25000}
-              yAxisLabels={chart.title === 'R$ Vendido' ? ['25k', '20k', '15k', '10k', '5k', '0'] : ['25k', '20k', '15k', '10k', '5k', '0']}
-            />
+            <div key={index} className="h-72">
+              <RegionalBarChart
+                title={chart.title}
+                data={chart.data}
+                maxValue={chart.title === 'R$ Vendido' ? 150000 : 25000}
+                yAxisLabels={chart.title === 'R$ Vendido' ? ['25k', '20k', '15k', '10k', '5k', '0'] : ['25k', '20k', '15k', '10k', '5k', '0']}
+                className="h-full"
+              />
+            </div>
           ))
         )}
       </div>
