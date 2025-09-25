@@ -88,6 +88,7 @@ export function SidebarLayout() {
           sidebarOpen={sidebarOpen}
           setSidebarOpen={setSidebarOpen}
           collapsed={sidebarCollapsed}
+          toggleSidebar={toggleSidebar}
         />
 
         <HeaderBar onMenuClick={() => setSidebarOpen(true)} />

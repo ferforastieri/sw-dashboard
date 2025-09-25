@@ -8,6 +8,8 @@ import {
   PaperAirplaneIcon,
   XMarkIcon,
   ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   ArrowRightOnRectangleIcon,
   KeyIcon,
 } from '@heroicons/react/24/outline'
@@ -37,12 +39,14 @@ interface SidebarProps {
   sidebarOpen: boolean
   setSidebarOpen: (open: boolean) => void
   collapsed?: boolean
+  toggleSidebar?: () => void
 }
 
 export function Sidebar({
   sidebarOpen,
   setSidebarOpen,
   collapsed = false,
+  toggleSidebar,
 }: SidebarProps) {
   const location = useLocation()
   const navigate = useNavigate()
@@ -348,13 +352,27 @@ export function Sidebar({
             </nav>
             
             {}
-            <div className={`flex ${collapsed ? 'justify-center' : 'items-center justify-between'} border-t border-white/20 dark:border-gray-600 pt-4 mb-4 px-6`}>
+            <div className={`flex ${collapsed ? 'flex-col items-center gap-2' : 'items-center justify-between'} border-t border-white/20 dark:border-gray-600 pt-4 mb-4 px-6`}>
               {!collapsed && (
                 <span className="text-sm text-white/80 dark:text-gray-300">
                   Tema
                 </span>
               )}
-              <ThemeToggle />
+              <div className={`flex ${collapsed ? 'flex-col' : 'items-center'} gap-2`}>
+                <ThemeToggle />
+                <button
+                  type="button"
+                  className="p-2 rounded-lg hover:bg-white/10 transition-colors text-white/80 hover:text-white"
+                  onClick={() => toggleSidebar?.()}
+                  title={collapsed ? "Expandir sidebar" : "Colapsar sidebar"}
+                >
+                  {collapsed ? (
+                    <ChevronRightIcon className="h-5 w-5" aria-hidden="true" />
+                  ) : (
+                    <ChevronLeftIcon className="h-5 w-5" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
             
             {}
@@ -362,7 +380,7 @@ export function Sidebar({
               <button 
                 data-user-button
                 onClick={handleUserMenuToggle}
-                className="w-full flex items-center space-x-3 group relative cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors text-left"
+                className={`w-full flex items-center ${collapsed ? 'justify-center' : 'space-x-3'} group relative cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors text-left`}
               >
                 <Avatar 
                   size="sm" 
@@ -375,9 +393,11 @@ export function Sidebar({
                     <p className="text-xs text-white/60 truncate">{user?.email || "admin@sw.com"}</p>
                   </div>
                 )}
-                <div className="text-white/60 group-hover:text-white transition-colors">
-                  <ChevronDownIcon className="h-4 w-4" />
-                </div>
+                {!collapsed && (
+                  <div className="text-white/60 group-hover:text-white transition-colors">
+                    <ChevronDownIcon className="h-4 w-4" />
+                  </div>
+                )}
               </button>
               
               {}
