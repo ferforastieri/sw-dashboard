@@ -27,18 +27,36 @@ export interface RegionMetricsData {
 }
 
 
-export async function fetchRegionMetrics(): Promise<RegionMetricsData> {
-  const response = await api.get('/region/metrics')
+export interface RegionMetricsParams {
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
+}
+
+export async function fetchRegionMetrics(params: RegionMetricsParams = {}): Promise<RegionMetricsData> {
+  const response = await api.get('/region/metrics', { params })
   return response.data
 }
 
 
 export function useRegionMetrics(
+  params: RegionMetricsParams = {},
   options?: Partial<UseQueryOptions<RegionMetricsData, Error>>
 ) {
   return useQuery({
-    queryKey: ['region-metrics'],
-    queryFn: () => fetchRegionMetrics(),
+    queryKey: ['region-metrics', params],
+    queryFn: () => fetchRegionMetrics(params),
     ...options,
   })
 }

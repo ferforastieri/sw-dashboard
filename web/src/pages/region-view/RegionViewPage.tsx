@@ -21,15 +21,42 @@ import {
   TrophyIcon,
   AcademicCapIcon
 } from '@heroicons/react/24/outline'
+import { useState } from 'react'
+import { usePagination } from '@/hooks/usePagination'
 
 export default function RegionViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
+  const { page, pageSize, handlePageChange, handlePageSizeChange } = usePagination()
 
+  const [filters, setFilters] = useState({
+    region: '',
+    state: '',
+    city: '',
+    coordinator: '',
+    storeType: '',
+    store: '',
+    cluster: '',
+    startDate: '',
+    endDate: '',
+    paintersWithCourse: false,
+    inFindYourPainter: false,
+    sentNote: false,
+    redeemed: false,
+    activityLast30Days: false
+  })
 
-  const { data: metricsData, isLoading: metricsLoading } = useRegionMetrics()
-  const { data: chartsData, isLoading: chartsLoading } = useRegionCharts()
-  const { data: tableData, isLoading: tableLoading } = useRegionTableData({ page: 1, pageSize: 10 })
+  const handleFiltersChange = (newFilters: typeof filters) => {
+    setFilters(newFilters)
+  }
+
+  const { data: metricsData, isLoading: metricsLoading } = useRegionMetrics(filters)
+  const { data: chartsData, isLoading: chartsLoading } = useRegionCharts(filters)
+  const { data: tableData, isLoading: tableLoading } = useRegionTableData({ 
+    page, 
+    pageSize, 
+    ...filters 
+  })
 
   const handleCardClick = (cardType: string) => {
 
@@ -112,7 +139,10 @@ export default function RegionViewPage() {
         onToggleSidebar={toggleSidebar}
       />
       
-      <FilterBar />
+      <FilterBar 
+        filters={filters}
+        onFiltersChange={handleFiltersChange}
+      />
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {isLoading ? (
@@ -174,11 +204,11 @@ export default function RegionViewPage() {
         <PaginatedTable
           data={tableData?.data || []}
           columns={columns}
-          pageSize={10}
+          pageSize={pageSize}
           totalItems={tableData?.totalItems || 0}
-          currentPage={1}
-          onPageChange={() => {}}
-          onPageSizeChange={() => {}}
+          currentPage={page}
+          onPageChange={handlePageChange}
+          onPageSizeChange={handlePageSizeChange}
         />
       )}
     </div>

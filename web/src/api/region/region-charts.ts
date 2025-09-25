@@ -17,18 +17,36 @@ export interface RegionChartsData {
 }
 
 
-export async function fetchRegionCharts(): Promise<RegionChartsData> {
-  const response = await api.get('/region/charts')
+export interface RegionChartsParams {
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
+}
+
+export async function fetchRegionCharts(params: RegionChartsParams = {}): Promise<RegionChartsData> {
+  const response = await api.get('/region/charts', { params })
   return response.data
 }
 
 
 export function useRegionCharts(
+  params: RegionChartsParams = {},
   options?: Partial<UseQueryOptions<RegionChartsData, Error>>
 ) {
   return useQuery({
-    queryKey: ['region-charts'],
-    queryFn: () => fetchRegionCharts(),
+    queryKey: ['region-charts', params],
+    queryFn: () => fetchRegionCharts(params),
     ...options,
   })
 }
