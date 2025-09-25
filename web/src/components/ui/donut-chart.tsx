@@ -1,6 +1,18 @@
 import { forwardRef } from 'react'
 import { cn } from '@/lib'
-import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
+import { Doughnut } from 'react-chartjs-2'
+import {
+  Chart as ChartJS,
+  ArcElement,
+  Tooltip,
+  Legend,
+} from 'chart.js'
+
+ChartJS.register(
+  ArcElement,
+  Tooltip,
+  Legend
+)
 
 export interface DonutChartData {
   label: string
@@ -18,15 +30,36 @@ export interface DonutChartProps
 
 const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
   ({ className, title, data, showMagnifier = false, ...props }, ref) => {
-    const size = 120
-    const strokeWidth = 20
-    const radius = (size - strokeWidth) / 2
-    const circumference = radius * 2 * Math.PI
+    const chartData = {
+      labels: data.map(item => item.label),
+      datasets: [
+        {
+          data: data.map(item => item.value),
+          backgroundColor: data.map(item => item.color),
+          borderColor: data.map(item => item.color),
+          borderWidth: 1,
+        }
+      ]
+    }
 
-
-    const mainData = data[0]
-    const mainPercentage = mainData.percentage
-    const mainOffset = circumference - (mainPercentage / 100) * circumference
+    const options = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context: any) {
+              const item = data[context.dataIndex]
+              return `${item.label}: ${item.value} (${item.percentage}%)`
+            }
+          }
+        }
+      },
+      cutout: '70%'
+    }
 
     return (
       <div
@@ -41,39 +74,14 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
           <h3 className="text-sm font-semibold text-sherwin-blue dark:text-sherwin-blue-light leading-tight">
             {title}
           </h3>
-          {showMagnifier && (
-            <MagnifyingGlassIcon className="h-5 w-5 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 cursor-pointer flex-shrink-0 ml-2" />
-          )}
         </div>
         
         <div className="flex flex-col items-center h-full">
-          <div className="relative flex-shrink-0">
-            <svg width={size} height={size} className="transform -rotate-90">
-              <circle
-                cx={size / 2}
-                cy={size / 2}
-                r={radius}
-                fill="none"
-                stroke="#e5e7eb"
-                strokeWidth={strokeWidth}
-              />
-              <circle
-                cx={size / 2}
-                cy={size / 2}
-                r={radius}
-                fill="none"
-                stroke={mainData.color}
-                strokeWidth={strokeWidth}
-                strokeDasharray={circumference}
-                strokeDashoffset={mainOffset}
-                strokeLinecap="round"
-                className="transition-all duration-1000 ease-out"
-              />
-            </svg>
-            
-            <div className="absolute inset-0 flex items-center justify-center">
+          <div className="relative flex-shrink-0" style={{ height: '200px', width: '200px' }}>
+            <Doughnut data={chartData} options={options} />
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                {mainPercentage}%
+                {data[0]?.percentage}%
               </span>
             </div>
           </div>
@@ -86,7 +94,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                   style={{ backgroundColor: item.color }}
                 />
                 <span className="text-sm text-gray-600 dark:text-gray-300 truncate">
-                  {item.label}
+                  {item.label}: {item.percentage}%
                 </span>
               </div>
             ))}
