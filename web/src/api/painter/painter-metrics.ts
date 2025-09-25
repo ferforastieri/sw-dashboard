@@ -1,6 +1,6 @@
 import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
-
+import { PainterFilters } from './types'
 
 export interface PainterMetricCard {
   title: string
@@ -26,18 +26,19 @@ export interface PainterMetricsData {
 }
 
 
-export async function fetchPainterMetrics(): Promise<PainterMetricsData> {
-  const response = await api.get('/painter/metrics')
+export async function fetchPainterMetrics(filters: PainterFilters = {}): Promise<PainterMetricsData> {
+  const response = await api.get('/painter/metrics', { params: filters })
   return response.data
 }
 
 
 export function usePainterMetrics(
+  filters: PainterFilters = {},
   options?: Partial<UseQueryOptions<PainterMetricsData, Error>>
 ) {
   return useQuery({
-    queryKey: ['painter-metrics'],
-    queryFn: () => fetchPainterMetrics(),
+    queryKey: ['painter-metrics', filters],
+    queryFn: () => fetchPainterMetrics(filters),
     ...options,
   })
 }

@@ -1,6 +1,6 @@
 import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
-
+import { PainterFilters } from './types'
 
 export interface DailyChartData {
   date: string
@@ -23,18 +23,19 @@ export interface PainterChartsData {
 }
 
 
-export async function fetchPainterCharts(): Promise<PainterChartsData> {
-  const response = await api.get('/painter/charts')
+export async function fetchPainterCharts(filters: PainterFilters = {}): Promise<PainterChartsData> {
+  const response = await api.get('/painter/charts', { params: filters })
   return response.data
 }
 
 
 export function usePainterCharts(
+  filters: PainterFilters = {},
   options?: Partial<UseQueryOptions<PainterChartsData, Error>>
 ) {
   return useQuery({
-    queryKey: ['painter-charts'],
-    queryFn: () => fetchPainterCharts(),
+    queryKey: ['painter-charts', filters],
+    queryFn: () => fetchPainterCharts(filters),
     ...options,
   })
 }

@@ -24,20 +24,38 @@ import {
   AcademicCapIcon,
   GiftIcon
 } from '@heroicons/react/24/outline'
+import { useState } from 'react'
 
 export function FindYourPainterPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
-  const { data: metricsData, isLoading: metricsLoading } = usePainterMetrics()
-  const { data: chartsData, isLoading: chartsLoading } = usePainterCharts()
+  const [filters, setFilters] = useState({
+    region: '',
+    state: '',
+    city: '',
+    coordinator: '',
+    storeType: '',
+    store: '',
+    cluster: '',
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
+    endDate: new Date().toISOString().split('T')[0], // hoje
+    paintersWithCourse: false,
+    inFindYourPainter: false,
+    sentNote: false,
+    redeemed: false,
+    activityLast30Days: false,
+  })
+
+  const handleFiltersChange = (newFilters: typeof filters) => {
+    setFilters(newFilters)
+  }
+
+  const { data: metricsData, isLoading: metricsLoading } = usePainterMetrics(filters)
+  const { data: chartsData, isLoading: chartsLoading } = usePainterCharts(filters)
 
   const handleCardClick = (cardType: string) => {
     navigate(`/detalhes/painter/${cardType}`)
-  }
-
-  const handleFiltersChange = (filters: unknown) => {
-    console.log('Filtros aplicados:', filters)
   }
 
   const isLoading = metricsLoading || chartsLoading
