@@ -173,7 +173,7 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
               </select>
             </div>
             <span className="text-sm text-gray-700 dark:text-gray-300">
-              {startItem}-{endItem}, de {totalItems} clientes
+              {startItem}-{endItem}, de {totalItems} registros
             </span>
           </div>
 

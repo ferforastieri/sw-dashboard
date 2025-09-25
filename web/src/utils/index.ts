@@ -13,3 +13,13 @@ export {
   formatCurrencyForTooltip,
   formatCurrencyForSummary
 } from './format-currency'
+export { 
+  formatDate, 
+  formatDateForTable, 
+  formatDateForCard, 
+  formatDateForChart,
+  formatDateForTooltip,
+  formatDateRelative,
+  formatDateTime,
+  formatDateRange
+} from './format-date'
