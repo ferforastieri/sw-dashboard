@@ -221,6 +221,7 @@ export function Sidebar({
                               <li key={item.name}>
                                 <Link
                                   to={item.href}
+                                  onClick={() => setSidebarOpen(false)}
                                   className={classNames(
                                     location.pathname === item.href
                                       ? 'bg-white/20 text-white border-l-4 border-white shadow-lg transform scale-105 rounded-lg dark:bg-gray-700 dark:text-gray-100 dark:border-gray-300'
