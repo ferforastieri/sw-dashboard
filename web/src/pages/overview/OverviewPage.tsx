@@ -1,4 +1,3 @@
-import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { FilterBar } from '@/components/shared/filter-bar'
 import { PageHeader } from '@/components/shared/page-header'
 import { 
@@ -27,9 +26,9 @@ import {
   TrophyIcon,
   DocumentTextIcon
 } from '@heroicons/react/24/outline'
+import { formatPointsForCard } from '@/utils'
 
 export function OverviewPage() {
-  const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
   const [filters, setFilters] = useState({
     region: '',
@@ -130,7 +129,7 @@ export function OverviewPage() {
               >
                 <MetricCard
                   title={metricsData?.points.delivered.title || "Pontos Entregues"}
-                  value={metricsData?.points.delivered.value || "0"}
+                  value={formatPointsForCard(metricsData?.points.delivered.value) || "0 pts"}
                   trend={metricsData?.points.delivered.trend}
                   icon={Cog6ToothIcon}
                   variant="blue"
@@ -142,7 +141,7 @@ export function OverviewPage() {
               >
                 <MetricCard
                   title={metricsData?.points.used.title || "Pontos utilizados"}
-                  value={metricsData?.points.used.value || "0"}
+                  value={formatPointsForCard(metricsData?.points.used.value) || "0 pts"}
                   trend={metricsData?.points.used.trend}
                   icon={TrophyIcon}
                   variant="blue"

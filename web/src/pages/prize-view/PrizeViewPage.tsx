@@ -22,6 +22,7 @@ import {
   ChartBarIcon,
   CalculatorIcon
 } from '@heroicons/react/24/outline'
+import { formatCurrencyForCard } from '@/utils'
 
 export default function PrizeViewPage() {
   const [filters, setFilters] = useState({
@@ -75,13 +76,13 @@ export default function PrizeViewPage() {
     },
     {
       title: 'R$ Produtos Resgatados',
-      value: metricsData.valueRedeemed.value,
+      value: formatCurrencyForCard(metricsData.valueRedeemed.value),
       icon: CurrencyDollarIcon,
       variant: 'pink' as const
     },
     {
       title: 'R$ Produtos Pontuados',
-      value: metricsData.valuePoints.value,
+      value: formatCurrencyForCard(metricsData.valuePoints.value),
       icon: ChartBarIcon,
       variant: 'pink' as const
     },

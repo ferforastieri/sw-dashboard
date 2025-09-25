@@ -10,7 +10,6 @@ import {
   SkeletonBarChart,
   SkeletonPaginatedTable
 } from '@/components/loading'
-import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
 import { useNavigate } from 'react-router-dom'
 import { useStoreMetrics, useStoreCharts, useStoreTableData } from '@/api/store'
@@ -20,11 +19,11 @@ import {
   CogIcon, 
   TrophyIcon
 } from '@heroicons/react/24/outline'
+import { formatPointsForCard } from '@/utils'
 import { useState } from 'react'
 import { usePagination } from '@/hooks/usePagination'
 
 export default function StoreViewPage() {
-  const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
   const [filters, setFilters] = useState({
     region: '',
@@ -86,14 +85,14 @@ export default function StoreViewPage() {
     },
     {
       title: 'Pontos Entregues',
-      value: metricsData.pointsDelivered.value,
+      value: formatPointsForCard(metricsData.pointsDelivered.value),
       trend: metricsData.pointsDelivered.trend,
       icon: CogIcon,
       variant: 'blue' as const
     },
     {
       title: 'Pontos utilizados',
-      value: metricsData.pointsUsed.value,
+      value: formatPointsForCard(metricsData.pointsUsed.value),
       trend: metricsData.pointsUsed.trend,
       icon: TrophyIcon,
       variant: 'blue' as const

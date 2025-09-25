@@ -21,6 +21,7 @@ import {
   TrophyIcon,
   AcademicCapIcon
 } from '@heroicons/react/24/outline'
+import { formatPointsForCard } from '@/utils'
 import { useState } from 'react'
 import { usePagination } from '@/hooks/usePagination'
 
@@ -84,14 +85,14 @@ export default function RegionViewPage() {
     },
     {
       title: 'Pontos Entregues',
-      value: metricsData.pointsDelivered.value,
+      value: formatPointsForCard(metricsData.pointsDelivered.value),
       trend: metricsData.pointsDelivered.trend,
       icon: CogIcon,
       variant: 'blue' as const
     },
     {
       title: 'Pontos utilizados',
-      value: metricsData.pointsUsed.value,
+      value: formatPointsForCard(metricsData.pointsUsed.value),
       trend: metricsData.pointsUsed.trend,
       icon: TrophyIcon,
       variant: 'blue' as const
