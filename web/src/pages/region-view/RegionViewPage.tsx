@@ -140,7 +140,6 @@ export default function RegionViewPage() {
       />
       
       <FilterBar 
-        filters={filters}
         onFiltersChange={handleFiltersChange}
       />
       
