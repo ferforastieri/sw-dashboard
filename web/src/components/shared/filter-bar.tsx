@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import {
-  CLUSTERS,
-  STATES,
   useCities,
   useCoordinators,
   useRegions,
   useStores,
   useStoreTypes,
+  useClusters,
+  useStates,
 } from '@/api/filters'
 import { DatePicker, Select, Toggle } from '@/components/ui'
 import { cn } from '@/lib'
@@ -86,6 +86,9 @@ export function FilterBar({
 
 
   const { data: regionsData } = useRegions()
+  const { data: statesData } = useStates({
+    regionId: filters.region || undefined,
+  })
   const { data: citiesData } = useCities({
     stateCode: filters.state || undefined,
     regionId: filters.region || undefined,
@@ -99,6 +102,7 @@ export function FilterBar({
     coordinatorId: filters.coordinator || undefined,
   })
   const { data: storeTypesData } = useStoreTypes()
+  const { data: clustersData } = useClusters()
 
   const handleFilterChange = (
     key: keyof FilterState,
@@ -134,10 +138,14 @@ export function FilterBar({
     [regionsData]
   )
 
-  const stateOptions = STATES.map((state) => ({
-    value: state.value,
-    label: state.label,
-  }))
+  const stateOptions = useMemo(
+    () =>
+      statesData?.items.map((state) => ({
+        value: state.code,
+        label: state.name,
+      })) || [],
+    [statesData]
+  )
 
   const cityOptions = useMemo(
     () =>
@@ -175,10 +183,14 @@ export function FilterBar({
     [storesData]
   )
 
-  const clusterOptions = CLUSTERS.map((cluster) => ({
-    value: cluster.value,
-    label: cluster.label,
-  }))
+  const clusterOptions = useMemo(
+    () =>
+      clustersData?.items.map((cluster) => ({
+        value: cluster.id,
+        label: cluster.name,
+      })) || [],
+    [clustersData]
+  )
 
   const selectFields = [
     {
