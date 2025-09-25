@@ -32,11 +32,57 @@ export default function PainterDetailPage() {
     console.log('Row clicked:', row)
   }
 
+  const getPageInfo = () => {
+    switch (origin) {
+      case 'overview':
+        return {
+          title: 'Detalhes - Visão Geral',
+          subtitle: 'Dados detalhados da visão geral'
+        }
+      case 'prize':
+        return {
+          title: 'Detalhes - Visão por Prêmios',
+          subtitle: 'Dados detalhados dos prêmios'
+        }
+      case 'region':
+        return {
+          title: 'Detalhes - Visão por Região',
+          subtitle: 'Dados detalhados da região'
+        }
+      case 'store':
+        return {
+          title: 'Detalhes - Visão por Loja',
+          subtitle: 'Dados detalhados da loja'
+        }
+      case 'painter':
+        return {
+          title: 'Detalhes - Ache Seu Pintor',
+          subtitle: 'Dados detalhados dos pintores'
+        }
+      case 'courses':
+        return {
+          title: 'Detalhes - SW Pro Cursos',
+          subtitle: 'Dados detalhados dos cursos'
+        }
+      default:
+        return {
+          title: 'Detalhes',
+          subtitle: 'Dados detalhados'
+        }
+    }
+  }
+
+  const pageInfo = getPageInfo()
+
+  console.log('🔍 DEBUG - Origin:', origin)
+  console.log('🔍 DEBUG - ID:', id)
+  console.log('🔍 DEBUG - PageInfo:', pageInfo)
+
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Detalhes`}
-        subtitle="Dados detalhados"
+        title={pageInfo.title}
+        subtitle={pageInfo.subtitle}
         sidebarCollapsed={sidebarCollapsed}
         onToggleSidebar={toggleSidebar}
       />

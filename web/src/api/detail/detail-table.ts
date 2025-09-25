@@ -26,8 +26,8 @@ export async function fetchDetailTableData(
   params: GetDetailTableParams
 ): Promise<DetailTableData> {
   const { origin, id, page = 1, pageSize = 10 } = params
-  const response = await api.get(`/detail/${origin}/${id}`, {
-    params: { page, pageSize }
+  const response = await api.get(`/partner/details`, {
+    params: { origin, id, page, pageSize }
   })
   return response.data
 }
