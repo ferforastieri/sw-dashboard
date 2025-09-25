@@ -75,9 +75,6 @@ export default function PainterDetailPage() {
 
   const pageInfo = getPageInfo()
 
-  console.log('🔍 DEBUG - Origin:', origin)
-  console.log('🔍 DEBUG - ID:', id)
-  console.log('🔍 DEBUG - PageInfo:', pageInfo)
 
   return (
     <div className="space-y-6">

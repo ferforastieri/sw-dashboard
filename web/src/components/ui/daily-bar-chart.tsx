@@ -35,9 +35,6 @@ export interface DailyBarChartProps
 const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
   ({ className, title, data, maxValue, ...props }, ref) => {
     // Debug logs para o DailyBarChart
-    console.log('🔍 DEBUG DailyBarChart - title:', title)
-    console.log('🔍 DEBUG DailyBarChart - data:', data)
-    console.log('🔍 DEBUG DailyBarChart - data length:', data?.length)
     
     const chartData = {
       labels: data.map(d => d.date),

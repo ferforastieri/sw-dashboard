@@ -34,14 +34,12 @@ export function formatCurrency(
     // Remove símbolos de moeda e espaços para extrair apenas o número
     const cleanValue = value.replace(/[R$\s]/g, '').replace(',', '.');
     numValue = parseFloat(cleanValue);
-    console.log('🔍 [formatCurrency] String limpa:', cleanValue, 'Valor convertido:', numValue);
   } else {
     numValue = value;
   }
 
   // Se não é um número válido
   if (isNaN(numValue)) {
-    console.log('🔍 [formatCurrency] Valor não é um número válido, retornando 0,00');
     return showSymbol ? `${symbol} 0,00` : '0,00'
   }
 
@@ -87,9 +85,7 @@ export function formatCurrencyForTable(value: number | string | null | undefined
  * @returns String formatada para card
  */
 export function formatCurrencyForCard(value: number | string | null | undefined): string {
-  console.log('🔍 [formatCurrencyForCard] Valor recebido:', value, 'Tipo:', typeof value);
   const result = formatCurrency(value, { showSymbol: true, symbol: 'R$', compact: false });
-  console.log('🔍 [formatCurrencyForCard] Resultado:', result);
   return result;
 }
 

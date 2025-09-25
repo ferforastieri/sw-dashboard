@@ -78,9 +78,6 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
       const day = String(date.getDate()).padStart(2, '0')
       const isoDate = `${year}-${month}-${day}`
       
-      console.log('🔍 DEBUG - Data clicada:', date)
-      console.log('🔍 DEBUG - Ano:', year, 'Mês:', month, 'Dia:', day)
-      console.log('🔍 DEBUG - Data final:', isoDate)
       
       setDisplayValue(`${day}/${month}/${year}`)
       setInputValue(isoDate)
@@ -94,7 +91,6 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
       const startDate = new Date(firstDay)
       startDate.setDate(startDate.getDate() - firstDay.getDay())
       
-      console.log('🔍 DEBUG - Mês atual do calendário:', currentMonth.getMonth() + 1, currentMonth.getFullYear())
       
       const days = []
       const currentDate = new Date(startDate)
