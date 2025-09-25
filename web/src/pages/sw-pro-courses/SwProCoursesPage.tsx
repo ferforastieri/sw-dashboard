@@ -24,22 +24,38 @@ import {
   AcademicCapIcon,
   GiftIcon
 } from '@heroicons/react/24/outline'
+import { useState } from 'react'
 
 export function SwProCoursesPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
+  const [filters, setFilters] = useState({
+    region: '',
+    state: '',
+    city: '',
+    coordinator: '',
+    storeType: '',
+    store: '',
+    cluster: '',
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
+    endDate: new Date().toISOString().split('T')[0], // hoje
+    paintersWithCourse: false,
+    inFindYourPainter: false,
+    sentNote: false,
+    redeemed: false,
+    activityLast30Days: false,
+  })
 
-  const { data: metricsData, isLoading: metricsLoading } = useCourseMetrics()
-  const { data: chartsData, isLoading: chartsLoading } = useCourseCharts()
-
-  const handleCardClick = (cardType: string) => {
-
-    navigate(`/detalhes/courses/${cardType}`)
+  const handleFiltersChange = (newFilters: typeof filters) => {
+    setFilters(newFilters)
   }
 
-  const handleFiltersChange = (filters: unknown) => {
-    console.log('Filtros aplicados:', filters)
+  const { data: metricsData, isLoading: metricsLoading } = useCourseMetrics(filters)
+  const { data: chartsData, isLoading: chartsLoading } = useCourseCharts(filters)
+
+  const handleCardClick = (cardType: string) => {
+    navigate(`/detalhes/courses/${cardType}`)
   }
 
 
@@ -228,13 +244,13 @@ export function SwProCoursesPage() {
                 title="Top Aulas"
                 data={topAulasData}
                 maxValue={4500}
-                className="h-64"
+                className="min-h-64 max-h-96 overflow-y-auto"
               />
               <ProgressTable
                 title="Top Cursos"
                 data={topCursosData}
                 maxValue={3400}
-                className="h-64"
+                className="min-h-64 max-h-96 overflow-y-auto"
               />
             </>
           )}

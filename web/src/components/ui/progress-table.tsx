@@ -57,7 +57,7 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
           {title}
         </h3>
         
-        <div className="grid grid-cols-4 gap-4 mb-3 pb-2 border-b border-gray-200 dark:border-gray-600">
+        <div className="grid grid-cols-4 gap-2 mb-3 pb-2 border-b border-gray-200 dark:border-gray-600">
           <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 text-center">#</div>
           <div className="text-xs font-semibold text-gray-600 dark:text-gray-400">Nome</div>
           <div className="text-xs font-semibold text-gray-600 dark:text-gray-400">% Pintores</div>
@@ -68,17 +68,17 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
           {data.map((item, index) => {
             const percentage = (item.value / tableMaxValue) * 100
             return (
-              <div key={item.id} className="grid grid-cols-4 gap-4 items-center">
+              <div key={item.id} className="grid grid-cols-4 gap-2 items-center">
                 <div className="text-xs font-medium text-gray-600 dark:text-gray-300 text-center">
                   {index + 1}
                 </div>
                 
-                <div className="text-xs font-medium text-gray-900 dark:text-gray-100 truncate">
+                <div className="text-xs font-medium text-gray-900 dark:text-gray-100 truncate min-w-0" title={item.name}>
                   {item.name}
                 </div>
                 
-                <div className="flex items-center space-x-2">
-                  <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                <div className="flex items-center space-x-1">
+                  <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2 min-w-0">
                     <div
                       className={cn(
                         'h-2 rounded-full transition-all duration-500',
@@ -87,14 +87,14 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
                       style={{ width: `${percentage}%` }}
                     />
                   </div>
-                  <span className="text-xs text-gray-600 dark:text-gray-400 w-8 text-right">
+                  <span className="text-xs text-gray-600 dark:text-gray-400 w-6 text-right flex-shrink-0">
                     {percentage.toFixed(0)}%
                   </span>
                 </div>
                 
                 <div className="flex justify-center">
                   <span className={cn(
-                    'px-3 py-1 rounded-full text-xs font-medium',
+                    'px-2 py-1 rounded-full text-xs font-medium',
                     getColorClasses(item.color)
                   )}>
                     {item.value.toLocaleString()}

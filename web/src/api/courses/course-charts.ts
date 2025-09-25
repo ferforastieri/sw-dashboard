@@ -1,6 +1,6 @@
 import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
-
+import { CourseFilters } from './types'
 
 export interface DailyChartData {
   date: string
@@ -22,18 +22,20 @@ export interface CourseChartsData {
 }
 
 
-export async function fetchCourseCharts(): Promise<CourseChartsData> {
-  const response = await api.get('/courses/charts')
+
+export async function fetchCourseCharts(filters: CourseFilters = {}): Promise<CourseChartsData> {
+  const response = await api.get('/courses/charts', { params: filters })
   return response.data
 }
 
 
 export function useCourseCharts(
+  filters: CourseFilters = {},
   options?: Partial<UseQueryOptions<CourseChartsData, Error>>
 ) {
   return useQuery({
-    queryKey: ['course-charts'],
-    queryFn: () => fetchCourseCharts(),
+    queryKey: ['course-charts', filters],
+    queryFn: () => fetchCourseCharts(filters),
     staleTime: 5 * 60 * 1000, 
     ...options,
   })
