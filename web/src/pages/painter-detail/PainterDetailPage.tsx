@@ -6,18 +6,19 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useDetailTableData } from '@/api/detail'
 import { painterDetailColumns } from './components'
 import { ArrowLeftIcon } from '@heroicons/react/24/outline'
+import { usePagination } from '@/hooks/usePagination'
 
 export default function PainterDetailPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const { origin, id } = useParams()
   const navigate = useNavigate()
-
+  const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
   const { data: tableData, isLoading: tableLoading } = useDetailTableData({
     origin: origin!,
     id: id!,
-    page: 1,
-    pageSize: 10
+    page: pagination.page,
+    pageSize: pagination.pageSize
   })
 
   const isLoading = tableLoading
@@ -105,8 +106,11 @@ export default function PainterDetailPage() {
             <PaginatedTable
               columns={columns}
               data={tableDataArray}
-              pageSize={10}
-              totalItems={tableData?.totalItems || tableDataArray.length}
+              pageSize={pagination.pageSize}
+              totalItems={tableData?.totalItems || 0}
+              currentPage={pagination.page}
+              onPageChange={pagination.handlePageChange}
+              onPageSizeChange={pagination.handlePageSizeChange}
               onRowClick={handleRowClick}
             />
           )}
