@@ -4,7 +4,9 @@ import { PageHeader } from '@/components/shared/page-header'
 import { 
   MetricCard, 
   StatsGrid, 
-  SummaryTable
+  SummaryTable,
+  BarChart,
+  DonutChart
 } from '@/components/ui'
 import { 
   SkeletonMetricCard,
@@ -15,7 +17,8 @@ import { useState } from 'react'
 import { 
   useOverviewMetrics,
   useNotesData,
-  useSalesData
+  useSalesData,
+  useOverviewCharts
 } from '@/api/overview'
 import { 
   PlusIcon, 
@@ -56,8 +59,9 @@ export function OverviewPage() {
   const { data: metricsData, isLoading: metricsLoading } = useOverviewMetrics(filters)
   const { data: notesData, isLoading: notesLoading } = useNotesData(filters)
   const { data: salesData, isLoading: salesLoading } = useSalesData(filters)
+  const { data: chartsData, isLoading: chartsLoading } = useOverviewCharts(filters)
 
-  const isLoading = metricsLoading || notesLoading || salesLoading
+  const isLoading = metricsLoading || notesLoading || salesLoading || chartsLoading
 
   return (
     <div className="space-y-6">
@@ -238,6 +242,45 @@ export function OverviewPage() {
               />
             </>
           )}
+        </div>
+
+        {/* Seção de Gráficos */}
+        <div className="space-y-6">
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
+            Comparação de Períodos
+          </h2>
+          
+          {/* Gráficos de Barras */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {chartsData?.barCharts?.map((chart, index) => (
+              <BarChart
+                key={index}
+                title={chart.title}
+                data={{
+                  label: chart.title,
+                  previousPeriod: chart.data.previousPeriod,
+                  selectedPeriod: chart.data.selectedPeriod
+                }}
+                colorScheme={index < 3 ? 'blue-green' : 'pink-blue'}
+                maxValue={25000}
+              />
+            ))}
+          </div>
+
+          {/* Gráficos de Donut */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {chartsData?.donutCharts?.map((chart, index) => (
+              <DonutChart
+                key={index}
+                title={chart.title}
+                data={chart.data.map(item => ({
+                  ...item,
+                  percentage: parseFloat(item.percentage)
+                }))}
+                showMagnifier={index === 2} // Mostrar lupa apenas no terceiro gráfico
+              />
+            ))}
+          </div>
         </div>
 
       </div>
