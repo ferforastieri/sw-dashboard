@@ -186,23 +186,80 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
               <ChevronLeftIcon className="h-4 w-4" />
             </button>
             
-            {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-              const page = i + 1
-              return (
-                <button
-                  key={page}
-                  onClick={() => onPageChange?.(page)}
-                  className={cn(
-                    'px-3 py-2 text-sm rounded-md border',
-                    page === currentPage
-                      ? 'border-sherwin-blue bg-sherwin-blue text-white'
-                      : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600'
-                  )}
-                >
-                  {page}
-                </button>
-              )
-            })}
+            {(() => {
+              const maxVisiblePages = 5
+              const halfVisible = Math.floor(maxVisiblePages / 2)
+              
+              let startPage = Math.max(1, currentPage - halfVisible)
+              let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1)
+              
+              // Ajusta o início se estivermos no final
+              if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1)
+              }
+              
+              const pages = []
+              
+              // Primeira página
+              if (startPage > 1) {
+                pages.push(
+                  <button
+                    key={1}
+                    onClick={() => onPageChange?.(1)}
+                    className="px-3 py-2 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600"
+                  >
+                    1
+                  </button>
+                )
+                if (startPage > 2) {
+                  pages.push(
+                    <span key="ellipsis-start" className="px-2 py-2 text-sm text-gray-500">
+                      ...
+                    </span>
+                  )
+                }
+              }
+              
+              // Páginas do meio
+              for (let i = startPage; i <= endPage; i++) {
+                pages.push(
+                  <button
+                    key={i}
+                    onClick={() => onPageChange?.(i)}
+                    className={cn(
+                      'px-3 py-2 text-sm rounded-md border',
+                      i === currentPage
+                        ? 'border-sherwin-blue bg-sherwin-blue text-white'
+                        : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600'
+                    )}
+                  >
+                    {i}
+                  </button>
+                )
+              }
+              
+              // Última página
+              if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                  pages.push(
+                    <span key="ellipsis-end" className="px-2 py-2 text-sm text-gray-500">
+                      ...
+                    </span>
+                  )
+                }
+                pages.push(
+                  <button
+                    key={totalPages}
+                    onClick={() => onPageChange?.(totalPages)}
+                    className="px-3 py-2 text-sm rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600"
+                  >
+                    {totalPages}
+                  </button>
+                )
+              }
+              
+              return pages
+            })()}
             
             <button
               onClick={() => onPageChange?.(currentPage + 1)}
