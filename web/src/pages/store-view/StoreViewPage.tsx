@@ -20,23 +20,53 @@ import {
   CogIcon, 
   TrophyIcon
 } from '@heroicons/react/24/outline'
+import { useState } from 'react'
+import { usePagination } from '@/hooks/usePagination'
 
 export default function StoreViewPage() {
   const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
+  const [filters, setFilters] = useState({
+    region: '',
+    state: '',
+    city: '',
+    coordinator: '',
+    storeType: '',
+    store: '',
+    cluster: '',
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
+    endDate: new Date().toISOString().split('T')[0], // hoje
+    paintersWithCourse: false,
+    inFindYourPainter: false,
+    sentNote: false,
+    redeemed: false,
+    activityLast30Days: false,
+  })
+
+  const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
+
+  const handleFiltersChange = (newFilters: typeof filters) => {
+    setFilters(newFilters)
+  }
+
+  const { data: metricsData, isLoading: metricsLoading } = useStoreMetrics(filters)
+  const { data: chartsData, isLoading: chartsLoading } = useStoreCharts(filters)
+  const { data: tableData, isLoading: tableLoading } = useStoreTableData({ 
+    page: pagination.page, 
+    pageSize: pagination.pageSize,
+    ...filters
+  })
 
 
-  const { data: metricsData, isLoading: metricsLoading } = useStoreMetrics()
-  const { data: chartsData, isLoading: chartsLoading } = useStoreCharts()
-  const { data: tableData, isLoading: tableLoading } = useStoreTableData({ page: 1, pageSize: 10 })
 
   const handleCardClick = (cardType: string) => {
-
     navigate(`/detalhes/store/${cardType}`)
   }
 
 
+
   const isLoading = metricsLoading || chartsLoading || tableLoading
+
 
 
   const metricCards = metricsData ? [
@@ -82,7 +112,24 @@ export default function StoreViewPage() {
         onToggleSidebar={toggleSidebar}
       />
       
-      <FilterBar />
+      <FilterBar
+        onFiltersChange={handleFiltersChange}
+        visibleFields={{
+          region: true,
+          state: true,
+          city: true,
+          coordinator: true,
+          storeType: true,
+          store: true,
+          cluster: true,
+          dateRange: true,
+          paintersWithCourse: true,
+          inFindYourPainter: true,
+          sentNote: true,
+          redeemed: true,
+          activityLast30Days: true,
+        }}
+      />
       
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 lg:gap-6">
         <div className="xl:col-span-2 grid grid-cols-2 gap-3 lg:gap-4">
@@ -136,15 +183,18 @@ export default function StoreViewPage() {
       
       <div className="space-y-4">
         <div className="overflow-x-auto">
-          {isLoading ? (
+          {tableLoading ? (
             <SkeletonPaginatedTable columns={5} rows={5} />
           ) : (
             <PaginatedTable
               columns={columns}
               data={tableData?.data || []}
-              pageSize={10}
+              pageSize={pagination.pageSize}
               totalItems={tableData?.totalItems || 0}
-              onRowClick={(row) => handleCardClick(row.id)}
+              currentPage={pagination.page}
+              onPageChange={pagination.handlePageChange}
+              onPageSizeChange={pagination.handlePageSizeChange}
+              onRowClick={(row) => handleCardClick(row.id.toString())}
             />
           )}
         </div>

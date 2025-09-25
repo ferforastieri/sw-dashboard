@@ -2,6 +2,7 @@ import { useAuth as useAuthContext } from '@/contexts/auth-context'
 
 
 export { useAuth } from '@/contexts/auth-context'
+export { usePagination } from './usePagination'
 
 
 export function usePermissions() {

@@ -5,13 +5,15 @@ import { api } from '@/lib/axios'
 export interface StoreTableRow {
   id: number
   store: string
-  cnpj: string
-  region: string
-  paintersClub: string
-  sentInvoice: string
-  sentVoucher: string
-  findYourPainter: string
-  swProCourses: string
+  registered: number
+  courses: number
+  classes: number
+  findYourPainter: number
+  notes: number
+  sold: number
+  quantitySold: number
+  redeemed: number
+  redeemedValue: number
 }
 
 export interface StoreTableData {
@@ -24,8 +26,21 @@ export interface StoreTableData {
 interface GetStoreTableParams {
   page?: number
   pageSize?: number
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
 }
-
 
 export async function fetchStoreTableData(
   params: GetStoreTableParams = {}
@@ -33,7 +48,6 @@ export async function fetchStoreTableData(
   const response = await api.get('/store/table', { params })
   return response.data
 }
-
 
 export function useStoreTableData(
   params: GetStoreTableParams = {},

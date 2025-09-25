@@ -17,19 +17,35 @@ export interface StoreChartsData {
   charts: StoreChart[]
 }
 
+interface StoreChartsParams {
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
+}
 
-export async function fetchStoreCharts(): Promise<StoreChartsData> {
-  const response = await api.get('/store/charts')
+export async function fetchStoreCharts(params: StoreChartsParams = {}): Promise<StoreChartsData> {
+  const response = await api.get('/store/charts', { params })
   return response.data
 }
 
-
 export function useStoreCharts(
+  params: StoreChartsParams = {},
   options?: Partial<UseQueryOptions<StoreChartsData, Error>>
 ) {
   return useQuery({
-    queryKey: ['store-charts'],
-    queryFn: () => fetchStoreCharts(),
+    queryKey: ['store-charts', params],
+    queryFn: () => fetchStoreCharts(params),
     ...options,
   })
 }

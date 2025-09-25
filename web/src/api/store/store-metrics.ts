@@ -22,19 +22,35 @@ export interface StoreMetricsData {
   pointsUsed: StoreMetricCard
 }
 
+interface StoreMetricsParams {
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
+}
 
-export async function fetchStoreMetrics(): Promise<StoreMetricsData> {
-  const response = await api.get('/store/metrics')
+export async function fetchStoreMetrics(params: StoreMetricsParams = {}): Promise<StoreMetricsData> {
+  const response = await api.get('/store/metrics', { params })
   return response.data
 }
 
-
 export function useStoreMetrics(
+  params: StoreMetricsParams = {},
   options?: Partial<UseQueryOptions<StoreMetricsData, Error>>
 ) {
   return useQuery({
-    queryKey: ['store-metrics'],
-    queryFn: () => fetchStoreMetrics(),
+    queryKey: ['store-metrics', params],
+    queryFn: () => fetchStoreMetrics(params),
     staleTime: 5 * 60 * 1000,
     ...options,
   })

@@ -52,9 +52,9 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
 
     const getValue = (record: any, column: Column) => {
       if (column.render) {
-        return column.render(record[column.dataIndex!], record, data.indexOf(record))
+        return column.render(record[column.dataIndex || column.key], record, data.indexOf(record))
       }
-      return record[column.dataIndex!]
+      return record[column.dataIndex || column.key]
     }
 
     const totalPages = Math.ceil(totalItems / pageSize)
@@ -111,13 +111,13 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
       >
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="border-b bg-gray-50 dark:bg-gray-700">
+            <thead className="border-b bg-sherwin-blue">
               <tr>
                 {columns.map((column) => (
                   <th
                     key={column.key}
                     className={cn(
-                      'px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400',
+                      'px-6 py-3 text-left text-xs font-medium text-white',
                       column.align === 'center' && 'text-center',
                       column.align === 'right' && 'text-right',
                       column.width && `w-${column.width}`

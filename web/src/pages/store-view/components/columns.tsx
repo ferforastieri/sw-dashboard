@@ -1,12 +1,12 @@
 import { Column } from '@/components/ui/paginated-table'
 
 export const columns: Column[] = [
-  { key: 'loja', title: 'Loja / Revenda' },
-  { key: 'cnpj', title: 'CNPJ' },
-  { key: 'regiao', title: 'Região' },
-  { key: 'pintoresClube', title: 'Pintores no Clube' },
-  { key: 'enviouNf', title: 'Enviou NF' },
-  { key: 'enviouVoucher', title: 'Enviou Voucher' },
-  { key: 'acheSeuPintor', title: 'Ache Seu Pintor' },
-  { key: 'swProCursos', title: 'SW PRO Cursos' }
+  { key: 'store', title: 'Loja / Revenda', dataIndex: 'store' },
+  { key: 'registered', title: 'Pintores Cadastrados', dataIndex: 'registered' },
+  { key: 'courses', title: 'Cursos Completados', dataIndex: 'courses' },
+  { key: 'findYourPainter', title: 'Ache Seu Pintor', dataIndex: 'findYourPainter' },
+  { key: 'notes', title: 'Notas Enviadas', dataIndex: 'notes' },
+  { key: 'sold', title: 'R$ Vendido', dataIndex: 'sold' },
+  { key: 'quantitySold', title: 'Qtde Vendida', dataIndex: 'quantitySold' },
+  { key: 'redeemed', title: 'Resgatados', dataIndex: 'redeemed' }
 ]
