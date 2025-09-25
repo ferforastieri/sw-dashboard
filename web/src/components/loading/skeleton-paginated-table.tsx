@@ -46,7 +46,6 @@ export function SkeletonPaginatedTable({
             <div key={rowIndex} className="px-6 py-4">
               <div className="grid grid-cols-10 gap-4">
                 {Array.from({ length: columns }).map((_, colIndex) => {
-                  // Simula as colunas reais da tabela com larguras apropriadas
                   const columnWidths = [
                     'col-span-2', // Pintor (mais largo)
                     'col-span-1', // Região

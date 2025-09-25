@@ -26,14 +26,12 @@ export function formatDate(
     relative = false
   } = options
 
-  // Se não há data ou é null/undefined
   if (date === null || date === undefined || date === '') {
     return 'Data não disponível'
   }
 
   let dateObj: Date
 
-  // Converte para Date object
   if (typeof date === 'string') {
     dateObj = new Date(date)
   } else if (typeof date === 'number') {
@@ -42,12 +40,10 @@ export function formatDate(
     dateObj = date
   }
 
-  // Se não é uma data válida
   if (isNaN(dateObj.getTime())) {
     return 'Data inválida'
   }
 
-  // Formatação relativa (ex: "há 2 dias")
   if (relative) {
     const now = new Date()
     const diffInSeconds = Math.floor((now.getTime() - dateObj.getTime()) / 1000)
@@ -72,7 +68,6 @@ export function formatDate(
     }
   }
 
-  // Formatação customizada
   if (format === 'custom' && customFormat) {
     return dateObj.toLocaleDateString(locale, {
       timeZone: timezone,
@@ -80,7 +75,6 @@ export function formatDate(
     })
   }
 
-  // Formatações predefinidas
   const formatOptions: Intl.DateTimeFormatOptions = {
     timeZone: timezone
   }
@@ -126,7 +120,6 @@ export function formatDate(
       break
   }
 
-  // Adiciona hora se solicitado
   if (showTime && format !== 'time' && format !== 'datetime') {
     formatOptions.hour = '2-digit'
     formatOptions.minute = '2-digit'

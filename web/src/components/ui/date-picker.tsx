@@ -20,7 +20,6 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
     const [currentMonth, setCurrentMonth] = useState(new Date())
     const containerRef = useRef<HTMLDivElement>(null)
 
-    // Converter de YYYY-MM-DD para dd/MM/yyyy para exibição
     useEffect(() => {
       if (value) {
         const [year, month, day] = value.split('-')
@@ -34,7 +33,6 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
       }
     }, [value])
 
-    // Fechar popover ao clicar fora
     useEffect(() => {
       const handleClickOutside = (event: MouseEvent) => {
         if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
@@ -72,7 +70,6 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
     }
 
     const handleDateSelect = (date: Date) => {
-      // Usar métodos locais para evitar problemas de timezone
       const year = date.getFullYear()
       const month = String(date.getMonth() + 1).padStart(2, '0')
       const day = String(date.getDate()).padStart(2, '0')

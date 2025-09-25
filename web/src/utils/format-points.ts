@@ -20,20 +20,16 @@ export function formatPoints(
     compact = false
   } = options
 
-  // Se não há pontos ou é null/undefined
   if (points === null || points === undefined || points === '') {
     return showUnit ? `0 ${unit}` : '0'
   }
 
-  // Converte para número
   const numPoints = typeof points === 'string' ? parseFloat(points) : points
 
-  // Se não é um número válido
   if (isNaN(numPoints)) {
     return showUnit ? `0 ${unit}` : '0'
   }
 
-  // Formatação compacta para números grandes
   if (compact && numPoints >= 1000) {
     if (numPoints >= 1000000) {
       const formatted = (numPoints / 1000000).toFixed(1)
@@ -44,7 +40,6 @@ export function formatPoints(
     }
   }
 
-  // Formatação normal
   const formatted = numPoints.toLocaleString('pt-BR', {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals

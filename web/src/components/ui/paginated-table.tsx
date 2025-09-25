@@ -193,14 +193,12 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
               let startPage = Math.max(1, currentPage - halfVisible)
               let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1)
               
-              // Ajusta o início se estivermos no final
               if (endPage - startPage + 1 < maxVisiblePages) {
                 startPage = Math.max(1, endPage - maxVisiblePages + 1)
               }
               
               const pages = []
               
-              // Primeira página
               if (startPage > 1) {
                 pages.push(
                   <button
@@ -220,7 +218,6 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
                 }
               }
               
-              // Páginas do meio
               for (let i = startPage; i <= endPage; i++) {
                 pages.push(
                   <button
@@ -238,7 +235,6 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
                 )
               }
               
-              // Última página
               if (endPage < totalPages) {
                 if (endPage < totalPages - 1) {
                   pages.push(
