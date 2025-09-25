@@ -1,6 +1,24 @@
 import { forwardRef } from 'react'
 import { cn } from '@/lib'
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts'
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from 'chart.js'
+import { Bar } from 'react-chartjs-2'
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+)
 
 export interface DailyBarChartData {
   date: string
@@ -16,7 +34,78 @@ export interface DailyBarChartProps
 
 const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
   ({ className, title, data, maxValue, ...props }, ref) => {
-    const calculatedMaxValue = maxValue || Math.max(...data.map(d => d.value))
+    // Debug logs para o DailyBarChart
+    console.log('🔍 DEBUG DailyBarChart - title:', title)
+    console.log('🔍 DEBUG DailyBarChart - data:', data)
+    console.log('🔍 DEBUG DailyBarChart - data length:', data?.length)
+    
+    const chartData = {
+      labels: data.map(d => d.date),
+      datasets: [
+        {
+          label: 'Valor',
+          data: data.map(d => d.value),
+          backgroundColor: '#1e40af',
+          borderColor: '#1e40af',
+          borderWidth: 1,
+          borderRadius: 4,
+        }
+      ]
+    }
+
+    const options = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context: any) {
+              const value = context.parsed.y
+              if (value >= 1000) {
+                return `${(value / 1000).toFixed(0)}k`
+              }
+              return value.toString()
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: {
+            display: true,
+            color: '#e5e7eb'
+          },
+          ticks: {
+            color: '#6b7280',
+            font: {
+              size: 10
+            }
+          }
+        },
+        y: {
+          beginAtZero: true,
+          grid: {
+            display: true,
+            color: '#e5e7eb'
+          },
+          ticks: {
+            color: '#6b7280',
+            font: {
+              size: 10
+            },
+            callback: function(value: any) {
+              if (value >= 1000) {
+                return `${(value / 1000).toFixed(0)}k`
+              }
+              return value
+            }
+          }
+        }
+      }
+    }
 
     return (
       <div
@@ -31,41 +120,8 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
           {title}
         </h3>
         
-        <div className="flex-1 min-h-0">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data} margin={{ top: 5, right: 5, left: 5, bottom: 20 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis 
-                dataKey="date" 
-                tick={{ fontSize: 10, fill: '#6b7280' }}
-                axisLine={{ stroke: '#d1d5db' }}
-                tickLine={{ stroke: '#d1d5db' }}
-                height={50}
-                angle={-45}
-                textAnchor="end"
-                interval={0}
-              />
-              <YAxis 
-                tick={{ fontSize: 10, fill: '#6b7280' }}
-                axisLine={{ stroke: '#d1d5db' }}
-                tickLine={{ stroke: '#d1d5db' }}
-                domain={[0, calculatedMaxValue]}
-                width={40}
-                tickFormatter={(value) => {
-                  if (value >= 1000) {
-                    return `${(value / 1000).toFixed(0)}k`
-                  }
-                  return value.toString()
-                }}
-              />
-              <Bar 
-                dataKey="value" 
-                fill="#1e40af" 
-                radius={[4, 4, 0, 0]}
-                maxBarSize={24}
-              />
-            </BarChart>
-          </ResponsiveContainer>
+        <div className="flex-1 min-h-0" style={{ height: '180px' }}>
+          <Bar data={chartData} options={options} />
         </div>
       </div>
     )
