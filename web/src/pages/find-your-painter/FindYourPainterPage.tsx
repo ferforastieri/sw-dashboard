@@ -226,19 +226,19 @@ export function FindYourPainterPage() {
                 title="Região x pintores"
                 data={regionData}
                 maxValue={1800}
-                className="h-64"
+                className="min-h-64 max-h-96 overflow-y-auto"
               />
               <ProgressTable
                 title="UF x Pintores"
                 data={stateData}
                 maxValue={1800}
-                className="h-64"
+                className="min-h-64 max-h-96 overflow-y-auto"
               />
               <ProgressTable
                 title="Cidade x Pintores"
                 data={cityData}
                 maxValue={1800}
-                className="h-64"
+                className="min-h-64 max-h-96 overflow-y-auto"
               />
             </>
           )}
