@@ -26,7 +26,7 @@ import { useState } from 'react'
 import { usePagination } from '@/hooks/usePagination'
 
 export default function RegionViewPage() {
-  const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
+  useSidebarContext()
   const navigate = useNavigate()
   const { page, pageSize, handlePageChange, handlePageSizeChange } = usePagination()
 
