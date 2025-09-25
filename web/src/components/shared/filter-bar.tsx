@@ -8,7 +8,8 @@ import {
   useClusters,
   useStates,
 } from '@/api/filters'
-import { DatePicker, Select, Toggle } from '@/components/ui'
+import { DatePicker, Select } from '@/components/ui'
+import { FilterToggle } from './filter-toggle'
 import { cn } from '@/lib'
 
 interface FilterBarProps {
@@ -308,19 +309,19 @@ export function FilterBar({
 
       {toggleFields.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-          {toggleFields.map((field) => (
-            <Toggle
-              key={field.key}
-              label={field.label}
-              checked={filters[field.key as keyof FilterState] as boolean}
-              onChange={(e) =>
-                handleFilterChange(
-                  field.key as keyof FilterState,
-                  e.target.checked
-                )
-              }
-            />
-          ))}
+        {toggleFields.map((field) => (
+          <FilterToggle
+            key={field.key}
+            label={field.label}
+            checked={filters[field.key as keyof FilterState] as boolean}
+            onChange={(e) =>
+              handleFilterChange(
+                field.key as keyof FilterState,
+                e.target.checked
+              )
+            }
+          />
+        ))}
         </div>
       )}
     </div>
