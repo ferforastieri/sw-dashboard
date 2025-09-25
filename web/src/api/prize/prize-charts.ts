@@ -22,19 +22,36 @@ export interface PrizeChartsData {
   }
 }
 
+export interface PrizeChartsParams {
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
+}
 
-export async function fetchPrizeCharts(): Promise<PrizeChartsData> {
-  const response = await api.get('/prize/charts')
+export async function fetchPrizeCharts(params: PrizeChartsParams = {}): Promise<PrizeChartsData> {
+  const response = await api.get('/prize/charts', { params })
   return response.data
 }
 
 
 export function usePrizeCharts(
+  params: PrizeChartsParams = {},
   options?: Partial<UseQueryOptions<PrizeChartsData, Error>>
 ) {
   return useQuery({
-    queryKey: ['prize-charts'],
-    queryFn: () => fetchPrizeCharts(),
+    queryKey: ['prize-charts', params],
+    queryFn: () => fetchPrizeCharts(params),
     ...options,
   })
 }

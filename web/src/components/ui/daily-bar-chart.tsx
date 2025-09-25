@@ -19,8 +19,14 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
     const calculatedMaxValue = maxValue || Math.max(...data.map(d => d.value))
     const maxBarHeight = 120
 
-
-    const yAxisValues = [200, 150, 100, 50, 0]
+    const maxValueForAxis = calculatedMaxValue
+    const yAxisValues = [
+      Math.round(maxValueForAxis),
+      Math.round(maxValueForAxis * 0.75),
+      Math.round(maxValueForAxis * 0.5),
+      Math.round(maxValueForAxis * 0.25),
+      0
+    ]
 
     return (
       <div
@@ -39,7 +45,12 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
           <div className="absolute left-0 top-0 h-full flex flex-col justify-between text-xs text-gray-500 dark:text-gray-400 z-10 w-8">
             {yAxisValues.map((value) => (
               <span key={value} className="text-right">
-                {value}
+                {value >= 1000000 
+                  ? `${(value / 1000000).toFixed(1)}M`
+                  : value >= 1000 
+                    ? `${(value / 1000).toFixed(1)}K`
+                    : value.toLocaleString()
+                }
               </span>
             ))}
           </div>

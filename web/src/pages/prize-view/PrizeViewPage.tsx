@@ -1,21 +1,20 @@
 import { PageHeader } from '@/components/shared/page-header'
 import { FilterBar } from '@/components/shared/filter-bar'
 import { 
-  MetricCard, 
+  MetricCardsGroup,
   DailyBarChart, 
   BarChart, 
   PaginatedTable
 } from '@/components/ui'
 import { 
-  SkeletonMetricCard,
   SkeletonDailyBarChart,
   SkeletonBarChart,
   SkeletonPaginatedTable
 } from '@/components/loading'
-import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
-import { useNavigate } from 'react-router-dom'
 import { usePrizeMetrics, usePrizeCharts, usePrizeTableData } from '@/api/prize'
+import { useState } from 'react'
+import { usePagination } from '@/hooks/usePagination'
 import { 
   GiftIcon, 
   CurrencyDollarIcon, 
@@ -25,18 +24,37 @@ import {
 } from '@heroicons/react/24/outline'
 
 export default function PrizeViewPage() {
-  const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
-  const navigate = useNavigate()
+  const [filters, setFilters] = useState({
+    region: '',
+    state: '',
+    city: '',
+    coordinator: '',
+    storeType: '',
+    store: '',
+    cluster: '',
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
+    endDate: new Date().toISOString().split('T')[0], // hoje
+    paintersWithCourse: false,
+    inFindYourPainter: false,
+    sentNote: false,
+    redeemed: false,
+    activityLast30Days: false,
+  })
 
+  const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
-  const { data: metricsData, isLoading: metricsLoading } = usePrizeMetrics()
-  const { data: chartsData, isLoading: chartsLoading } = usePrizeCharts()
-  const { data: tableData, isLoading: tableLoading } = usePrizeTableData({ page: 1, pageSize: 10 })
-
-  const handleCardClick = (cardType: string) => {
-
-    navigate(`/detalhes/prize/${cardType}`)
+  const handleFiltersChange = (newFilters: typeof filters) => {
+    setFilters(newFilters)
   }
+
+  const { data: metricsData, isLoading: metricsLoading } = usePrizeMetrics(filters)
+  const { data: chartsData, isLoading: chartsLoading } = usePrizeCharts(filters)
+  const { data: tableData, isLoading: tableLoading } = usePrizeTableData({ 
+    page: pagination.page, 
+    pageSize: pagination.pageSize,
+    ...filters
+  })
+
 
 
   const isLoading = metricsLoading || chartsLoading || tableLoading
@@ -97,11 +115,28 @@ export default function PrizeViewPage() {
       <PageHeader
         title="Visão por Prêmios"
         subtitle="Análise e acompanhamento de resgates e prêmios"
-        sidebarCollapsed={sidebarCollapsed}
-        onToggleSidebar={toggleSidebar}
+        sidebarCollapsed={false}
+        onToggleSidebar={() => {}}
       />
 
-      <FilterBar />
+      <FilterBar
+        onFiltersChange={handleFiltersChange}
+        visibleFields={{
+          region: true,
+          state: true,
+          city: true,
+          coordinator: true,
+          storeType: true,
+          store: true,
+          cluster: true,
+          dateRange: true,
+          paintersWithCourse: true,
+          inFindYourPainter: true,
+          sentNote: true,
+          redeemed: true,
+          activityLast30Days: true,
+        }}
+      />
 
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 lg:gap-6">
         <div className="xl:col-span-2">
@@ -111,7 +146,6 @@ export default function PrizeViewPage() {
             <DailyBarChart
               title="R$ Resgatado x Mês"
               data={monthlyRedemptionData}
-              maxValue={200}
             />
           )}
         </div>
@@ -129,7 +163,6 @@ export default function PrizeViewPage() {
                 key={index}
                 title={chart.title}
                 data={chart.data}
-                maxValue={25000}
                 colorScheme="pink-blue"
               />
             ))
@@ -137,48 +170,33 @@ export default function PrizeViewPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-4">
+      <div className="grid grid-cols-1 gap-4">
         {isLoading ? (
-          <>
-            <SkeletonMetricCard variant="pink" />
-            <SkeletonMetricCard variant="pink" />
-            <SkeletonMetricCard variant="pink" />
-            <SkeletonMetricCard variant="pink" />
-            <SkeletonMetricCard variant="pink" />
-          </>
+          <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
         ) : (
-          metricCards.map((card, index) => {
-
-            const isClickable = card.variant !== 'pink'
-            
-            return (
-              <div
-                key={index}
-                onClick={isClickable ? () => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-')) : undefined}
-                className={isClickable ? "cursor-pointer hover:scale-105 transition-transform duration-200" : ""}
-              >
-                <MetricCard
-                  title={card.title}
-                  value={card.value}
-                  icon={card.icon}
-                  variant={card.variant}
-                />
-              </div>
-            )
-          })
+          <MetricCardsGroup
+            cards={metricCards.map(card => ({
+              title: card.title,
+              value: card.value,
+              icon: card.icon
+            }))}
+          />
         )}
       </div>
 
       <div className="space-y-4">
         <div className="overflow-x-auto">
-          {isLoading ? (
+          {tableLoading ? (
             <SkeletonPaginatedTable columns={5} rows={5} />
           ) : (
             <PaginatedTable
               columns={columns}
               data={tableData?.data || []}
-              pageSize={10}
+              pageSize={pagination.pageSize}
               totalItems={tableData?.totalItems || 0}
+              currentPage={pagination.page}
+              onPageChange={pagination.handlePageChange}
+              onPageSizeChange={pagination.handlePageSizeChange}
             />
           )}
         </div>

@@ -17,19 +17,37 @@ export interface PrizeMetricsData {
   redemptionCost: PrizeMetricCard
 }
 
+export interface PrizeMetricsParams {
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
+}
 
-export async function fetchPrizeMetrics(): Promise<PrizeMetricsData> {
-  const response = await api.get('/prize/metrics')
+export async function fetchPrizeMetrics(params: PrizeMetricsParams = {}): Promise<PrizeMetricsData> {
+  const response = await api.get('/prize/metrics', { params })
   return response.data
 }
 
 
 export function usePrizeMetrics(
+  params: PrizeMetricsParams = {},
   options?: Partial<UseQueryOptions<PrizeMetricsData, Error>>
 ) {
   return useQuery({
-    queryKey: ['prize-metrics'],
-    queryFn: () => fetchPrizeMetrics(),
+    queryKey: ['prize-metrics', params],
+    queryFn: () => fetchPrizeMetrics(params),
+    staleTime: 5 * 60 * 1000,
     ...options,
   })
 }
