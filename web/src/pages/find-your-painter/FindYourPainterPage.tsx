@@ -70,8 +70,6 @@ export function FindYourPainterPage() {
       <PageHeader
         title="Ache seu Pintor"
         subtitle="Análise e acompanhamento de pintores cadastrados"
-        sidebarCollapsed={sidebarCollapsed}
-        onToggleSidebar={toggleSidebar}
       />
 
       <FilterBar

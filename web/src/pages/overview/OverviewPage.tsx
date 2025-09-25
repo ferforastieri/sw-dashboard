@@ -68,8 +68,6 @@ export function OverviewPage() {
       <PageHeader
         title="Visão Geral"
         subtitle="Dashboard principal com métricas e indicadores gerais"
-        sidebarCollapsed={sidebarCollapsed}
-        onToggleSidebar={toggleSidebar}
       />
 
       <FilterBar

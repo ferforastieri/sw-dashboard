@@ -5,14 +5,17 @@ import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useDetailTableData } from '@/api/detail'
 import { painterDetailColumns } from './components'
-import { ArrowLeftIcon } from '@heroicons/react/24/outline'
 import { usePagination } from '@/hooks/usePagination'
 
 export default function PainterDetailPage() {
-  const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
+  const { sidebarCollapsed } = useSidebarContext()
   const { origin, id } = useParams()
   const navigate = useNavigate()
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
+
+  const handleBackClick = () => {
+    navigate(-1)
+  }
 
   const { data: tableData, isLoading: tableLoading } = useDetailTableData({
     origin: origin!,
@@ -25,9 +28,6 @@ export default function PainterDetailPage() {
   const columns = painterDetailColumns
   const tableDataArray = tableData?.data || []
 
-  const handleBackClick = () => {
-    navigate(-1) 
-  }
 
   const handleRowClick = (row: any) => {
     console.log('Row clicked:', row)
@@ -85,18 +85,8 @@ export default function PainterDetailPage() {
         title={pageInfo.title}
         subtitle={pageInfo.subtitle}
         sidebarCollapsed={sidebarCollapsed}
-        onToggleSidebar={toggleSidebar}
+        onToggleSidebar={handleBackClick}
       />
-      
-      <div className="flex items-center space-x-2">
-        <button
-          onClick={handleBackClick}
-          className="flex items-center space-x-2 text-sherwin-blue hover:text-sherwin-blue-dark transition-colors"
-        >
-          <ArrowLeftIcon className="w-5 h-5" />
-          <span className="text-sm font-medium">Voltar</span>
-        </button>
-      </div>
       
       <div className="space-y-4">
         <div className="overflow-x-auto">

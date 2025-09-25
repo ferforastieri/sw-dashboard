@@ -115,8 +115,6 @@ export default function PrizeViewPage() {
       <PageHeader
         title="Visão por Prêmios"
         subtitle="Análise e acompanhamento de resgates e prêmios"
-        sidebarCollapsed={false}
-        onToggleSidebar={() => {}}
       />
 
       <FilterBar

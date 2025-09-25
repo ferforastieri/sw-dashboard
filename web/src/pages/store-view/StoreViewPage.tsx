@@ -108,8 +108,6 @@ export default function StoreViewPage() {
       <PageHeader
         title="Visão por Lojas"
         subtitle="Análise e acompanhamento por loja/revenda"
-        sidebarCollapsed={sidebarCollapsed}
-        onToggleSidebar={toggleSidebar}
       />
       
       <FilterBar

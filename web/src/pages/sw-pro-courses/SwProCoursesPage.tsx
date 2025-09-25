@@ -71,8 +71,6 @@ export function SwProCoursesPage() {
       <PageHeader
         title="SW PRO CURSOS"
         subtitle="Análise e acompanhamento de cursos e aulas"
-        sidebarCollapsed={sidebarCollapsed}
-        onToggleSidebar={toggleSidebar}
       />
 
       <FilterBar

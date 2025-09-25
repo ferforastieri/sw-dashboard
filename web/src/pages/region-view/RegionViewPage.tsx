@@ -135,8 +135,6 @@ export default function RegionViewPage() {
       <PageHeader
         title="Visão por Região"
         subtitle="Análise e acompanhamento por região"
-        sidebarCollapsed={sidebarCollapsed}
-        onToggleSidebar={toggleSidebar}
       />
       
       <FilterBar 
