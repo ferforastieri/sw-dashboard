@@ -1,10 +1,10 @@
 import { PageHeader } from '@/components/shared/page-header'
-import { FilterBar } from '@/components/shared/filter-bar'
 import { PaginatedTable } from '@/components/ui'
 import { SkeletonPaginatedTable } from '@/components/loading'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useDetailTableData, useDetailColumns } from '@/api/detail'
+import { useDetailTableData } from '@/api/detail'
+import { painterDetailColumns } from './components'
 import { ArrowLeftIcon } from '@heroicons/react/24/outline'
 
 export default function PainterDetailPage() {
@@ -20,73 +20,8 @@ export default function PainterDetailPage() {
     pageSize: 10
   })
 
-  const { data: columnsData, isLoading: columnsLoading } = useDetailColumns(origin!)
-
-  const getColumns = () => {
-    switch (origin) {
-      case 'overview':
-        return [
-          { key: 'pintor', title: 'Pintor' },
-          { key: 'regiao', title: 'Região' },
-          { key: 'cursos', title: 'Cursos' },
-          { key: 'aulas', title: 'Aulas' },
-          { key: 'acheSeuPintor', title: 'Ache seu Pintor' },
-          { key: 'notas', title: 'Notas' },
-          { key: 'vendido', title: 'R$ Vendido' },
-          { key: 'qtdeVendida', title: 'Qtde Vendida' },
-          { key: 'resgates', title: 'Resgates' },
-          { key: 'resgatado', title: 'R$ Resgatado' }
-        ]
-      case 'prize':
-        return [
-          { key: 'pintor', title: 'Pintor' },
-          { key: 'resgates', title: 'Resgates' },
-          { key: 'resgatado', title: 'R$ Resgatado' },
-          { key: 'pontos', title: 'Pontos' },
-          { key: 'premio', title: 'Prêmio' }
-        ]
-      case 'region':
-        return [
-          { key: 'regiao', title: 'Região' },
-          { key: 'pintores', title: 'Pintores' },
-          { key: 'vendido', title: 'R$ Vendido' },
-          { key: 'qtdeVendida', title: 'Qtde Vendida' },
-          { key: 'pontos', title: 'Pontos' }
-        ]
-      case 'store':
-        return [
-          { key: 'loja', title: 'Loja' },
-          { key: 'pintores', title: 'Pintores' },
-          { key: 'vendido', title: 'R$ Vendido' },
-          { key: 'qtdeVendida', title: 'Qtde Vendida' },
-          { key: 'pontos', title: 'Pontos' }
-        ]
-      case 'painter':
-        return [
-          { key: 'pintor', title: 'Pintor' },
-          { key: 'regiao', title: 'Região' },
-          { key: 'cursos', title: 'Cursos' },
-          { key: 'aulas', title: 'Aulas' },
-          { key: 'acheSeuPintor', title: 'Ache seu Pintor' },
-          { key: 'notas', title: 'Notas' }
-        ]
-      case 'courses':
-        return [
-          { key: 'pintor', title: 'Pintor' },
-          { key: 'certificado', title: 'Certificado' },
-          { key: 'aulas', title: 'Aulas' },
-          { key: 'cursos', title: 'Cursos' },
-          { key: 'progresso', title: 'Progresso' },
-          { key: 'notas', title: 'Notas' }
-        ]
-      default:
-        return []
-    }
-  }
-
-  const isLoading = tableLoading || columnsLoading
-
-  const columns = columnsData?.columns || getColumns()
+  const isLoading = tableLoading
+  const columns = painterDetailColumns
   const tableDataArray = tableData?.data || []
 
   const handleBackClick = () => {
@@ -115,8 +50,6 @@ export default function PainterDetailPage() {
           <span className="text-sm font-medium">Voltar</span>
         </button>
       </div>
-      
-      <FilterBar />
       
       <div className="space-y-4">
         <div className="overflow-x-auto">

@@ -1,6 +1,4 @@
-import { Column } from '@/components/ui/paginated-table'
-
-export const columns: Column[] = [
+export const painterDetailColumns = [
   { key: 'pintor', title: 'Pintor' },
   { key: 'regiao', title: 'Região' },
   { key: 'cursos', title: 'Cursos' },

@@ -1,0 +1,1 @@
+export { painterDetailColumns } from './columns'
