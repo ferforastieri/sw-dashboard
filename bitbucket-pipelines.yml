@@ -1,0 +1,56 @@
+image: cimg/node:22.11.0
+definitions:
+  steps:
+    - step: &build-frontend
+        caches:
+          - web-modules
+        script:
+          - cd web
+          - npm install --force
+          - npm run build
+          - zip -r build-app-dash.zip build/ public/ package.json package-lock.json
+        artifacts:
+          - web/build-app-dash.zip
+    - step: &notify-discord
+        script:
+          - >
+            curl -X POST -H 'Content-type: application/json' 
+            --data "{\"content\":\"[$BITBUCKET_REPO_SLUG] Deploy concluído da branch $BITBUCKET_BRANCH${BITBUCKET_PR_DESTINATION_BRANCH:+ para $BITBUCKET_PR_DESTINATION_BRANCH} para o ambiente $BITBUCKET_DEPLOYMENT_ENVIRONMENT\"}"
+            https://discord.com/api/webhooks/1396916355210412222/TkmjYiM7wZtDYdRSWVU5OCpqfuf_8QFy3DD9aS86dTlvxvjFRXPbMHmWhfStosffLpXc
+  caches:
+    web-modules: web/node_modules
+
+pipelines:
+  branches:
+    master:
+      - stage:
+          name: Build and deploy for production
+          deployment: Prod
+          steps:
+            - step:
+                name: Build frontend
+                <<: *build-frontend
+            - step:
+                name: Deploy
+                script:
+                  - scp web/build-app-dash.zip $DEPLOY_USER@$SERVER_IP:~/
+                  - ssh $DEPLOY_USER@$SERVER_IP 'cd ~/.scripts && chmod u+x deploy-dash-prod.sh && bash deploy-dash-prod.sh'
+            - step:
+                name: Notify Discord
+                <<: *notify-discord
+    development:
+      - stage:
+          name: Build and deploy for development
+          deployment: Dev
+          steps:
+            - step:
+                name: Build frontend
+                <<: *build-frontend
+            - step:
+                name: Deploy
+                script:
+                  - scp web/build-app-dash.zip $DEPLOY_USER@$SERVER_IP:~/
+                  - ssh $DEPLOY_USER@$SERVER_IP 'cd ~/.scripts && chmod u+x deploy-dash-dev.sh && bash deploy-dash-dev.sh'
+            - step:
+                name: Notify Discord
+                <<: *notify-discord
