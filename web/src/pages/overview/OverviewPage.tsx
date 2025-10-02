@@ -268,9 +268,9 @@ export function OverviewPage() {
           </h2>
           
           {/* Gráficos de Barras */}
-          <div className="flex flex-wrap gap-6">
+          <div className="grid grid-cols-1 lg:flex lg:flex-wrap gap-6">
             {chartsData?.barCharts?.map((chart, index) => (
-              <div key={index} className="flex-1 min-w-0">
+              <div key={index} className="w-full lg:flex-1 lg:min-w-0">
                 <BarChart
                   title={chart.title}
                   data={{
@@ -286,9 +286,9 @@ export function OverviewPage() {
           </div>
 
           {/* Gráficos de Donut */}
-          <div className="flex flex-wrap gap-6">
+          <div className="grid grid-cols-1 lg:flex lg:flex-wrap gap-6">
             {chartsData?.donutCharts?.map((chart, index) => (
-              <div key={index} className="flex-1 min-w-0">
+              <div key={index} className="w-full lg:flex-1 lg:min-w-0">
                 <DonutChart
                   title={chart.title}
                   data={chart.data.map(item => ({
