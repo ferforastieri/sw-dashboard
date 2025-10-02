@@ -4,16 +4,19 @@ import { api } from '@/lib/axios'
 
 export interface NotesTableRow {
   id: number
-  painter: string
-  region: string
-  courses: string
-  classes: string
-  findYourPainter: string
-  notes: string
-  sold: string
-  quantitySold: string
-  redeemed: string
-  redeemedValue: string
+  painter?: string
+  region?: string
+  courses?: string
+  classes?: string
+  findYourPainter?: string
+  notes?: string
+  sold?: string
+  quantitySold?: string
+  redeemed?: string
+  redeemedValue?: string
+  notesCount: string
+  productsSold: string
+  pointsValue: string
 }
 
 export interface NotesTableData {

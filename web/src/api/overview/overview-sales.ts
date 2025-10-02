@@ -4,11 +4,14 @@ import { api } from '@/lib/axios'
 
 export interface SalesTableRow {
   id: number
-  region: string
-  painters: string
-  sold: string
-  quantitySold: string
-  points: string
+  region?: string
+  painters?: string
+  sold?: string
+  quantitySold?: string
+  points?: string
+  paintersWithRedemption: string
+  productsRedeemed: string
+  totalRedeemedValue: string
 }
 
 export interface SalesTableData {

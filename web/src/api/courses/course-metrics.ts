@@ -15,14 +15,14 @@ export interface CourseMetricCard {
 }
 
 export interface CourseMetricsData {
+  paintersRegistered: CourseMetricCard
+  paintersWithNote: CourseMetricCard
   certificatesIssued: CourseMetricCard
   paintersWithoutCertificate: CourseMetricCard
   classesWatched: CourseMetricCard
   classesNotCompleted: CourseMetricCard
   inFindYourPainter: CourseMetricCard
   paintersWithRedemption: CourseMetricCard
-  withAllCourses: CourseMetricCard
-  paintersWithRedemption2: CourseMetricCard
 }
 
 
