@@ -268,34 +268,36 @@ export function OverviewPage() {
           </h2>
           
           {/* Gráficos de Barras */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex flex-wrap gap-6">
             {chartsData?.barCharts?.map((chart, index) => (
-              <BarChart
-                key={index}
-                title={chart.title}
-                data={{
-                  label: chart.title,
-                  previousPeriod: chart.data.previousPeriod,
-                  selectedPeriod: chart.data.selectedPeriod
-                }}
-                colorScheme={index < 3 ? 'blue-green' : 'pink-blue'}
-                maxValue={25000}
-              />
+              <div key={index} className="flex-1 min-w-0">
+                <BarChart
+                  title={chart.title}
+                  data={{
+                    label: chart.title,
+                    previousPeriod: chart.data.previousPeriod,
+                    selectedPeriod: chart.data.selectedPeriod
+                  }}
+                  colorScheme={index < 3 ? 'blue-green' : 'pink-blue'}
+                  maxValue={25000}
+                />
+              </div>
             ))}
           </div>
 
           {/* Gráficos de Donut */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex flex-wrap gap-6">
             {chartsData?.donutCharts?.map((chart, index) => (
-              <DonutChart
-                key={index}
-                title={chart.title}
-                data={chart.data.map(item => ({
-                  ...item,
-                  percentage: parseFloat(item.percentage)
-                }))}
-                showMagnifier={index === 2} // Mostrar lupa apenas no terceiro gráfico
-              />
+              <div key={index} className="flex-1 min-w-0">
+                <DonutChart
+                  title={chart.title}
+                  data={chart.data.map(item => ({
+                    ...item,
+                    percentage: parseFloat(item.percentage)
+                  }))}
+                  showMagnifier={index === 2} // Mostrar lupa apenas no terceiro gráfico
+                />
+              </div>
             ))}
           </div>
         </div>
