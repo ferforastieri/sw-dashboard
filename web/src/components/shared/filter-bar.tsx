@@ -261,12 +261,12 @@ export function FilterBar({
   return (
     <div
       className={cn(
-        'bg-card border rounded-2xl p-6 shadow-sm space-y-6',
+        'bg-card border rounded-2xl p-4 sm:p-6 shadow-sm space-y-4 sm:space-y-6',
         className
       )}
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-9 gap-4">
-        {selectFields.map((field) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+        {selectFields.slice(0, -2).map((field) => (
           <Select
             key={field.key}
             label={field.label}
@@ -284,31 +284,50 @@ export function FilterBar({
           />
         ))}
         
-        {visibleFields.dateRange && (
-          <div className="col-span-full lg:col-span-2">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="relative">
-                <DatePicker
-                  label="Data Inicial"
-                  value={filters.startDate}
-                  onChange={(value) => handleFilterChange('startDate', value)}
-                />
-              </div>
-              <div className="relative">
-                <DatePicker
-                  label="Data Final"
-                  value={filters.endDate}
-                  onChange={(value) => handleFilterChange('endDate', value)}
-                  className="[&>div:last-child]:right-0"
-                />
-              </div>
-            </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {selectFields.slice(-2).map((field) => (
+          <div key={field.key}>
+            <Select
+              label={field.label}
+              placeholder="Selecione..."
+              options={field.options}
+              value={filters[field.key as keyof FilterState] as string}
+               onChange={(value) =>
+                 handleFilterChange(
+                   field.key as keyof FilterState,
+                   value as string
+                 )
+               }
+               mode="single"
+               searchable={true}
+            />
           </div>
+        ))}
+        
+        {visibleFields.dateRange && (
+          <>
+            <div className="relative">
+              <DatePicker
+                label="Data Inicial"
+                value={filters.startDate}
+                onChange={(value) => handleFilterChange('startDate', value)}
+              />
+            </div>
+            <div className="relative">
+              <DatePicker
+                label="Data Final"
+                value={filters.endDate}
+                onChange={(value) => handleFilterChange('endDate', value)}
+              />
+            </div>
+          </>
         )}
       </div>
 
       {toggleFields.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
         {toggleFields.map((field) => (
           <FilterToggle
             key={field.key}

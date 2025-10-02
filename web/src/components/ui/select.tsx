@@ -37,7 +37,6 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
     searchable = true, 
     disabled = false,
     id,
-    name,
     required = false
   }, ref) => {
     const [isOpen, setIsOpen] = useState(false)
@@ -203,7 +202,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
 
           {}
           {isOpen && (
-            <div className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-60 overflow-hidden">
+            <div className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-60 overflow-hidden mb-2">
               {}
               {searchable && (
                 <div className="p-3 border-b border-gray-200 dark:border-gray-600 min-w-0">
@@ -224,20 +223,21 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
               )}
               
               {}
-              <div className="overflow-y-auto" style={{ maxHeight: '240px' }}>
+              <div className="overflow-y-auto pb-2" style={{ maxHeight: '240px' }}>
                 {filteredOptions.length === 0 ? (
                   <div className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">
                     Nenhuma opção encontrada
                   </div>
                 ) : (
-                  filteredOptions.map((option) => (
+                  filteredOptions.map((option, index) => (
                     <div
                       key={option.value}
                       className={cn(
                         'px-3 py-2 text-sm cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700',
                         'flex items-center gap-3 min-w-0',
                         selectedValues.includes(option.value) && 'bg-sherwin-blue/10 text-sherwin-blue',
-                        option.disabled && 'opacity-50 cursor-not-allowed'
+                        option.disabled && 'opacity-50 cursor-not-allowed',
+                        index === filteredOptions.length - 1 && 'pb-3'
                       )}
                       onClick={() => !option.disabled && handleSelect(option.value)}
                     >

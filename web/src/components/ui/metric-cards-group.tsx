@@ -1,49 +1,79 @@
-import { forwardRef } from 'react'
-import { cn } from '@/lib'
-
-export interface MetricCardData {
-  title: string
-  value: string
-  icon: React.ComponentType<{ className?: string }>
-}
+import React from 'react'
+import { 
+  DocumentTextIcon,
+  ShoppingBagIcon,
+  CurrencyDollarIcon,
+  UserGroupIcon,
+  GiftIcon,
+  ChartBarIcon
+} from '@heroicons/react/24/outline'
 
 export interface MetricCardsGroupProps
   extends React.HTMLAttributes<HTMLDivElement> {
-  cards: MetricCardData[]
-  className?: string
+  title: string
+  variant?: 'blue' | 'pink'
+  data: Array<{
+    label: string
+    value: string
+    icon?: React.ComponentType<any>
+  }>
 }
 
-const MetricCardsGroup = forwardRef<HTMLDivElement, MetricCardsGroupProps>(
-  ({ className, cards, ...props }, ref) => {
-    return (
-      <div
-        ref={ref}
-        className={cn(
-          'rounded-2xl border-2 border-pink-200 dark:border-pink-800 bg-white dark:bg-pink-900/20 p-6 shadow-sm',
-          className
-        )}
-        {...props}
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          {cards.map((card, index) => (
-            <div key={index} className="text-center">
-              <div className="flex flex-col items-center">
-                <card.icon className="h-8 w-8 text-pink-600 dark:text-pink-400 mb-2" />
-                <h3 className="text-sm font-medium text-pink-700 dark:text-pink-300 mb-1">
-                  {card.title}
-                </h3>
-                <p className="text-lg font-bold text-pink-900 dark:text-pink-100">
-                  {card.value}
+export function MetricCardsGroup({ 
+  title, 
+  variant = 'blue', 
+  data, 
+  className,
+  ...props 
+}: MetricCardsGroupProps) {
+  const getIconForLabel = (label: string) => {
+    if (label.includes('notas')) return DocumentTextIcon
+    if (label.includes('produtos vendidos')) return ShoppingBagIcon
+    if (label.includes('pontuados')) return CurrencyDollarIcon
+    if (label.includes('Pintores com resgate')) return UserGroupIcon
+    if (label.includes('produtos resgatados')) return GiftIcon
+    if (label.includes('R$ produtos resgatados')) return ChartBarIcon
+    return DocumentTextIcon
+  }
+
+  const getIcon = (icon: React.ComponentType<any>) => {
+    const IconComponent = icon
+    return <IconComponent className="h-5 w-5" />
+  }
+
+  return (
+    <div className={`bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 ${className}`} {...props}>
+      <h3 className={`text-lg font-semibold mb-4 ${
+        variant === 'blue' ? 'text-blue-600' : 'text-pink-600'
+      }`}>
+        {title}
+      </h3>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {data.map((item, index) => {
+          const IconComponent = item.icon || getIconForLabel(item.label)
+          return (
+            <div key={index} className="flex items-center space-x-3 p-3">
+              <div className={`p-2 rounded-full ${
+                variant === 'blue' 
+                  ? 'bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-400' 
+                  : 'bg-pink-100 text-pink-600 dark:bg-pink-900 dark:text-pink-400'
+              }`}>
+                {getIcon(IconComponent)}
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                  {item.label}
+                </p>
+                <p className={`text-lg font-bold ${
+                  variant === 'blue' ? 'text-blue-600' : 'text-pink-600'
+                }`}>
+                  {item.value}
                 </p>
               </div>
             </div>
-          ))}
-        </div>
+          )
+        })}
       </div>
-    )
-  }
-)
-
-MetricCardsGroup.displayName = 'MetricCardsGroup'
-
-export { MetricCardsGroup }
+    </div>
+  )
+}

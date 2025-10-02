@@ -1,4 +1,3 @@
-import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { FilterBar } from '@/components/shared/filter-bar'
 import { PageHeader } from '@/components/shared/page-header'
 import { 
@@ -27,7 +26,6 @@ import {
 import { useState } from 'react'
 
 export function SwProCoursesPage() {
-  const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
   const navigate = useNavigate()
 
   const [filters, setFilters] = useState({
@@ -108,9 +106,9 @@ export function SwProCoursesPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Certificados Emitidos"
-                  value={metricsData?.certificatesIssued.value || '0'}
-                  trend={metricsData?.certificatesIssued.trend}
+                  title="Pintores Inscritos"
+                  value={metricsData?.paintersRegistered.value || '0'}
+                  trend={metricsData?.paintersRegistered.trend}
                   icon={PlusIcon}
                   variant="blue-light"
                 />
@@ -120,9 +118,9 @@ export function SwProCoursesPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Pintores sem certificado"
-                  value={metricsData?.paintersWithoutCertificate.value || '0'}
-                  trend={metricsData?.paintersWithoutCertificate.trend}
+                  title="Pintores com Nota"
+                  value={metricsData?.paintersWithNote.value || '0'}
+                  trend={metricsData?.paintersWithNote.trend}
                   icon={ChatBubbleLeftRightIcon}
                   variant="blue-light"
                 />
@@ -132,9 +130,9 @@ export function SwProCoursesPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Aulas Assistidas"
-                  value={metricsData?.classesWatched.value || '0'}
-                  trend={metricsData?.classesWatched.trend}
+                  title="Certificados Emitidos"
+                  value={metricsData?.certificatesIssued.value || '0'}
+                  trend={metricsData?.certificatesIssued.trend}
                   icon={SunIcon}
                   variant="blue"
                 />
@@ -144,9 +142,9 @@ export function SwProCoursesPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Aulas não concluídas"
-                  value={metricsData?.classesNotCompleted.value || '0'}
-                  trend={metricsData?.classesNotCompleted.trend}
+                  title="Pintores sem Certificado"
+                  value={metricsData?.paintersWithoutCertificate.value || '0'}
+                  trend={metricsData?.paintersWithoutCertificate.trend}
                   icon={TrophyIcon}
                   variant="blue"
                 />
@@ -170,9 +168,9 @@ export function SwProCoursesPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="No Ache Seu Pintor"
-                  value={metricsData?.inFindYourPainter.value || '0'}
-                  trend={metricsData?.inFindYourPainter.trend}
+                  title="Aulas Assistidas"
+                  value={metricsData?.classesWatched.value || '0'}
+                  trend={metricsData?.classesWatched.trend}
                   icon={UserIcon}
                   variant="dark"
                 />
@@ -182,9 +180,9 @@ export function SwProCoursesPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Pintores com Resgate"
-                  value={metricsData?.paintersWithRedemption.value || '0'}
-                  trend={metricsData?.paintersWithRedemption.trend}
+                  title="Aulas não Concluídas"
+                  value={metricsData?.classesNotCompleted.value || '0'}
+                  trend={metricsData?.classesNotCompleted.trend}
                   icon={CameraIcon}
                   variant="dark"
                 />
@@ -194,9 +192,9 @@ export function SwProCoursesPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Com Todos os Curso"
-                  value={metricsData?.withAllCourses.value || '0'}
-                  trend={metricsData?.withAllCourses.trend}
+                  title="No Ache Seu Pintor"
+                  value={metricsData?.inFindYourPainter.value || '0'}
+                  trend={metricsData?.inFindYourPainter.trend}
                   icon={AcademicCapIcon}
                   variant="dark"
                 />
@@ -207,8 +205,8 @@ export function SwProCoursesPage() {
               >
                 <MetricCard
                   title="Pintores com Resgate"
-                  value={metricsData?.paintersWithRedemption2.value || '0'}
-                  trend={metricsData?.paintersWithRedemption2.trend}
+                  value={metricsData?.paintersWithRedemption.value || '0'}
+                  trend={metricsData?.paintersWithRedemption.trend}
                   icon={GiftIcon}
                   variant="dark"
                 />
