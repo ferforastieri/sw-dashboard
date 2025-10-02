@@ -3,9 +3,9 @@ import { PageHeader } from '@/components/shared/page-header'
 import { 
   MetricCard, 
   StatsGrid, 
-  SummaryTable,
   BarChart,
-  DonutChart
+  DonutChart,
+  MetricCardsGroup
 } from '@/components/ui'
 import { 
   SkeletonMetricCard,
@@ -221,21 +221,41 @@ export function OverviewPage() {
             </>
           ) : (
             <>
-              <SummaryTable
+              <MetricCardsGroup
                 title="Notas Enviadas x Vendas"
-                data={notesData?.data?.map(item => ({
-                  label: item.painter,
-                  value: item.notes
-                })) || []}
                 variant="blue"
+                data={notesData?.data?.map(item => [
+                  {
+                    label: 'Notas Enviadas',
+                    value: item.notesCount
+                  },
+                  {
+                    label: 'Qtde. Produtos Vendidos',
+                    value: item.productsSold
+                  },
+                  {
+                    label: 'R$ Produtos Pontuados',
+                    value: `R$ ${parseFloat(item.pointsValue).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                  }
+                ]).flat() || []}
               />
-              <SummaryTable
+              <MetricCardsGroup
                 title="Produtos Resgatados"
-                data={salesData?.data?.map(item => ({
-                  label: item.region,
-                  value: item.sold
-                })) || []}
                 variant="pink"
+                data={salesData?.data?.map(item => [
+                  {
+                    label: 'Pintores com resgate',
+                    value: item.paintersWithRedemption
+                  },
+                  {
+                    label: 'Qtde. Produtos Resgatados',
+                    value: item.productsRedeemed
+                  },
+                  {
+                    label: 'R$ Produtos Resgatados',
+                    value: `R$ ${parseFloat(item.totalRedeemedValue).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                  }
+                ]).flat() || []}
               />
             </>
           )}
