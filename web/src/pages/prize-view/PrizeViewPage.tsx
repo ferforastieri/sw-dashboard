@@ -50,10 +50,7 @@ export default function PrizeViewPage() {
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters({
-      ...newFilters,
-      idRevenda: user?.idRevenda
-    })
+    setFilters(newFilters)
   }
 
   const [searchTerm, setSearchTerm] = useState('')

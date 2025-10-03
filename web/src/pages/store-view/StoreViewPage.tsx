@@ -50,22 +50,26 @@ export default function StoreViewPage() {
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters({
-      ...newFilters,
-      idRevenda: user?.idRevenda
-    })
+    setFilters(newFilters)
   }
 
   const [searchTerm, setSearchTerm] = useState('')
 
+  console.log('===== StoreViewPage DEBUG =====');
+  console.log('user:', user);
+  console.log('filters:', filters);
+  console.log('filters.idRevenda:', filters.idRevenda);
+  
   const { data: metricsData, isLoading: metricsLoading } = useStoreMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = useStoreCharts(filters)
-  const { data: tableData, isLoading: tableLoading } = useStoreTableData({
+  const tableParams = {
     page: pagination.page,
     pageSize: pagination.pageSize,
     search: searchTerm,
     ...filters
-  })
+  };
+  console.log('tableParams sendo enviados:', tableParams);
+  const { data: tableData, isLoading: tableLoading } = useStoreTableData(tableParams)
   
   const downloadMutation = useStoreDownload()
 

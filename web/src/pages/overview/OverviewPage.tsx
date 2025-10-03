@@ -51,10 +51,7 @@ export function OverviewPage() {
   } as any)
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters({
-      ...newFilters,
-      idRevenda: user?.idRevenda
-    })
+    setFilters(newFilters)
   }
 
   const handleCardClick = (cardType: string) => {

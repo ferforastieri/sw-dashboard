@@ -51,10 +51,7 @@ export function FindYourPainterPage() {
   } as any)
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters({
-      ...newFilters,
-      idRevenda: user?.idRevenda
-    })
+    setFilters(newFilters)
   }
 
   const { data: metricsData, isLoading: metricsLoading } = usePainterMetrics(filters)

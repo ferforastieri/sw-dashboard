@@ -90,6 +90,13 @@ export function FilterBar({
     idRevenda: user?.idRevenda,
   })
 
+  // Chama onFiltersChange sempre que os filtros mudarem (incluindo na montagem)
+  useEffect(() => {
+    if (onFiltersChange) {
+      onFiltersChange(filters)
+    }
+  }, [filters, onFiltersChange])
+
   // Atualiza o idRevenda quando o usuário mudar
   useEffect(() => {
     if (user?.idRevenda) {

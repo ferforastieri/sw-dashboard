@@ -49,10 +49,7 @@ export function SwProCoursesPage() {
   } as any)
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters({
-      ...newFilters,
-      idRevenda: user?.idRevenda
-    })
+    setFilters(newFilters)
   }
 
   const { data: metricsData, isLoading: metricsLoading } = useCourseMetrics(filters)
