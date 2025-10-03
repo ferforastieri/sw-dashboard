@@ -48,12 +48,12 @@ export function MetricCardsGroup({
       }`}>
         {title}
       </h3>
-      <div className="flex flex-wrap gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-4">
         {data.map((item, index) => {
           const IconComponent = item.icon || getIconForLabel(item.label)
           return (
-            <div key={index} className="flex items-center space-x-3 p-4 min-w-0 flex-1">
-              <div className={`p-2 rounded-full ${
+            <div key={index} className="flex items-center space-x-3 p-4 min-w-0 lg:flex-1">
+              <div className={`p-2 rounded-full flex-shrink-0 ${
                 variant === 'blue' 
                   ? 'bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-400' 
                   : 'bg-pink-100 text-pink-600 dark:bg-pink-900 dark:text-pink-400'
@@ -61,7 +61,7 @@ export function MetricCardsGroup({
                 {getIcon(IconComponent)}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
+                <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
                   {item.label}
                 </p>
                 <p className={`text-base font-bold ${
