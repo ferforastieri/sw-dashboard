@@ -12,7 +12,7 @@ import {
 } from '@/components/loading'
 import { columns } from './components'
 import { useNavigate } from 'react-router-dom'
-import { useStoreMetrics, useStoreCharts, useStoreTableData } from '@/api/store'
+import { useStoreMetrics, useStoreCharts, useStoreTableData, useStoreDownload } from '@/api/store'
 import { 
   PlusIcon, 
   ChatBubbleLeftRightIcon, 
@@ -20,7 +20,7 @@ import {
   TrophyIcon
 } from '@heroicons/react/24/outline'
 import { formatPointsForCard } from '@/utils'
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { usePagination } from '@/hooks/usePagination'
 
 export default function StoreViewPage() {
@@ -48,19 +48,38 @@ export default function StoreViewPage() {
     setFilters(newFilters)
   }
 
+  const [searchTerm, setSearchTerm] = useState('')
+
   const { data: metricsData, isLoading: metricsLoading } = useStoreMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = useStoreCharts(filters)
-  const { data: tableData, isLoading: tableLoading } = useStoreTableData({ 
-    page: pagination.page, 
+  const { data: tableData, isLoading: tableLoading } = useStoreTableData({
+    page: pagination.page,
     pageSize: pagination.pageSize,
+    search: searchTerm,
     ...filters
   })
+  
+  const downloadMutation = useStoreDownload()
 
 
 
   const handleCardClick = (cardType: string) => {
     navigate(`/detalhes/store/${cardType}`)
   }
+
+  const handleSearch = useCallback((search: string) => {
+    setSearchTerm(search)
+    pagination.handlePageChange(1) // Reset to first page when searching
+  }, [pagination])
+
+  const handleDownload = () => {
+    const downloadParams = { 
+      ...filters,
+      ...(searchTerm.trim() && { search: searchTerm })
+    }
+    downloadMutation.mutate(downloadParams)
+  }
+
 
 
 
@@ -183,16 +202,22 @@ export default function StoreViewPage() {
           {tableLoading ? (
             <SkeletonPaginatedTable columns={5} rows={5} />
           ) : (
-            <PaginatedTable
-              columns={columns}
-              data={tableData?.data || []}
-              pageSize={pagination.pageSize}
-              totalItems={tableData?.totalItems || 0}
-              currentPage={pagination.page}
-              onPageChange={pagination.handlePageChange}
-              onPageSizeChange={pagination.handlePageSizeChange}
-              onRowClick={(row) => handleCardClick(row.id.toString())}
-            />
+                <PaginatedTable
+                  columns={columns}
+                  data={tableData?.data || []}
+                  pageSize={pagination.pageSize}
+                  totalItems={tableData?.totalItems || 0}
+                  currentPage={pagination.page}
+                  onPageChange={pagination.handlePageChange}
+                  onPageSizeChange={pagination.handlePageSizeChange}
+                  onRowClick={(row) => handleCardClick(row.id.toString())}
+                  searchable={true}
+                  searchPlaceholder="Pesquisar lojas..."
+                  searchTerm={searchTerm}
+                  onSearch={handleSearch}
+                  onDownload={handleDownload}
+                  downloadFileName="lojas"
+                />
           )}
         </div>
       </div>

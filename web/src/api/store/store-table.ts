@@ -1,4 +1,4 @@
-import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
+import { type UseQueryOptions, useQuery, useMutation } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
 
 
@@ -26,6 +26,7 @@ export interface StoreTableData {
 interface GetStoreTableParams {
   page?: number
   pageSize?: number
+  search?: string
   region?: string
   state?: string
   city?: string
@@ -58,5 +59,34 @@ export function useStoreTableData(
     queryFn: () => fetchStoreTableData(params),
     staleTime: 5 * 60 * 1000,
     ...options,
+  })
+}
+
+export async function downloadStoreData(
+  params: GetStoreTableParams = {}
+): Promise<Blob> {
+  const response = await api.get('/store/download', { 
+    params,
+    responseType: 'blob'
+  })
+  return response.data
+}
+
+export function useStoreDownload() {
+  return useMutation({
+    mutationFn: downloadStoreData,
+    onSuccess: (blob) => {
+      const url = window.URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `lojas-${new Date().toISOString().split('T')[0]}.xlsx`
+      document.body.appendChild(a)
+      a.click()
+      window.URL.revokeObjectURL(url)
+      document.body.removeChild(a)
+    },
+    onError: (error) => {
+      console.error('Erro ao fazer download:', error)
+    }
   })
 }

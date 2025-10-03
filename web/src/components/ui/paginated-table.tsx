@@ -1,6 +1,6 @@
-import { forwardRef } from 'react'
+import { forwardRef, useState, useEffect, useRef } from 'react'
 import { cn } from '@/lib'
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline'
+import { ChevronLeftIcon, ChevronRightIcon, MagnifyingGlassIcon, ArrowDownTrayIcon, XMarkIcon } from '@heroicons/react/24/outline'
 
 export interface Column<T = any> {
   key: string
@@ -25,6 +25,12 @@ export interface PaginatedTableProps<T = any>
   currentPage?: number
   onPageChange?: (page: number) => void
   onPageSizeChange?: (pageSize: number) => void
+  searchable?: boolean
+  searchPlaceholder?: string
+  searchTerm?: string
+  onSearch?: (searchTerm: string) => void
+  onDownload?: () => void
+  downloadFileName?: string
 }
 
 const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
@@ -41,8 +47,42 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
     currentPage = 1,
     onPageChange,
     onPageSizeChange,
+    searchable = true,
+    searchPlaceholder = 'Pesquisar...',
+    searchTerm: externalSearchTerm,
+    onSearch,
+    onDownload,
+    downloadFileName = 'dados',
     ...props 
   }, ref) => {
+    const [internalSearchTerm, setInternalSearchTerm] = useState(externalSearchTerm || '')
+    const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('')
+    const lastSearchTerm = useRef('')
+
+    useEffect(() => {
+      setInternalSearchTerm(externalSearchTerm || '')
+    }, [externalSearchTerm])
+
+    useEffect(() => {
+      const timer = setTimeout(() => {
+        setDebouncedSearchTerm(internalSearchTerm)
+      }, 300)
+
+      return () => clearTimeout(timer)
+    }, [internalSearchTerm])
+
+    useEffect(() => {
+      if (onSearch && debouncedSearchTerm !== lastSearchTerm.current) {
+        lastSearchTerm.current = debouncedSearchTerm
+        onSearch(debouncedSearchTerm)
+      }
+    }, [debouncedSearchTerm, onSearch])
+
+    const handleDownload = () => {
+      if (onDownload) {
+        onDownload()
+      }
+    }
     const getRowKey = (record: any, index: number) => {
       if (typeof rowKey === 'function') {
         return rowKey(record)
@@ -109,6 +149,43 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
         )}
         {...props}
       >
+        {/* Search and Download Bar */}
+        {searchable && (
+          <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+            <div className="flex-1 max-w-md">
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <MagnifyingGlassIcon className="h-5 w-5 text-gray-400" />
+                </div>
+                <input
+                  type="text"
+                  placeholder={searchPlaceholder}
+                  value={internalSearchTerm}
+                  onChange={(e) => setInternalSearchTerm(e.target.value)}
+                  className="block w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md leading-5 bg-white dark:bg-gray-700 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-sherwin-blue focus:border-sherwin-blue text-sm text-gray-900 dark:text-gray-100"
+                />
+                {internalSearchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => setInternalSearchTerm('')}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                  >
+                    <XMarkIcon className="h-5 w-5" />
+                  </button>
+                )}
+              </div>
+            </div>
+            
+            <button
+              onClick={handleDownload}
+              className="ml-4 inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sherwin-blue"
+            >
+              <ArrowDownTrayIcon className="h-4 w-4 mr-2" />
+              Download
+            </button>
+          </div>
+        )}
+
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="border-b bg-sherwin-blue">

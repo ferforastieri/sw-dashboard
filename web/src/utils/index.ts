@@ -23,3 +23,8 @@ export {
   formatDateTime,
   formatDateRange
 } from './format-date'
+export { 
+  generateExcelData, 
+  downloadXLSX, 
+  generateAndDownloadXLSX 
+} from './excel-utils'
