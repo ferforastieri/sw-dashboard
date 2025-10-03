@@ -1,4 +1,4 @@
-import { Monitor, Moon, Sun } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 
 import { useTheme } from './theme-provider'
 
@@ -8,8 +8,6 @@ export function ThemeToggle() {
   const toggleTheme = () => {
     if (theme === 'light') {
       setTheme('dark')
-    } else if (theme === 'dark') {
-      setTheme('light')
     } else {
       setTheme('light')
     }
@@ -17,14 +15,12 @@ export function ThemeToggle() {
 
   const getIcon = () => {
     if (theme === 'dark') return <Moon className="h-4 w-4" />
-    if (theme === 'light') return <Sun className="h-4 w-4" />
-    return <Monitor className="h-4 w-4" />
+    return <Sun className="h-4 w-4" />
   }
 
   const getLabel = () => {
     if (theme === 'dark') return 'Escuro'
-    if (theme === 'light') return 'Claro'
-    return 'Sistema'
+    return 'Claro'
   }
 
   return (
