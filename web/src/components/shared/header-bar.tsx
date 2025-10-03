@@ -89,7 +89,7 @@ export function HeaderBar({ onMenuClick }: HeaderBarProps) {
   return (
     <>
       <div 
-        className="sticky top-0 z-40 bg-sherwin-blue dark:bg-blue-900 text-white lg:hidden"
+        className="sticky top-0 z-40 bg-sherwin-blue dark:bg-gray-900 text-white lg:hidden border-b border-white/10 dark:border-gray-700"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
@@ -98,7 +98,7 @@ export function HeaderBar({ onMenuClick }: HeaderBarProps) {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="p-2 rounded-lg text-white hover:bg-white/10 dark:hover:bg-white/20 transition-colors"
+              className="p-2 rounded-lg text-white hover:bg-white/10 dark:hover:bg-white/20 transition-colors duration-200"
               onClick={onMenuClick}
             >
               <span className="sr-only">Abrir sidebar</span>
@@ -122,7 +122,7 @@ export function HeaderBar({ onMenuClick }: HeaderBarProps) {
             <div className="relative">
               <button
                 type="button"
-                className="p-2 rounded-lg text-white hover:bg-white/10 dark:hover:bg-white/20 transition-colors"
+                className="p-2 rounded-lg text-white hover:bg-white/10 dark:hover:bg-white/20 transition-colors duration-200"
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
                 data-mobile-user-button
               >
@@ -132,7 +132,7 @@ export function HeaderBar({ onMenuClick }: HeaderBarProps) {
 
               {userMenuOpen && (
                 <div 
-                  className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50 max-h-64 overflow-y-auto"
+                  className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-600 py-1 z-50 max-h-64 overflow-y-auto"
                   data-mobile-user-dropdown
                 >
                   <div className="px-4 py-2 border-b border-gray-200 dark:border-gray-700">
