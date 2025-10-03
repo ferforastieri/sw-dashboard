@@ -1,4 +1,4 @@
-import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
+import { type UseQueryOptions, useQuery, useMutation } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
 
 
@@ -19,15 +19,16 @@ interface GetDetailTableParams {
   id: string
   page?: number
   pageSize?: number
+  search?: string
 }
 
 
 export async function fetchDetailTableData(
   params: GetDetailTableParams
 ): Promise<DetailTableData> {
-  const { origin, id, page = 1, pageSize = 10 } = params
+  const { origin, id, page = 1, pageSize = 10, search } = params
   const response = await api.get(`/partner/details`, {
-    params: { origin, id, page, pageSize }
+    params: { origin, id, page, pageSize, search }
   })
   return response.data
 }
@@ -38,9 +39,39 @@ export function useDetailTableData(
   options?: Partial<UseQueryOptions<DetailTableData, Error>>
 ) {
   return useQuery({
-    queryKey: ['detail-table', params.origin, params.id, params.page, params.pageSize],
+    queryKey: ['detail-table', params.origin, params.id, params.page, params.pageSize, params.search],
     queryFn: () => fetchDetailTableData(params),
     enabled: !!params.origin && !!params.id,
     ...options,
+  })
+}
+
+export async function downloadDetailData(
+  params: GetDetailTableParams
+): Promise<Blob> {
+  const { origin, id, search } = params
+  const response = await api.get(`/partner/details/download`, {
+    params: { origin, id, search },
+    responseType: 'blob'
+  })
+  return response.data
+}
+
+export function useDetailDownload() {
+  return useMutation({
+    mutationFn: downloadDetailData,
+    onSuccess: (blob) => {
+      const url = window.URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `detalhes-${new Date().toISOString().split('T')[0]}.xlsx`
+      document.body.appendChild(a)
+      a.click()
+      window.URL.revokeObjectURL(url)
+      document.body.removeChild(a)
+    },
+    onError: (error) => {
+      console.error('Erro ao fazer download:', error)
+    }
   })
 }

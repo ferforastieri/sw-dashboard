@@ -22,9 +22,11 @@ import {
 import { formatPointsForCard } from '@/utils'
 import { useState, useCallback } from 'react'
 import { usePagination } from '@/hooks/usePagination'
+import { useToast } from '@/contexts/toast-context'
 
 export default function StoreViewPage() {
   const navigate = useNavigate()
+  const { showToast } = useToast()
   const [filters, setFilters] = useState({
     region: '',
     state: '',
@@ -77,7 +79,14 @@ export default function StoreViewPage() {
       ...filters,
       ...(searchTerm.trim() && { search: searchTerm })
     }
-    downloadMutation.mutate(downloadParams)
+    downloadMutation.mutate(downloadParams, {
+      onSuccess: () => {
+        showToast('success', 'Download iniciado', 'O arquivo está sendo baixado...')
+      },
+      onError: () => {
+        showToast('error', 'Erro no download', 'Não foi possível baixar o arquivo. Tente novamente.')
+      }
+    })
   }
 
 
@@ -217,6 +226,7 @@ export default function StoreViewPage() {
                   onSearch={handleSearch}
                   onDownload={handleDownload}
                   downloadFileName="lojas"
+                  isDownloading={downloadMutation.isPending}
                 />
           )}
         </div>

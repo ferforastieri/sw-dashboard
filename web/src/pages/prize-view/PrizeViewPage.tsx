@@ -12,9 +12,10 @@ import {
   SkeletonPaginatedTable
 } from '@/components/loading'
 import { columns } from './components'
-import { usePrizeMetrics, usePrizeCharts, usePrizeTableData } from '@/api/prize'
-import { useState } from 'react'
+import { usePrizeMetrics, usePrizeCharts, usePrizeTableData, usePrizeDownload } from '@/api/prize'
+import { useState, useCallback } from 'react'
 import { usePagination } from '@/hooks/usePagination'
+import { useToast } from '@/contexts/toast-context'
 import { 
   GiftIcon, 
   CurrencyDollarIcon, 
@@ -25,6 +26,7 @@ import {
 import { formatCurrencyForCard } from '@/utils'
 
 export default function PrizeViewPage() {
+  const { showToast } = useToast()
   const [filters, setFilters] = useState({
     region: '',
     state: '',
@@ -48,13 +50,38 @@ export default function PrizeViewPage() {
     setFilters(newFilters)
   }
 
+  const [searchTerm, setSearchTerm] = useState('')
+
   const { data: metricsData, isLoading: metricsLoading } = usePrizeMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = usePrizeCharts(filters)
   const { data: tableData, isLoading: tableLoading } = usePrizeTableData({ 
     page: pagination.page, 
     pageSize: pagination.pageSize,
+    search: searchTerm,
     ...filters
   })
+
+  const downloadMutation = usePrizeDownload()
+
+  const handleSearch = useCallback((search: string) => {
+    setSearchTerm(search)
+    pagination.handlePageChange(1) // Reset to first page when searching
+  }, [pagination])
+
+  const handleDownload = () => {
+    const downloadParams = { 
+      ...filters,
+      ...(searchTerm.trim() && { search: searchTerm })
+    }
+    downloadMutation.mutate(downloadParams, {
+      onSuccess: () => {
+        showToast('success', 'Download iniciado', 'O arquivo está sendo baixado...')
+      },
+      onError: () => {
+        showToast('error', 'Erro no download', 'Não foi possível baixar o arquivo. Tente novamente.')
+      }
+    })
+  }
 
 
 
@@ -190,15 +217,22 @@ export default function PrizeViewPage() {
           {tableLoading ? (
             <SkeletonPaginatedTable columns={5} rows={5} />
           ) : (
-            <PaginatedTable
-              columns={columns}
-              data={tableData?.data || []}
-              pageSize={pagination.pageSize}
-              totalItems={tableData?.totalItems || 0}
-              currentPage={pagination.page}
-              onPageChange={pagination.handlePageChange}
-              onPageSizeChange={pagination.handlePageSizeChange}
-            />
+                <PaginatedTable
+                  columns={columns}
+                  data={tableData?.data || []}
+                  pageSize={pagination.pageSize}
+                  totalItems={tableData?.totalItems || 0}
+                  currentPage={pagination.page}
+                  onPageChange={pagination.handlePageChange}
+                  onPageSizeChange={pagination.handlePageSizeChange}
+                  searchable={true}
+                  searchPlaceholder="Pesquisar prêmios..."
+                  searchTerm={searchTerm}
+                  onSearch={handleSearch}
+                  onDownload={handleDownload}
+                  downloadFileName="premios"
+                  isDownloading={downloadMutation.isPending}
+                />
           )}
         </div>
       </div>

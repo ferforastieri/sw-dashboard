@@ -13,7 +13,7 @@ import {
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
 import { useNavigate } from 'react-router-dom'
-import { useRegionMetrics, useRegionCharts, useRegionTableData } from '@/api/region'
+import { useRegionMetrics, useRegionCharts, useRegionTableData, useRegionDownload } from '@/api/region'
 import { 
   PlusIcon, 
   ChatBubbleLeftRightIcon, 
@@ -22,12 +22,14 @@ import {
   AcademicCapIcon
 } from '@heroicons/react/24/outline'
 import { formatPointsForCard } from '@/utils'
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import { usePagination } from '@/hooks/usePagination'
+import { useToast } from '@/contexts/toast-context'
 
 export default function RegionViewPage() {
   useSidebarContext()
   const navigate = useNavigate()
+  const { showToast } = useToast()
   const { page, pageSize, handlePageChange, handlePageSizeChange } = usePagination()
 
   const [filters, setFilters] = useState({
@@ -51,16 +53,40 @@ export default function RegionViewPage() {
     setFilters(newFilters)
   }
 
+  const [searchTerm, setSearchTerm] = useState('')
+
   const { data: metricsData, isLoading: metricsLoading } = useRegionMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = useRegionCharts(filters)
-  const { data: tableData, isLoading: tableLoading } = useRegionTableData({ 
-    page, 
-    pageSize, 
-    ...filters 
+  const { data: tableData, isLoading: tableLoading } = useRegionTableData({
+    page,
+    pageSize,
+    search: searchTerm,
+    ...filters
   })
 
-  const handleCardClick = (cardType: string) => {
+  const downloadMutation = useRegionDownload()
 
+  const handleSearch = useCallback((search: string) => {
+    setSearchTerm(search)
+    handlePageChange(1) // Reset to first page when searching
+  }, [handlePageChange])
+
+  const handleDownload = () => {
+    const downloadParams = { 
+      ...filters,
+      ...(searchTerm.trim() && { search: searchTerm })
+    }
+    downloadMutation.mutate(downloadParams, {
+      onSuccess: () => {
+        showToast('success', 'Download iniciado', 'O arquivo está sendo baixado...')
+      },
+      onError: () => {
+        showToast('error', 'Erro no download', 'Não foi possível baixar o arquivo. Tente novamente.')
+      }
+    })
+  }
+
+  const handleCardClick = (cardType: string) => {
     navigate(`/detalhes/region/${cardType}`)
   }
 
@@ -207,6 +233,13 @@ export default function RegionViewPage() {
           currentPage={page}
           onPageChange={handlePageChange}
           onPageSizeChange={handlePageSizeChange}
+          searchable={true}
+          searchPlaceholder="Pesquisar regiões..."
+          searchTerm={searchTerm}
+          onSearch={handleSearch}
+          onDownload={handleDownload}
+          downloadFileName="regioes"
+          isDownloading={downloadMutation.isPending}
         />
       )}
     </div>

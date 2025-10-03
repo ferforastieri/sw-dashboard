@@ -3,26 +3,55 @@ import { PaginatedTable } from '@/components/ui'
 import { SkeletonPaginatedTable } from '@/components/loading'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useDetailTableData } from '@/api/detail'
+import { useDetailTableData, useDetailDownload } from '@/api/detail'
 import { painterDetailColumns } from './components'
 import { usePagination } from '@/hooks/usePagination'
+import { useState, useCallback } from 'react'
+import { useToast } from '@/contexts/toast-context'
 
 export default function PainterDetailPage() {
   const { sidebarCollapsed } = useSidebarContext()
   const { origin, id } = useParams()
   const navigate = useNavigate()
+  const { showToast } = useToast()
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
   const handleBackClick = () => {
     navigate(-1)
   }
 
+  const [searchTerm, setSearchTerm] = useState('')
+
   const { data: tableData, isLoading: tableLoading } = useDetailTableData({
     origin: origin!,
     id: id!,
     page: pagination.page,
-    pageSize: pagination.pageSize
+    pageSize: pagination.pageSize,
+    search: searchTerm
   })
+
+  const downloadMutation = useDetailDownload()
+
+  const handleSearch = useCallback((search: string) => {
+    setSearchTerm(search)
+    pagination.handlePageChange(1) // Reset to first page when searching
+  }, [pagination])
+
+  const handleDownload = () => {
+    const downloadParams = { 
+      origin: origin!,
+      id: id!,
+      ...(searchTerm.trim() && { search: searchTerm })
+    }
+    downloadMutation.mutate(downloadParams, {
+      onSuccess: () => {
+        showToast('success', 'Download iniciado', 'O arquivo está sendo baixado...')
+      },
+      onError: () => {
+        showToast('error', 'Erro no download', 'Não foi possível baixar o arquivo. Tente novamente.')
+      }
+    })
+  }
 
   const isLoading = tableLoading
   const columns = painterDetailColumns
@@ -99,6 +128,13 @@ export default function PainterDetailPage() {
               onPageChange={pagination.handlePageChange}
               onPageSizeChange={pagination.handlePageSizeChange}
               onRowClick={handleRowClick}
+              searchable={true}
+              searchPlaceholder="Pesquisar detalhes..."
+              searchTerm={searchTerm}
+              onSearch={handleSearch}
+              onDownload={handleDownload}
+              downloadFileName="detalhes"
+              isDownloading={downloadMutation.isPending}
             />
           )}
         </div>

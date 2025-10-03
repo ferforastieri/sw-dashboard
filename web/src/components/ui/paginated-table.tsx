@@ -31,6 +31,7 @@ export interface PaginatedTableProps<T = any>
   onSearch?: (searchTerm: string) => void
   onDownload?: () => void
   downloadFileName?: string
+  isDownloading?: boolean
 }
 
 const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
@@ -53,6 +54,7 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
     onSearch,
     onDownload,
     downloadFileName = 'dados',
+    isDownloading = false,
     ...props 
   }, ref) => {
     const [internalSearchTerm, setInternalSearchTerm] = useState(externalSearchTerm || '')
@@ -178,10 +180,23 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
             
             <button
               onClick={handleDownload}
-              className="ml-4 inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sherwin-blue"
+              disabled={isDownloading}
+              className="ml-4 inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sherwin-blue disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <ArrowDownTrayIcon className="h-4 w-4 mr-2" />
-              Download
+              {isDownloading ? (
+                <>
+                  <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  Baixando...
+                </>
+              ) : (
+                <>
+                  <ArrowDownTrayIcon className="h-4 w-4 mr-2" />
+                  Download
+                </>
+              )}
             </button>
           </div>
         )}

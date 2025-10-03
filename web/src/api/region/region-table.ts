@@ -1,4 +1,4 @@
-import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
+import { type UseQueryOptions, useQuery, useMutation } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
 
 
@@ -26,6 +26,7 @@ export interface RegionTableData {
 interface GetRegionTableParams {
   page?: number
   pageSize?: number
+  search?: string
   region?: string
   state?: string
   city?: string
@@ -59,5 +60,34 @@ export function useRegionTableData(
     queryKey: ['region-table', params],
     queryFn: () => fetchRegionTableData(params),
     ...options,
+  })
+}
+
+export async function downloadRegionData(
+  params: GetRegionTableParams = {}
+): Promise<Blob> {
+  const response = await api.get('/region/download', {
+    params,
+    responseType: 'blob'
+  })
+  return response.data
+}
+
+export function useRegionDownload() {
+  return useMutation({
+    mutationFn: downloadRegionData,
+    onSuccess: (blob) => {
+      const url = window.URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `regioes-${new Date().toISOString().split('T')[0]}.xlsx`
+      document.body.appendChild(a)
+      a.click()
+      window.URL.revokeObjectURL(url)
+      document.body.removeChild(a)
+    },
+    onError: (error) => {
+      console.error('Erro ao fazer download:', error)
+    }
   })
 }
