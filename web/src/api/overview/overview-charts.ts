@@ -16,6 +16,7 @@ export interface OverviewFilters {
   sentNote?: boolean
   redeemed?: boolean
   activityLast30Days?: boolean
+  idRevenda?: number
 }
 
 export interface BarChartData {

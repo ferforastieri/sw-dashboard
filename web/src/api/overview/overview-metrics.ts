@@ -47,6 +47,7 @@ interface OverviewMetricsParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast30Days?: boolean
+  idRevenda?: number
 }
 
 export async function fetchOverviewMetrics(params: OverviewMetricsParams = {}): Promise<OverviewMetricsData> {

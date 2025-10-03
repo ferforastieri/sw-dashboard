@@ -42,6 +42,7 @@ interface NotesParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast30Days?: boolean
+  idRevenda?: number
 }
 
 export async function fetchNotesData(params: NotesParams = {}): Promise<NotesTableData> {

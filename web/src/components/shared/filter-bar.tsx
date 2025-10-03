@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import {
   useCities,
   useCoordinators,
@@ -11,6 +11,7 @@ import {
 import { DatePicker, Select } from '@/components/ui'
 import { FilterToggle } from './filter-toggle'
 import { cn } from '@/lib'
+import { useAuth } from '@/hooks/useAuth'
 
 interface FilterBarProps {
   onFiltersChange?: (filters: FilterState) => void
@@ -47,6 +48,7 @@ interface FilterState {
   sentNote: boolean
   redeemed: boolean
   activityLast30Days: boolean
+  idRevenda?: number
 }
 
 export function FilterBar({
@@ -68,6 +70,8 @@ export function FilterBar({
     activityLast30Days: true,
   },
 }: FilterBarProps) {
+  const { user } = useAuth()
+  
   const [filters, setFilters] = useState<FilterState>({
     region: '',
     state: '',
@@ -83,24 +87,40 @@ export function FilterBar({
     sentNote: false,
     redeemed: false,
     activityLast30Days: false,
+    idRevenda: user?.idRevenda,
   })
 
+  // Atualiza o idRevenda quando o usuário mudar
+  useEffect(() => {
+    if (user?.idRevenda) {
+      setFilters(prev => ({
+        ...prev,
+        idRevenda: user.idRevenda
+      }))
+    }
+  }, [user?.idRevenda])
 
-  const { data: regionsData } = useRegions()
+  const { data: regionsData } = useRegions({
+    idRevenda: filters.idRevenda,
+  })
   const { data: statesData } = useStates({
     regionId: filters.region || undefined,
+    idRevenda: filters.idRevenda,
   })
   const { data: citiesData } = useCities({
     stateCode: filters.state || undefined,
     regionId: filters.region || undefined,
+    idRevenda: filters.idRevenda,
   })
   const { data: coordinatorsData } = useCoordinators({
     regionId: filters.region || undefined,
+    idRevenda: filters.idRevenda,
   })
   const { data: storesData } = useStores({
     cityId: filters.city || undefined,
     storeTypeId: filters.storeType || undefined,
     coordinatorId: filters.coordinator || undefined,
+    idRevenda: filters.idRevenda,
   })
   const { data: storeTypesData } = useStoreTypes()
   const { data: clustersData } = useClusters()

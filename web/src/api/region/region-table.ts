@@ -41,6 +41,7 @@ interface GetRegionTableParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast30Days?: boolean
+  idRevenda?: number
 }
 
 

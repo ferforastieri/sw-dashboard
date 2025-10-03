@@ -37,6 +37,7 @@ interface StoreMetricsParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast30Days?: boolean
+  idRevenda?: number
 }
 
 export async function fetchStoreMetrics(params: StoreMetricsParams = {}): Promise<StoreMetricsData> {

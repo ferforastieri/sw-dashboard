@@ -23,10 +23,12 @@ import { formatPointsForCard } from '@/utils'
 import { useState, useCallback } from 'react'
 import { usePagination } from '@/hooks/usePagination'
 import { useToast } from '@/contexts/toast-context'
+import { useAuth } from '@/hooks/useAuth'
 
 export default function StoreViewPage() {
   const navigate = useNavigate()
   const { showToast } = useToast()
+  const { user } = useAuth()
   const [filters, setFilters] = useState({
     region: '',
     state: '',
@@ -42,12 +44,16 @@ export default function StoreViewPage() {
     sentNote: false,
     redeemed: false,
     activityLast30Days: false,
-  })
+    idRevenda: user?.idRevenda,
+  } as any)
 
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters(newFilters)
+    setFilters({
+      ...newFilters,
+      idRevenda: user?.idRevenda
+    })
   }
 
   const [searchTerm, setSearchTerm] = useState('')

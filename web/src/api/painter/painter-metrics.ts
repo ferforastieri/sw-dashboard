@@ -1,6 +1,23 @@
 import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
-import { PainterFilters } from './types'
+
+export interface PainterFilters {
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
+  idRevenda?: number
+}
 
 export interface PainterMetricCard {
   title: string

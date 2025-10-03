@@ -24,6 +24,7 @@ interface GetPrizeTableParams {
   page?: number
   pageSize?: number
   search?: string
+  idRevenda?: number
 }
 
 

@@ -14,6 +14,7 @@ export interface Coordinator {
 interface GetCoordinatorsParams {
   regionId?: string
   businessUnitId?: string
+  idRevenda?: number
 }
 
 interface GetCoordinatorsResponse {

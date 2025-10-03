@@ -16,6 +16,7 @@ import { usePrizeMetrics, usePrizeCharts, usePrizeTableData, usePrizeDownload } 
 import { useState, useCallback } from 'react'
 import { usePagination } from '@/hooks/usePagination'
 import { useToast } from '@/contexts/toast-context'
+import { useAuth } from '@/hooks/useAuth'
 import { 
   GiftIcon, 
   CurrencyDollarIcon, 
@@ -27,6 +28,7 @@ import { formatCurrencyForCard } from '@/utils'
 
 export default function PrizeViewPage() {
   const { showToast } = useToast()
+  const { user } = useAuth()
   const [filters, setFilters] = useState({
     region: '',
     state: '',
@@ -42,12 +44,16 @@ export default function PrizeViewPage() {
     sentNote: false,
     redeemed: false,
     activityLast30Days: false,
+    idRevenda: user?.idRevenda,
   })
 
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters(newFilters)
+    setFilters({
+      ...newFilters,
+      idRevenda: user?.idRevenda
+    })
   }
 
   const [searchTerm, setSearchTerm] = useState('')

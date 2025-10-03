@@ -32,6 +32,7 @@ export interface RegionChartsParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast30Days?: boolean
+  idRevenda?: number
 }
 
 export async function fetchRegionCharts(params: RegionChartsParams = {}): Promise<RegionChartsData> {

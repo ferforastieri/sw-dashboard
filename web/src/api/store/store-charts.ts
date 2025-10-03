@@ -32,6 +32,7 @@ interface StoreChartsParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast30Days?: boolean
+  idRevenda?: number
 }
 
 export async function fetchStoreCharts(params: StoreChartsParams = {}): Promise<StoreChartsData> {

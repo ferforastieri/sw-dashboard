@@ -8,12 +8,14 @@ import { painterDetailColumns } from './components'
 import { usePagination } from '@/hooks/usePagination'
 import { useState, useCallback } from 'react'
 import { useToast } from '@/contexts/toast-context'
+import { useAuth } from '@/hooks/useAuth'
 
 export default function PainterDetailPage() {
   const { sidebarCollapsed } = useSidebarContext()
   const { origin, id } = useParams()
   const navigate = useNavigate()
   const { showToast } = useToast()
+  const { user } = useAuth()
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
   const handleBackClick = () => {
@@ -27,7 +29,8 @@ export default function PainterDetailPage() {
     id: id!,
     page: pagination.page,
     pageSize: pagination.pageSize,
-    search: searchTerm
+    search: searchTerm,
+    idRevenda: user?.idRevenda
   })
 
   const downloadMutation = useDetailDownload()
@@ -41,7 +44,8 @@ export default function PainterDetailPage() {
     const downloadParams = { 
       origin: origin!,
       id: id!,
-      ...(searchTerm.trim() && { search: searchTerm })
+      ...(searchTerm.trim() && { search: searchTerm }),
+      idRevenda: user?.idRevenda
     }
     downloadMutation.mutate(downloadParams, {
       onSuccess: () => {

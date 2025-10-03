@@ -7,6 +7,7 @@ interface User {
   email: string
   cpf: string
   role: string
+  idRevenda?: number
 }
 
 interface AuthContextType {

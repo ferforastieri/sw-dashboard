@@ -1,6 +1,6 @@
 import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
-import { PainterFilters } from './types'
+import { PainterFilters } from './painter-metrics'
 
 export interface DailyChartData {
   date: string

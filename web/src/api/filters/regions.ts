@@ -9,22 +9,27 @@ export interface Region {
   isActive: boolean
 }
 
+interface GetRegionsParams {
+  idRevenda?: number
+}
+
 interface GetRegionsResponse {
   items: Region[]
   count: number
 }
 
-export async function getRegions(): Promise<GetRegionsResponse> {
-  const response = await api.get('/filters/regions')
+export async function getRegions(params: GetRegionsParams = {}): Promise<GetRegionsResponse> {
+  const response = await api.get('/filters/regions', { params })
   return response.data
 }
 
 export function useRegions(
+  params: GetRegionsParams = {},
   options?: Partial<UseQueryOptions<GetRegionsResponse, Error>>
 ) {
   return useQuery({
-    queryKey: ['regions'],
-    queryFn: () => getRegions(),
+    queryKey: ['regions', params],
+    queryFn: () => getRegions(params),
     ...options,
   })
 }

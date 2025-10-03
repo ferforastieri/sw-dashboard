@@ -13,6 +13,7 @@ export interface City {
 interface GetCitiesParams {
   stateCode?: string
   regionId?: string
+  idRevenda?: number
 }
 
 interface GetCitiesResponse {

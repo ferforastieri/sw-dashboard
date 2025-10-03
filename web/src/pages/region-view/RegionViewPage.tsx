@@ -25,11 +25,13 @@ import { formatPointsForCard } from '@/utils'
 import { useState, useCallback } from 'react'
 import { usePagination } from '@/hooks/usePagination'
 import { useToast } from '@/contexts/toast-context'
+import { useAuth } from '@/hooks/useAuth'
 
 export default function RegionViewPage() {
   useSidebarContext()
   const navigate = useNavigate()
   const { showToast } = useToast()
+  const { user } = useAuth()
   const { page, pageSize, handlePageChange, handlePageSizeChange } = usePagination()
 
   const [filters, setFilters] = useState({
@@ -46,11 +48,15 @@ export default function RegionViewPage() {
     inFindYourPainter: false,
     sentNote: false,
     redeemed: false,
-    activityLast30Days: false
-  })
+    activityLast30Days: false,
+    idRevenda: user?.idRevenda,
+  } as any)
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters(newFilters)
+    setFilters({
+      ...newFilters,
+      idRevenda: user?.idRevenda
+    })
   }
 
   const [searchTerm, setSearchTerm] = useState('')

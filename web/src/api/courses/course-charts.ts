@@ -1,6 +1,6 @@
 import { type UseQueryOptions, useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
-import { CourseFilters } from './types'
+import { CourseFilters } from './course-metrics'
 
 export interface DailyChartData {
   date: string

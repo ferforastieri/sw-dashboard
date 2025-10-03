@@ -37,6 +37,7 @@ export interface PrizeChartsParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast30Days?: boolean
+  idRevenda?: number
 }
 
 export async function fetchPrizeCharts(params: PrizeChartsParams = {}): Promise<PrizeChartsData> {

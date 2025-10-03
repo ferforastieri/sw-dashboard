@@ -25,10 +25,12 @@ import {
   GiftIcon
 } from '@heroicons/react/24/outline'
 import { useState } from 'react'
+import { useAuth } from '@/hooks/useAuth'
 
 export function FindYourPainterPage() {
-  const { sidebarCollapsed, toggleSidebar } = useSidebarContext()
+  useSidebarContext()
   const navigate = useNavigate()
+  const { user } = useAuth()
 
   const [filters, setFilters] = useState({
     region: '',
@@ -45,10 +47,14 @@ export function FindYourPainterPage() {
     sentNote: false,
     redeemed: false,
     activityLast30Days: false,
-  })
+    idRevenda: user?.idRevenda,
+  } as any)
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters(newFilters)
+    setFilters({
+      ...newFilters,
+      idRevenda: user?.idRevenda
+    })
   }
 
   const { data: metricsData, isLoading: metricsLoading } = usePainterMetrics(filters)

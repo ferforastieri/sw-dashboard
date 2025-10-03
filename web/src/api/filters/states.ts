@@ -12,6 +12,7 @@ export interface State {
 
 interface GetStatesParams {
   regionId?: string
+  idRevenda?: number
 }
 
 interface GetStatesResponse {

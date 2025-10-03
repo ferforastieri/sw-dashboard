@@ -20,6 +20,7 @@ interface GetStoresParams {
   coordinatorId?: string
   clusterId?: string
   regionId?: string
+  idRevenda?: number
 }
 
 interface GetStoresResponse {

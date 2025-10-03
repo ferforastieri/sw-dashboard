@@ -20,6 +20,7 @@ interface GetDetailTableParams {
   page?: number
   pageSize?: number
   search?: string
+  idRevenda?: number
 }
 
 

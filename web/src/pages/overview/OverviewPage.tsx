@@ -19,6 +19,7 @@ import {
   useSalesData,
   useOverviewCharts
 } from '@/api/overview'
+import { useAuth } from '@/hooks/useAuth'
 import { 
   PlusIcon, 
   ChatBubbleLeftRightIcon, 
@@ -30,6 +31,7 @@ import { formatPointsForCard } from '@/utils'
 
 export function OverviewPage() {
   const navigate = useNavigate()
+  const { user } = useAuth()
   const [filters, setFilters] = useState({
     region: '',
     state: '',
@@ -45,10 +47,14 @@ export function OverviewPage() {
     sentNote: false,
     redeemed: false,
     activityLast30Days: false,
-  })
+    idRevenda: user?.idRevenda,
+  } as any)
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters(newFilters)
+    setFilters({
+      ...newFilters,
+      idRevenda: user?.idRevenda
+    })
   }
 
   const handleCardClick = (cardType: string) => {
