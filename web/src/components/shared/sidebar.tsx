@@ -187,11 +187,17 @@ export function Sidebar({
                 onTouchMove={onTouchMove}
                 onTouchEnd={onTouchEnd}
               >
-                {}
-                <div className="flex items-center justify-end bg-sherwin-blue px-4 py-3 text-white">
+                <div className="flex items-center justify-between bg-sherwin-blue dark:bg-gray-900 px-4 py-3 text-white border-b border-white/10 dark:border-gray-700">
+                  <div className="flex items-center gap-2">
+                    <img
+                      src={logoSwDark}
+                      alt="Sherwin Williams"
+                      className="h-8 w-auto"
+                    />
+                  </div>
                   <button
                     type="button"
-                    className="p-2 rounded-lg hover:bg-white/10 transition-colors"
+                    className="p-2 rounded-lg hover:bg-white/10 dark:hover:bg-white/20 transition-colors duration-200"
                     onClick={() => setSidebarOpen(false)}
                   >
                     <span className="sr-only">Fechar sidebar</span>
@@ -204,16 +210,7 @@ export function Sidebar({
                   {}
                   <div className="absolute top-4 right-2 w-1 h-8 bg-white/30 rounded-full lg:hidden"></div>
                   <div className="relative z-10 flex flex-col h-full">
-                    <div className="flex h-28 shrink-0 items-center justify-center pt-2 mb-6 px-6">
-                      <div className="p-3 transition-all duration-300 hover:scale-105">
-                        <img
-                          src={logoSwDark}
-                          alt="Sherwin Williams PRO"
-                          className="h-24 w-auto"
-                        />
-                      </div>
-                    </div>
-                    <nav className="flex flex-1 flex-col px-6">
+                    <nav className="flex flex-1 flex-col px-6 pt-6">
                       <ul role="list" className="flex flex-1 flex-col gap-y-7">
                         <li>
                           <ul role="list" className="-mx-2 space-y-1">
