@@ -9,10 +9,10 @@ import { useNavigate } from 'react-router-dom'
 import logoSwDark from '@/assets/icons/logo-sw-dark.png'
 import { ThemeToggle } from '@/components/theme'
 import { Button, Checkbox, Input } from '@/components/ui'
-import { formatAndValidateCPF } from '@/utils'
+import { formatAndValidateCPF, formatAndValidateCNPJ } from '@/utils'
 import { useToast } from '@/contexts/toast-context'
 import { useAuth } from '@/hooks/useAuth'
-import { useLogin } from '@/api/auth'
+import { useLogin, useLoginCNPJ } from '@/api/auth'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -48,6 +48,30 @@ export function LoginPage() {
     },
   })
 
+  const loginCNPJMutation = useLoginCNPJ({
+    onSuccess: (data) => {
+      showToast('success', 'Login realizado!', 'Bem-vindo de volta!')
+      
+      if (data.token && data.usuario) {
+        const userData = {
+          name: data.usuario.nome,
+          email: data.usuario.email || '',
+          cpf: data.usuario.cnpj,
+          role: 'relatorio',
+          idRevenda: data.usuario.idRevenda
+        }
+        
+        login(userData, data.token, '', rememberMe)
+        navigate('/visao-geral')
+      } else {
+        showToast('error', 'Erro no login', 'Dados de autenticação inválidos')
+      }
+    },
+    onError: () => {
+      showToast('error', 'Erro no login', 'CNPJ ou senha incorretos')
+    },
+  })
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
@@ -56,32 +80,47 @@ export function LoginPage() {
       return
     }
 
-    const cleanCPF = formData.cpf.replace(/\D/g, '')
+    const cleanValue = formData.cpf.replace(/\D/g, '')
     
-    if (cleanCPF.length !== 11) {
-      showToast('error', 'CPF inválido', 'Por favor, verifique o CPF digitado')
+    if (cleanValue.length === 11) {
+      loginMutation.mutate({
+        cpf: cleanValue,
+        senha: formData.password,
+      })
+    } else if (cleanValue.length === 14) {
+      loginCNPJMutation.mutate({
+        cnpj: cleanValue,
+        senha: formData.password,
+      })
+    } else {
+      showToast('error', 'Documento inválido', 'Digite um CPF (11 dígitos) ou CNPJ (14 dígitos) válido')
       return
     }
-
-    const cpfLimpo = formData.cpf.replace(/\D/g, '')
-
-    loginMutation.mutate({
-      cpf: cpfLimpo,
-      senha: formData.password,
-    })
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
     
     if (name === 'cpf') {
-      const formattedCPF = formatAndValidateCPF(value, () => {
-        showToast('error', 'CPF inválido', 'Por favor, verifique o CPF digitado')
-      })
-      setFormData((prev) => ({
-        ...prev,
-        [name]: formattedCPF,
-      }))
+      const cleanValue = value.replace(/\D/g, '')
+      
+      if (cleanValue.length <= 11) {
+        const formattedCPF = formatAndValidateCPF(value, () => {
+          showToast('error', 'CPF inválido', 'Por favor, verifique o CPF digitado')
+        })
+        setFormData((prev) => ({
+          ...prev,
+          [name]: formattedCPF,
+        }))
+      } else {
+        const formattedCNPJ = formatAndValidateCNPJ(value, () => {
+          showToast('error', 'CNPJ inválido', 'Por favor, verifique o CNPJ digitado')
+        })
+        setFormData((prev) => ({
+          ...prev,
+          [name]: formattedCNPJ,
+        }))
+      }
     } else {
       setFormData((prev) => ({
         ...prev,
@@ -137,12 +176,12 @@ export function LoginPage() {
         <div className="bg-white/10 dark:bg-gray-800/50 backdrop-blur-lg rounded-2xl p-8 shadow-2xl border border-white/20 dark:border-gray-700">
           <form onSubmit={handleSubmit} className="space-y-6">
             <Input
-              label="CPF"
+              label="CPF ou CNPJ"
               type="text"
               name="cpf"
               value={formData.cpf}
               onChange={handleInputChange}
-              placeholder="000.000.000-00"
+              placeholder="Digite CPF ou CNPJ"
               leftIcon={<UserIcon />}
               required
               className="bg-white/90 dark:bg-gray-700 border-white/30 dark:border-gray-600"
@@ -184,10 +223,10 @@ export function LoginPage() {
               type="submit"
               variant="outline"
               size="lg"
-              loading={loginMutation.isPending}
+              loading={loginMutation.isPending || loginCNPJMutation.isPending}
               className="w-full bg-white border-sherwin-blue text-sherwin-blue hover:bg-sherwin-blue hover:text-white"
             >
-              {loginMutation.isPending ? 'Entrando...' : 'Entrar'}
+              {(loginMutation.isPending || loginCNPJMutation.isPending) ? 'Entrando...' : 'Entrar'}
             </Button>
           </form>
 

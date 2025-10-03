@@ -6,12 +6,27 @@ export interface LoginRequest {
   senha: string
 }
 
+export interface LoginCNPJRequest {
+  cnpj: string
+  senha: string
+}
+
 export interface LoginResponse {
   usuario: {
     cpf: string
     email: string
     nome: string
     permissao: string
+  }
+  token: string
+}
+
+export interface LoginCNPJResponse {
+  usuario: {
+    cnpj: string
+    email: string | null
+    nome: string
+    idRevenda: number
   }
   token: string
 }
@@ -36,6 +51,11 @@ export async function loginUser(credentials: LoginRequest): Promise<LoginRespons
   return response.data
 }
 
+export async function loginUserCNPJ(credentials: LoginCNPJRequest): Promise<LoginCNPJResponse> {
+  const response = await api.post<LoginCNPJResponse>('/sessoes/usuario/relatorio', credentials)
+  return response.data
+}
+
 export async function validateToken(_token: string): Promise<ValidateTokenResponse> {
   return {
     success: true,
@@ -55,6 +75,15 @@ export function useLogin(
 ) {
   return useMutation({
     mutationFn: (credentials: LoginRequest) => loginUser(credentials),
+    ...options,
+  })
+}
+
+export function useLoginCNPJ(
+  options?: Partial<UseMutationOptions<LoginCNPJResponse, Error, LoginCNPJRequest>>
+) {
+  return useMutation({
+    mutationFn: (credentials: LoginCNPJRequest) => loginUserCNPJ(credentials),
     ...options,
   })
 }

@@ -1,4 +1,5 @@
 export { formatCPF, validateCPF, formatAndValidateCPF } from './format-cpf'
+export { formatCNPJ, validateCNPJ, formatAndValidateCNPJ } from './format-cnpj'
 export { 
   formatPoints, 
   formatPointsForTable, 
