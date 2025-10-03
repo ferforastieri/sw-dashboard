@@ -24,14 +24,17 @@ export function SidebarLayout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null)
   const [touchEnd, setTouchEnd] = useState<{ x: number; y: number } | null>(null)
+  const [isScrolling, setIsScrolling] = useState(false)
+  const [scrollTimeout, setScrollTimeout] = useState<NodeJS.Timeout | null>(null)
   const mainRef = useRef<HTMLDivElement>(null)
 
   const toggleSidebar = () => {
     setSidebarCollapsed(!sidebarCollapsed)
   }
 
-  const minSwipeDistance = 50
-  const maxVerticalSwipe = 100 
+    const minSwipeDistance = 50
+    const maxVerticalSwipe = 100 
+    const scrollThreshold = 10
 
   const onTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null)
@@ -39,6 +42,12 @@ export function SidebarLayout() {
       x: e.targetTouches[0].clientX,
       y: e.targetTouches[0].clientY
     })
+    setIsScrolling(false)
+    
+    if (scrollTimeout) {
+      clearTimeout(scrollTimeout)
+      setScrollTimeout(null)
+    }
   }
 
   const onTouchMove = (e: React.TouchEvent) => {
@@ -46,36 +55,48 @@ export function SidebarLayout() {
       x: e.targetTouches[0].clientX,
       y: e.targetTouches[0].clientY
     })
+
+    if (touchStart && touchEnd) {
+      const distanceY = Math.abs(touchStart.y - e.targetTouches[0].clientY)
+      const distanceX = Math.abs(touchStart.x - e.targetTouches[0].clientX)
+      
+      if (distanceY > distanceX && distanceY > scrollThreshold) {
+        setIsScrolling(true)
+        
+        if (scrollTimeout) {
+          clearTimeout(scrollTimeout)
+        }
+        const timeout = setTimeout(() => {
+          setIsScrolling(false)
+        }, 150)
+        setScrollTimeout(timeout)
+      }
+    }
   }
 
   const onTouchEnd = () => {
     if (!touchStart || !touchEnd) return
 
+    if (isScrolling) {
+      return
+    }
+
     const distanceX = touchStart.x - touchEnd.x
     const distanceY = touchStart.y - touchEnd.y
     const isLeftSwipe = distanceX > minSwipeDistance
     const isRightSwipe = distanceX < -minSwipeDistance
-    const isDownSwipe = distanceY < -minSwipeDistance
     const isUpSwipe = distanceY > minSwipeDistance
     const isHorizontalSwipe = Math.abs(distanceX) > Math.abs(distanceY)
     const isVerticalSwipe = Math.abs(distanceY) > Math.abs(distanceX)
 
-    
     if (isRightSwipe && isHorizontalSwipe && Math.abs(distanceY) < maxVerticalSwipe) {
       setSidebarOpen(true)
     }
-    
     
     if (isLeftSwipe && isHorizontalSwipe && Math.abs(distanceY) < maxVerticalSwipe) {
       setSidebarOpen(false)
     }
 
-    
-    if (isDownSwipe && isVerticalSwipe && Math.abs(distanceX) < maxVerticalSwipe) {
-      setSidebarOpen(true)
-    }
-
-    
     if (isUpSwipe && isVerticalSwipe && Math.abs(distanceX) < maxVerticalSwipe) {
       setSidebarOpen(false)
     }
