@@ -27,9 +27,9 @@ interface GetDetailTableParams {
 export async function fetchDetailTableData(
   params: GetDetailTableParams
 ): Promise<DetailTableData> {
-  const { origin, id, page = 1, pageSize = 10, search } = params
+  const { origin, id, page = 1, pageSize = 10, search, idRevenda } = params
   const response = await api.get(`/partner/details`, {
-    params: { origin, id, page, pageSize, search }
+    params: { origin, id, page, pageSize, search, idRevenda }
   })
   return response.data
 }
@@ -50,9 +50,9 @@ export function useDetailTableData(
 export async function downloadDetailData(
   params: GetDetailTableParams
 ): Promise<Blob> {
-  const { origin, id, search } = params
+  const { origin, id, search, idRevenda } = params
   const response = await api.get(`/partner/details/download`, {
-    params: { origin, id, search },
+    params: { origin, id, search, idRevenda },
     responseType: 'blob'
   })
   return response.data
