@@ -167,7 +167,7 @@ export default function StoreViewPage() {
       />
       
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 lg:gap-6">
-        <div className="xl:col-span-2 grid grid-cols-2 gap-3 lg:gap-4">
+        <div className="xl:col-span-2 grid grid-cols-2 gap-3 lg:gap-4 items-stretch">
           {isLoading ? (
             <>
               <SkeletonMetricCard variant="blue" />
@@ -189,13 +189,14 @@ export default function StoreViewPage() {
                   subtitle={card.subtitle}
                   icon={card.icon}
                   variant={card.variant}
+                  style={{ minHeight: '170px' }}
                 />
               </div>
             ))
           )}
         </div>
         
-        <div className="xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6">
+        <div className="xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
           {isLoading ? (
             <>
               <SkeletonBarChart title="Pintores" />
@@ -210,6 +211,7 @@ export default function StoreViewPage() {
                 data={chart.data}
                 maxValue={25000}
                 colorScheme="blue-green"
+                style={{ minHeight: '320px' }}
               />
             ))
           )}

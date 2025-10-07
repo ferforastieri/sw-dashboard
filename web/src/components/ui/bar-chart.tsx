@@ -51,16 +51,21 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
     const currentColors = colors[colorScheme]
 
     const chartData = {
-      labels: ['Período Anterior', 'Período Selecionado'],
+      labels: [title],
       datasets: [
         {
-          label: title,
-          data: [
-            parseFloat(data.previousPeriod.toString()),
-            parseFloat(data.selectedPeriod.toString())
-          ],
-          backgroundColor: [currentColors.previous, currentColors.selected],
-          borderColor: [currentColors.previous, currentColors.selected],
+          label: 'Período Anterior',
+          data: [parseFloat(data.previousPeriod.toString())],
+          backgroundColor: currentColors.previous,
+          borderColor: currentColors.previous,
+          borderWidth: 1,
+          borderRadius: 4,
+        },
+        {
+          label: 'Período Selecionado',
+          data: [parseFloat(data.selectedPeriod.toString())],
+          backgroundColor: currentColors.selected,
+          borderColor: currentColors.selected,
           borderWidth: 1,
           borderRadius: 4,
         }
@@ -72,7 +77,16 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
       maintainAspectRatio: false,
       plugins: {
         legend: {
-          display: false
+          display: true,
+          position: 'bottom',
+          align: 'start',
+          labels: {
+            usePointStyle: true,
+            padding: 15,
+            font: {
+              size: 10
+            }
+          }
         }
       },
       scales: {

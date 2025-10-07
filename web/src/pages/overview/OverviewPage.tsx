@@ -283,7 +283,7 @@ export function OverviewPage() {
                   }}
                   colorScheme={index < 3 ? 'blue-green' : 'pink-blue'}
                   maxValue={25000}
-                  style={{ minHeight: '300px' }}
+                  style={{ minHeight: '350px' }}
                 />
               </div>
             ))}
