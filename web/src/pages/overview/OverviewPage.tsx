@@ -5,7 +5,7 @@ import {
   StatsGrid, 
   BarChart,
   DonutChart,
-  MetricCardsGroup
+  MetricCardsGroupCentered
 } from '@/components/ui'
 import { 
   SkeletonMetricCard,
@@ -224,7 +224,7 @@ export function OverviewPage() {
             </>
           ) : (
             <>
-              <MetricCardsGroup
+              <MetricCardsGroupCentered
                 title="Notas Enviadas x Vendas"
                 variant="blue"
                 data={notesData?.data?.map(item => [
@@ -242,7 +242,7 @@ export function OverviewPage() {
                   }
                 ]).flat() || []}
               />
-              <MetricCardsGroup
+              <MetricCardsGroupCentered
                 title="Produtos Resgatados"
                 variant="pink"
                 data={salesData?.data?.map(item => [
@@ -283,6 +283,7 @@ export function OverviewPage() {
                   }}
                   colorScheme={index < 3 ? 'blue-green' : 'pink-blue'}
                   maxValue={25000}
+                  style={{ minHeight: '300px' }}
                 />
               </div>
             ))}

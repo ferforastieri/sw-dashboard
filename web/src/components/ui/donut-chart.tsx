@@ -58,46 +58,37 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
           }
         }
       },
-      cutout: '70%'
+      cutout: '70%',
+      rotation: -90, // Rotaciona o gráfico para começar do topo
+      circumference: 180, // Cria um semicírculo (180 graus)
     }
 
     return (
       <div
         ref={ref}
         className={cn(
-          'rounded-2xl border-2 border-gray-200 bg-white p-6 shadow-sm flex flex-col dark:border-gray-700 dark:bg-gray-800',
+          'rounded-2xl bg-white p-6 shadow-sm flex flex-col dark:bg-gray-800',
           className
         )}
         {...props}
       >
-        <div className="flex items-center justify-between mb-4 flex-shrink-0">
-          <h3 className="text-sm font-semibold text-sherwin-blue dark:text-sherwin-blue-light leading-tight">
+        <div className="flex items-center justify-center mb-4 flex-shrink-0 h-8">
+          <h3 className="text-lg font-semibold text-sherwin-blue dark:text-sherwin-blue-light leading-tight text-center truncate max-w-full">
             {title}
           </h3>
         </div>
         
-        <div className="flex flex-col items-center h-full">
-          <div className="relative flex-shrink-0" style={{ height: '200px', width: '200px' }}>
+        <div className="flex flex-col items-center">
+          <div className="relative flex-shrink-0" style={{ height: '150px', width: '200px' }}>
             <Doughnut data={chartData} options={options} />
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <span className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+            <div className="absolute inset-0 flex items-end justify-center pointer-events-none pb-2">
+              <span 
+                className="text-2xl font-bold"
+                style={{ color: data[0]?.color }}
+              >
                 {data[0]?.percentage}%
               </span>
             </div>
-          </div>
-
-          <div className="mt-4 space-y-2 flex-grow flex flex-col justify-center">
-            {data.map((item, index) => (
-              <div key={index} className="flex items-center space-x-2">
-                <div 
-                  className="w-3 h-3 rounded-full flex-shrink-0" 
-                  style={{ backgroundColor: item.color }}
-                />
-                <span className="text-sm text-gray-600 dark:text-gray-300 truncate">
-                  {item.label}: {item.percentage}%
-                </span>
-              </div>
-            ))}
           </div>
         </div>
       </div>
