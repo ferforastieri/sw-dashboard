@@ -175,6 +175,7 @@ export default function PrizeViewPage() {
             <DailyBarChart
               title="R$ Resgatado x Mês"
               data={monthlyRedemptionData}
+              style={{ minHeight: '350px' }}
             />
           )}
         </div>
@@ -193,6 +194,7 @@ export default function PrizeViewPage() {
                 title={chart.title}
                 data={chart.data}
                 colorScheme="pink-blue"
+                style={{ minHeight: '350px' }}
               />
             ))
           )}
