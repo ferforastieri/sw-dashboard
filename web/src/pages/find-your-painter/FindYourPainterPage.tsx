@@ -196,7 +196,7 @@ export function FindYourPainterPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Com Todos os Curso"
+                  title="Com Todos os Cursos"
                   value={metricsData?.withAllCourses.value || '0'}
                   trend={metricsData?.withAllCourses.trend}
                   icon={AcademicCapIcon}
