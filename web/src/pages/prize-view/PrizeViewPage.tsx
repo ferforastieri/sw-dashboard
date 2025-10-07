@@ -1,5 +1,5 @@
 import { PageHeader } from '@/components/shared/page-header'
-import { FilterBar } from '@/components/shared/filter-bar'
+import { FilterBar, FilterState } from '@/components/shared/filter-bar'
 import { 
   MetricCardsGroup,
   DailyBarChart, 
@@ -29,7 +29,7 @@ import { formatCurrencyForCard } from '@/utils'
 export default function PrizeViewPage() {
   const { showToast } = useToast()
   const { user } = useAuth()
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState<FilterState>({
     region: '',
     state: '',
     city: '',
@@ -49,7 +49,7 @@ export default function PrizeViewPage() {
 
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
-  const handleFiltersChange = (newFilters: typeof filters) => {
+  const handleFiltersChange = (newFilters: FilterState) => {
     setFilters(newFilters)
   }
 

@@ -33,7 +33,7 @@ interface FilterBarProps {
   }
 }
 
-interface FilterState {
+export interface FilterState {
   region: string
   state: string
   city: string
