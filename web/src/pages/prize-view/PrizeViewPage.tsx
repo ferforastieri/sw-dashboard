@@ -204,7 +204,7 @@ export default function PrizeViewPage() {
           <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
         ) : (
           <MetricCardsGroup
-            title="Métricas de Prêmios"
+            title=""
             variant="pink"
             data={metricCards.map(card => ({
               label: card.title,
