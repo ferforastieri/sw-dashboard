@@ -1,5 +1,5 @@
 import { PageHeader } from '@/components/shared/page-header'
-import { FilterBar } from '@/components/shared/filter-bar'
+import { FilterBar, FilterState } from '@/components/shared/filter-bar'
 import { 
   MetricCardsGroup,
   DailyBarChart, 
@@ -8,8 +8,7 @@ import {
 } from '@/components/ui'
 import { 
   SkeletonDailyBarChart,
-  SkeletonBarChart,
-  SkeletonPaginatedTable
+  SkeletonBarChart
 } from '@/components/loading'
 import { columns } from './components'
 import { usePrizeMetrics, usePrizeCharts, usePrizeTableData, usePrizeDownload } from '@/api/prize'
@@ -29,7 +28,7 @@ import { formatCurrencyForCard } from '@/utils'
 export default function PrizeViewPage() {
   const { showToast } = useToast()
   const { user } = useAuth()
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState<FilterState>({
     region: '',
     state: '',
     city: '',
@@ -37,8 +36,8 @@ export default function PrizeViewPage() {
     storeType: '',
     store: '',
     cluster: '',
-    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
-    endDate: new Date().toISOString().split('T')[0], // hoje
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    endDate: new Date().toISOString().split('T')[0],
     paintersWithCourse: false,
     inFindYourPainter: false,
     sentNote: false,
@@ -49,7 +48,7 @@ export default function PrizeViewPage() {
 
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
-  const handleFiltersChange = (newFilters: typeof filters) => {
+  const handleFiltersChange = (newFilters: FilterState) => {
     setFilters(newFilters)
   }
 
@@ -57,7 +56,7 @@ export default function PrizeViewPage() {
 
   const { data: metricsData, isLoading: metricsLoading } = usePrizeMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = usePrizeCharts(filters)
-  const { data: tableData, isLoading: tableLoading } = usePrizeTableData({ 
+  const { data: tableData, isFetching: tableFetching } = usePrizeTableData({ 
     page: pagination.page, 
     pageSize: pagination.pageSize,
     search: searchTerm,
@@ -68,7 +67,7 @@ export default function PrizeViewPage() {
 
   const handleSearch = useCallback((search: string) => {
     setSearchTerm(search)
-    pagination.handlePageChange(1) // Reset to first page when searching
+    pagination.handlePageChange(1)
   }, [pagination])
 
   const handleDownload = () => {
@@ -88,7 +87,7 @@ export default function PrizeViewPage() {
 
 
 
-  const isLoading = metricsLoading || chartsLoading || tableLoading
+  const isLoading = metricsLoading || chartsLoading
 
 
   const metricCards = metricsData ? [
@@ -175,6 +174,7 @@ export default function PrizeViewPage() {
             <DailyBarChart
               title="R$ Resgatado x Mês"
               data={monthlyRedemptionData}
+              style={{ minHeight: '350px' }}
             />
           )}
         </div>
@@ -193,6 +193,7 @@ export default function PrizeViewPage() {
                 title={chart.title}
                 data={chart.data}
                 colorScheme="pink-blue"
+                style={{ minHeight: '350px' }}
               />
             ))
           )}
@@ -204,7 +205,7 @@ export default function PrizeViewPage() {
           <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
         ) : (
           <MetricCardsGroup
-            title="Métricas de Prêmios"
+            title=""
             variant="pink"
             data={metricCards.map(card => ({
               label: card.title,
@@ -217,26 +218,23 @@ export default function PrizeViewPage() {
 
       <div className="space-y-4">
         <div className="overflow-x-auto">
-          {tableLoading ? (
-            <SkeletonPaginatedTable columns={5} rows={5} />
-          ) : (
-                <PaginatedTable
-                  columns={columns}
-                  data={tableData?.data || []}
-                  pageSize={pagination.pageSize}
-                  totalItems={tableData?.totalItems || 0}
-                  currentPage={pagination.page}
-                  onPageChange={pagination.handlePageChange}
-                  onPageSizeChange={pagination.handlePageSizeChange}
-                  searchable={true}
-                  searchPlaceholder="Pesquisar prêmios..."
-                  searchTerm={searchTerm}
-                  onSearch={handleSearch}
-                  onDownload={handleDownload}
-                  downloadFileName="premios"
-                  isDownloading={downloadMutation.isPending}
-                />
-          )}
+          <PaginatedTable
+            columns={columns}
+            data={tableData?.data || []}
+            loading={tableFetching && !tableData}
+            pageSize={pagination.pageSize}
+            totalItems={tableData?.totalItems || 0}
+            currentPage={pagination.page}
+            onPageChange={pagination.handlePageChange}
+            onPageSizeChange={pagination.handlePageSizeChange}
+            searchable={true}
+            searchPlaceholder="Pesquisar prêmios..."
+            searchTerm={searchTerm}
+            onSearch={handleSearch}
+            onDownload={handleDownload}
+            downloadFileName="premios"
+            isDownloading={downloadMutation.isPending}
+          />
         </div>
       </div>
     </div>

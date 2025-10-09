@@ -7,8 +7,7 @@ import {
 } from '@/components/ui'
 import { 
   SkeletonMetricCard,
-  SkeletonBarChart,
-  SkeletonPaginatedTable
+  SkeletonBarChart
 } from '@/components/loading'
 import { columns } from './components'
 import { useNavigate } from 'react-router-dom'
@@ -37,8 +36,8 @@ export default function StoreViewPage() {
     storeType: '',
     store: '',
     cluster: '',
-    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
-    endDate: new Date().toISOString().split('T')[0], // hoje
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    endDate: new Date().toISOString().split('T')[0],
     paintersWithCourse: false,
     inFindYourPainter: false,
     sentNote: false,
@@ -55,10 +54,6 @@ export default function StoreViewPage() {
 
   const [searchTerm, setSearchTerm] = useState('')
 
-  console.log('===== StoreViewPage DEBUG =====');
-  console.log('user:', user);
-  console.log('filters:', filters);
-  console.log('filters.idRevenda:', filters.idRevenda);
   
   const { data: metricsData, isLoading: metricsLoading } = useStoreMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = useStoreCharts(filters)
@@ -68,20 +63,38 @@ export default function StoreViewPage() {
     search: searchTerm,
     ...filters
   };
-  console.log('tableParams sendo enviados:', tableParams);
-  const { data: tableData, isLoading: tableLoading } = useStoreTableData(tableParams)
+  const { data: tableData, isFetching: tableFetching } = useStoreTableData(tableParams)
   
   const downloadMutation = useStoreDownload()
 
 
 
   const handleCardClick = (cardType: string) => {
-    navigate(`/detalhes/store/${cardType}`)
+    const queryParams = new URLSearchParams()
+    
+    if (filters.region) queryParams.set('region', filters.region)
+    if (filters.state) queryParams.set('state', filters.state)
+    if (filters.city) queryParams.set('city', filters.city)
+    if (filters.coordinator) queryParams.set('coordinator', filters.coordinator)
+    if (filters.storeType) queryParams.set('storeType', filters.storeType)
+    if (filters.store) queryParams.set('store', filters.store)
+    if (filters.cluster) queryParams.set('cluster', filters.cluster)
+    if (filters.startDate) queryParams.set('startDate', filters.startDate)
+    if (filters.endDate) queryParams.set('endDate', filters.endDate)
+    if (filters.paintersWithCourse) queryParams.set('paintersWithCourse', 'true')
+    if (filters.inFindYourPainter) queryParams.set('inFindYourPainter', 'true')
+    if (filters.sentNote) queryParams.set('sentNote', 'true')
+    if (filters.redeemed) queryParams.set('redeemed', 'true')
+    if (filters.activityLast30Days) queryParams.set('activityLast30Days', 'true')
+    if (filters.idRevenda) queryParams.set('idRevenda', filters.idRevenda.toString())
+    
+    const queryString = queryParams.toString()
+    navigate(`/detalhes/store/${cardType}${queryString ? `?${queryString}` : ''}`)
   }
 
   const handleSearch = useCallback((search: string) => {
     setSearchTerm(search)
-    pagination.handlePageChange(1) // Reset to first page when searching
+    pagination.handlePageChange(1)
   }, [pagination])
 
   const handleDownload = () => {
@@ -102,7 +115,7 @@ export default function StoreViewPage() {
 
 
 
-  const isLoading = metricsLoading || chartsLoading || tableLoading
+  const isLoading = metricsLoading || chartsLoading
 
 
 
@@ -167,7 +180,7 @@ export default function StoreViewPage() {
       />
       
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 lg:gap-6">
-        <div className="xl:col-span-2 grid grid-cols-2 gap-3 lg:gap-4">
+        <div className="xl:col-span-2 grid grid-cols-2 gap-3 lg:gap-4 items-stretch">
           {isLoading ? (
             <>
               <SkeletonMetricCard variant="blue" />
@@ -189,13 +202,14 @@ export default function StoreViewPage() {
                   subtitle={card.subtitle}
                   icon={card.icon}
                   variant={card.variant}
+                  style={{ minHeight: '170px' }}
                 />
               </div>
             ))
           )}
         </div>
         
-        <div className="xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6">
+        <div className="xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
           {isLoading ? (
             <>
               <SkeletonBarChart title="Pintores" />
@@ -208,8 +222,8 @@ export default function StoreViewPage() {
                 key={index}
                 title={chart.title}
                 data={chart.data}
-                maxValue={25000}
                 colorScheme="blue-green"
+                style={{ minHeight: '320px' }}
               />
             ))
           )}
@@ -218,27 +232,24 @@ export default function StoreViewPage() {
       
       <div className="space-y-4">
         <div className="overflow-x-auto">
-          {tableLoading ? (
-            <SkeletonPaginatedTable columns={5} rows={5} />
-          ) : (
-                <PaginatedTable
-                  columns={columns}
-                  data={tableData?.data || []}
-                  pageSize={pagination.pageSize}
-                  totalItems={tableData?.totalItems || 0}
-                  currentPage={pagination.page}
-                  onPageChange={pagination.handlePageChange}
-                  onPageSizeChange={pagination.handlePageSizeChange}
-                  onRowClick={(row) => handleCardClick(row.id.toString())}
-                  searchable={true}
-                  searchPlaceholder="Pesquisar lojas..."
-                  searchTerm={searchTerm}
-                  onSearch={handleSearch}
-                  onDownload={handleDownload}
-                  downloadFileName="lojas"
-                  isDownloading={downloadMutation.isPending}
-                />
-          )}
+          <PaginatedTable
+            columns={columns}
+            data={tableData?.data || []}
+            loading={tableFetching && !tableData}
+            pageSize={pagination.pageSize}
+            totalItems={tableData?.totalItems || 0}
+            currentPage={pagination.page}
+            onPageChange={pagination.handlePageChange}
+            onPageSizeChange={pagination.handlePageSizeChange}
+            onRowClick={(row) => handleCardClick(row.id.toString())}
+            searchable={true}
+            searchPlaceholder="Pesquisar lojas..."
+            searchTerm={searchTerm}
+            onSearch={handleSearch}
+            onDownload={handleDownload}
+            downloadFileName="lojas"
+            isDownloading={downloadMutation.isPending}
+          />
         </div>
       </div>
     </div>

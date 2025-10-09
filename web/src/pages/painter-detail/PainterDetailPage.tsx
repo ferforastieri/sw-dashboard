@@ -1,8 +1,7 @@
 import { PageHeader } from '@/components/shared/page-header'
 import { PaginatedTable } from '@/components/ui'
-import { SkeletonPaginatedTable } from '@/components/loading'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { useDetailTableData, useDetailDownload } from '@/api/detail'
 import { painterDetailColumns } from './components'
 import { usePagination } from '@/hooks/usePagination'
@@ -17,6 +16,7 @@ export default function PainterDetailPage() {
   const { showToast } = useToast()
   const { user } = useAuth()
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
+  const [searchParams] = useSearchParams()
 
   const handleBackClick = () => {
     navigate(-1)
@@ -24,20 +24,38 @@ export default function PainterDetailPage() {
 
   const [searchTerm, setSearchTerm] = useState('')
 
-  const { data: tableData, isLoading: tableLoading } = useDetailTableData({
+  const filters = {
+    region: searchParams.get('region') || '',
+    state: searchParams.get('state') || '',
+    city: searchParams.get('city') || '',
+    coordinator: searchParams.get('coordinator') || '',
+    storeType: searchParams.get('storeType') || '',
+    store: searchParams.get('store') || '',
+    cluster: searchParams.get('cluster') || '',
+    startDate: searchParams.get('startDate') || '',
+    endDate: searchParams.get('endDate') || '',
+    paintersWithCourse: searchParams.get('paintersWithCourse') === 'true',
+    inFindYourPainter: searchParams.get('inFindYourPainter') === 'true',
+    sentNote: searchParams.get('sentNote') === 'true',
+    redeemed: searchParams.get('redeemed') === 'true',
+    activityLast30Days: searchParams.get('activityLast30Days') === 'true',
+  }
+
+  const { data: tableData, isFetching } = useDetailTableData({
     origin: origin!,
     id: id!,
     page: pagination.page,
     pageSize: pagination.pageSize,
     search: searchTerm,
-    idRevenda: user?.idRevenda
+    idRevenda: user?.idRevenda as number | undefined,
+    ...filters
   })
 
   const downloadMutation = useDetailDownload()
 
   const handleSearch = useCallback((search: string) => {
     setSearchTerm(search)
-    pagination.handlePageChange(1) // Reset to first page when searching
+    pagination.handlePageChange(1)
   }, [pagination])
 
   const handleDownload = () => {
@@ -45,7 +63,8 @@ export default function PainterDetailPage() {
       origin: origin!,
       id: id!,
       ...(searchTerm.trim() && { search: searchTerm }),
-      idRevenda: user?.idRevenda
+      idRevenda: user?.idRevenda as number | undefined,
+      ...filters
     }
     downloadMutation.mutate(downloadParams, {
       onSuccess: () => {
@@ -57,13 +76,12 @@ export default function PainterDetailPage() {
     })
   }
 
-  const isLoading = tableLoading
+  const isLoading = isFetching && !tableData
   const columns = painterDetailColumns
   const tableDataArray = tableData?.data || []
 
 
   const handleRowClick = (row: any) => {
-    console.log('Row clicked:', row)
   }
 
   const getPageInfo = () => {
@@ -120,27 +138,24 @@ export default function PainterDetailPage() {
       
       <div className="space-y-4">
         <div className="overflow-x-auto">
-          {isLoading ? (
-            <SkeletonPaginatedTable columns={5} rows={5} />
-          ) : (
-            <PaginatedTable
-              columns={columns}
-              data={tableDataArray}
-              pageSize={pagination.pageSize}
-              totalItems={tableData?.totalItems || 0}
-              currentPage={pagination.page}
-              onPageChange={pagination.handlePageChange}
-              onPageSizeChange={pagination.handlePageSizeChange}
-              onRowClick={handleRowClick}
-              searchable={true}
-              searchPlaceholder="Pesquisar detalhes..."
-              searchTerm={searchTerm}
-              onSearch={handleSearch}
-              onDownload={handleDownload}
-              downloadFileName="detalhes"
-              isDownloading={downloadMutation.isPending}
-            />
-          )}
+          <PaginatedTable
+            columns={columns}
+            data={tableDataArray}
+            loading={isLoading}
+            pageSize={pagination.pageSize}
+            totalItems={tableData?.totalItems || 0}
+            currentPage={pagination.page}
+            onPageChange={pagination.handlePageChange}
+            onPageSizeChange={pagination.handlePageSizeChange}
+            onRowClick={handleRowClick}
+            searchable={true}
+            searchPlaceholder="Pesquisar detalhes..."
+            searchTerm={searchTerm}
+            onSearch={handleSearch}
+            onDownload={handleDownload}
+            downloadFileName="detalhes"
+            isDownloading={downloadMutation.isPending}
+          />
         </div>
       </div>
     </div>

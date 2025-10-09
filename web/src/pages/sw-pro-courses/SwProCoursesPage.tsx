@@ -38,8 +38,8 @@ export function SwProCoursesPage() {
     storeType: '',
     store: '',
     cluster: '',
-    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
-    endDate: new Date().toISOString().split('T')[0], // hoje
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    endDate: new Date().toISOString().split('T')[0],
     paintersWithCourse: false,
     inFindYourPainter: false,
     sentNote: false,
@@ -56,7 +56,26 @@ export function SwProCoursesPage() {
   const { data: chartsData, isLoading: chartsLoading } = useCourseCharts(filters)
 
   const handleCardClick = (cardType: string) => {
-    navigate(`/detalhes/courses/${cardType}`)
+    const queryParams = new URLSearchParams()
+    
+    if (filters.region) queryParams.set('region', filters.region)
+    if (filters.state) queryParams.set('state', filters.state)
+    if (filters.city) queryParams.set('city', filters.city)
+    if (filters.coordinator) queryParams.set('coordinator', filters.coordinator)
+    if (filters.storeType) queryParams.set('storeType', filters.storeType)
+    if (filters.store) queryParams.set('store', filters.store)
+    if (filters.cluster) queryParams.set('cluster', filters.cluster)
+    if (filters.startDate) queryParams.set('startDate', filters.startDate)
+    if (filters.endDate) queryParams.set('endDate', filters.endDate)
+    if (filters.paintersWithCourse) queryParams.set('paintersWithCourse', 'true')
+    if (filters.inFindYourPainter) queryParams.set('inFindYourPainter', 'true')
+    if (filters.sentNote) queryParams.set('sentNote', 'true')
+    if (filters.redeemed) queryParams.set('redeemed', 'true')
+    if (filters.activityLast30Days) queryParams.set('activityLast30Days', 'true')
+    if (filters.idRevenda) queryParams.set('idRevenda', filters.idRevenda.toString())
+    
+    const queryString = queryParams.toString()
+    navigate(`/detalhes/courses/${cardType}${queryString ? `?${queryString}` : ''}`)
   }
 
 

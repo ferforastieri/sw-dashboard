@@ -93,7 +93,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
       const currentDate = new Date(startDate)
       
       for (let i = 0; i < 42; i++) {
-        const buttonDate = new Date(currentDate) // Criar cópia para cada botão
+        const buttonDate = new Date(currentDate)
         const isCurrentMonth = buttonDate.getMonth() === currentMonth.getMonth()
         const isToday = buttonDate.toDateString() === today.toDateString()
         const isSelected = inputValue && buttonDate.toISOString().split('T')[0] === inputValue
@@ -164,7 +164,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
         
         {isOpen && (
           <div className="absolute z-50 mt-1 w-64 rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-600 dark:bg-gray-800 right-0">
-            {/* Header */}
+
             <div className="flex items-center justify-between border-b border-gray-200 p-2 dark:border-gray-600">
               <Button
                 variant="ghost"
@@ -195,9 +195,9 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
               </Button>
             </div>
             
-            {/* Calendar */}
+
             <div className="p-2">
-              {/* Days of week */}
+
               <div className="mb-1 grid grid-cols-7 gap-1">
                 {['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map((day) => (
                   <div key={day} className="text-center text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -206,7 +206,7 @@ const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
                 ))}
               </div>
               
-              {/* Calendar days */}
+
               <div className="grid grid-cols-7 gap-1">
                 {renderCalendar()}
               </div>

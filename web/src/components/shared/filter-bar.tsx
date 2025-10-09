@@ -33,7 +33,7 @@ interface FilterBarProps {
   }
 }
 
-interface FilterState {
+export interface FilterState {
   region: string
   state: string
   city: string
@@ -80,8 +80,8 @@ export function FilterBar({
     storeType: '',
     store: '',
     cluster: '',
-    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
-    endDate: new Date().toISOString().split('T')[0], // hoje
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    endDate: new Date().toISOString().split('T')[0],
     paintersWithCourse: false,
     inFindYourPainter: false,
     sentNote: false,
@@ -90,14 +90,14 @@ export function FilterBar({
     idRevenda: user?.idRevenda,
   })
 
-  // Chama onFiltersChange sempre que os filtros mudarem (incluindo na montagem)
+
   useEffect(() => {
     if (onFiltersChange) {
       onFiltersChange(filters)
     }
   }, [filters, onFiltersChange])
 
-  // Atualiza o idRevenda quando o usuário mudar
+
   useEffect(() => {
     if (user?.idRevenda) {
       setFilters(prev => ({

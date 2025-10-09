@@ -103,86 +103,56 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
     const startItem = (currentPage - 1) * pageSize + 1
     const endItem = Math.min(currentPage * pageSize, totalItems)
 
-    if (loading) {
-      return (
-        <div
-          ref={ref}
-          className={cn(
-            'rounded-lg border bg-white dark:bg-gray-800',
-            className
-          )}
-          {...props}
-        >
-          <div className="p-8 text-center">
-            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent motion-reduce:animate-[spin_1.5s_linear_infinite]"></div>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-              Carregando...
-            </p>
-          </div>
-        </div>
-      )
-    }
-
-    if (data.length === 0) {
-      return (
-        <div
-          ref={ref}
-          className={cn(
-            'rounded-lg border bg-white dark:bg-gray-800',
-            className
-          )}
-          {...props}
-        >
-          <div className="p-8 text-center">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              {emptyText}
-            </p>
-          </div>
-        </div>
-      )
-    }
+    const showEmptyState = !loading && data.length === 0
 
     return (
       <div
         ref={ref}
         className={cn(
-          'overflow-hidden rounded-lg border bg-white dark:bg-gray-800',
+          'overflow-hidden rounded-lg border bg-white dark:bg-gray-800 relative',
           className
         )}
         {...props}
       >
-        {/* Search and Download Bar */}
+
         {searchable && (
           <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex-1 max-w-md">
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <MagnifyingGlassIcon className="h-5 w-5 text-gray-400" />
+              {loading ? (
+                <div className="h-10 bg-gray-200 dark:bg-gray-700 rounded-md animate-pulse" />
+              ) : (
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <MagnifyingGlassIcon className="h-5 w-5 text-gray-400" />
+                  </div>
+                  <input
+                    type="text"
+                    placeholder={searchPlaceholder}
+                    value={internalSearchTerm}
+                    onChange={(e) => setInternalSearchTerm(e.target.value)}
+                    className="block w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md leading-5 bg-white dark:bg-gray-700 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-sherwin-blue focus:border-sherwin-blue text-sm text-gray-900 dark:text-gray-100"
+                  />
+                  {internalSearchTerm && (
+                    <button
+                      type="button"
+                      onClick={() => setInternalSearchTerm('')}
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                    >
+                      <XMarkIcon className="h-5 w-5" />
+                    </button>
+                  )}
                 </div>
-                <input
-                  type="text"
-                  placeholder={searchPlaceholder}
-                  value={internalSearchTerm}
-                  onChange={(e) => setInternalSearchTerm(e.target.value)}
-                  className="block w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md leading-5 bg-white dark:bg-gray-700 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-sherwin-blue focus:border-sherwin-blue text-sm text-gray-900 dark:text-gray-100"
-                />
-                {internalSearchTerm && (
-                  <button
-                    type="button"
-                    onClick={() => setInternalSearchTerm('')}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-                  >
-                    <XMarkIcon className="h-5 w-5" />
-                  </button>
-                )}
-              </div>
+              )}
             </div>
             
-            <button
-              onClick={handleDownload}
-              disabled={isDownloading}
-              className="ml-4 inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sherwin-blue disabled:opacity-50 disabled:cursor-not-allowed"
-            >
+            {loading ? (
+              <div className="ml-4 h-10 w-32 bg-gray-200 dark:bg-gray-700 rounded-md animate-pulse" />
+            ) : (
+              <button
+                onClick={handleDownload}
+                disabled={isDownloading}
+                className="ml-4 inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sherwin-blue disabled:opacity-50 disabled:cursor-not-allowed"
+              >
               {isDownloading ? (
                 <>
                   <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -197,7 +167,8 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
                   Download
                 </>
               )}
-            </button>
+              </button>
+            )}
           </div>
         )}
 
@@ -222,54 +193,90 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-              {data.map((record, index) => (
-                <tr
-                  key={getRowKey(record, index)}
-                  className={cn(
-                    'hover:bg-gray-50 dark:hover:bg-gray-700',
-                    onRowClick && 'cursor-pointer'
-                  )}
-                  onClick={() => onRowClick?.(record, index)}
-                >
-                  {columns.map((column) => (
-                    <td
-                      key={column.key}
-                      className={cn(
-                        'px-6 py-4 text-sm text-gray-900 dark:text-gray-100',
-                        column.align === 'center' && 'text-center',
-                        column.align === 'right' && 'text-right'
-                      )}
-                    >
-                      {getValue(record, column)}
-                    </td>
-                  ))}
+              {loading ? (
+
+                Array.from({ length: pageSize }).map((_, rowIndex) => (
+                  <tr key={`skeleton-${rowIndex}`}>
+                    {columns.map((column) => (
+                      <td key={column.key} className="px-6 py-4">
+                        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              ) : showEmptyState ? (
+                <tr>
+                  <td colSpan={columns.length} className="px-6 py-8 text-center">
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      {emptyText}
+                    </p>
+                  </td>
                 </tr>
-              ))}
+              ) : (
+                data.map((record, index) => (
+                  <tr
+                    key={getRowKey(record, index)}
+                    className={cn(
+                      'hover:bg-gray-50 dark:hover:bg-gray-700',
+                      onRowClick && 'cursor-pointer'
+                    )}
+                    onClick={() => onRowClick?.(record, index)}
+                  >
+                    {columns.map((column) => (
+                      <td
+                        key={column.key}
+                        className={cn(
+                          'px-6 py-4 text-sm text-gray-900 dark:text-gray-100',
+                          column.align === 'center' && 'text-center',
+                          column.align === 'right' && 'text-right'
+                        )}
+                      >
+                        {getValue(record, column)}
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
 
         <div className="flex items-center justify-between px-6 py-4 border-t border-gray-200 dark:border-gray-700">
-          <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-2">
-              <span className="text-sm text-gray-700 dark:text-gray-300">Mostrar</span>
-              <select
-                value={pageSize}
-                onChange={(e) => onPageSizeChange?.(Number(e.target.value))}
-                className="rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-2 py-1 text-sm text-gray-900 dark:text-gray-100"
-              >
-                <option value={10}>10 por página</option>
-                <option value={25}>25 por página</option>
-                <option value={50}>50 por página</option>
-                <option value={100}>100 por página</option>
-              </select>
-            </div>
-            <span className="text-sm text-gray-700 dark:text-gray-300">
-              {startItem}-{endItem}, de {totalItems} registros
-            </span>
-          </div>
+          {loading ? (
+            <>
+              <div className="flex items-center space-x-4">
+                <div className="h-8 w-40 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+                <div className="h-4 w-48 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+              </div>
+              <div className="flex items-center space-x-2">
+                <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+                <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+                <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+                <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm text-gray-700 dark:text-gray-300">Mostrar</span>
+                  <select
+                    value={pageSize}
+                    onChange={(e) => onPageSizeChange?.(Number(e.target.value))}
+                    className="rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-2 py-1 text-sm text-gray-900 dark:text-gray-100"
+                  >
+                    <option value={10}>10 por página</option>
+                    <option value={25}>25 por página</option>
+                    <option value={50}>50 por página</option>
+                    <option value={100}>100 por página</option>
+                  </select>
+                </div>
+                <span className="text-sm text-gray-700 dark:text-gray-300">
+                  {startItem}-{endItem}, de {totalItems} registros
+                </span>
+              </div>
 
-          <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2">
             <button
               onClick={() => onPageChange?.(currentPage - 1)}
               disabled={currentPage <= 1}
@@ -356,7 +363,9 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
             >
               <ChevronRightIcon className="h-4 w-4" />
             </button>
-          </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
     )

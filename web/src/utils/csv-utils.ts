@@ -38,7 +38,7 @@ export const downloadXLSX = (data: any[], columns: Column<any>[], filename: stri
   const workbook = XLSX.utils.book_new()
   XLSX.utils.book_append_sheet(workbook, worksheet, 'Dados')
   
-  // Gerar arquivo e fazer download
+
   XLSX.writeFile(workbook, `${filename}.xlsx`)
 }
 
