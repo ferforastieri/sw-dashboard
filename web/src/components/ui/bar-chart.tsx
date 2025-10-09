@@ -51,17 +51,31 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
     const currentColors = colors[colorScheme]
     
     // Calcular maxValue automaticamente se não fornecido
-    const previousValue = parseFloat(data.previousPeriod.toString())
-    const selectedValue = parseFloat(data.selectedPeriod.toString())
-    const calculatedMax = Math.max(previousValue, selectedValue) * 1.2 // 20% a mais para espaçamento
-    const finalMaxValue = maxValue || calculatedMax
+    const previousValue = parseFloat(data.previousPeriod.toString()) || 0
+    const selectedValue = parseFloat(data.selectedPeriod.toString()) || 0
+    
+    // Debug: verificar se há valores inválidos
+    if (previousValue > 1000000000 || selectedValue > 1000000000) {
+      console.warn(`⚠️ BarChart "${title}" tem valores muito altos:`, {
+        previousValue,
+        selectedValue,
+        dataReceived: data
+      })
+    }
+    
+    // Validar se os valores são números válidos
+    const validPrevious = isNaN(previousValue) || !isFinite(previousValue) ? 0 : previousValue
+    const validSelected = isNaN(selectedValue) || !isFinite(selectedValue) ? 0 : selectedValue
+    
+    const calculatedMax = Math.max(validPrevious, validSelected) * 1.2 // 20% a mais para espaçamento
+    const finalMaxValue = maxValue || (calculatedMax > 0 ? calculatedMax : 100)
 
     const chartData = {
       labels: [title],
       datasets: [
         {
           label: 'Período Anterior',
-          data: [previousValue],
+          data: [validPrevious],
           backgroundColor: currentColors.previous,
           borderColor: currentColors.previous,
           borderWidth: 1,
@@ -69,7 +83,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
         },
         {
           label: 'Período Selecionado',
-          data: [selectedValue],
+          data: [validSelected],
           backgroundColor: currentColors.selected,
           borderColor: currentColors.selected,
           borderWidth: 1,
@@ -102,14 +116,24 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
           ticks: {
             callback: function(value: string | number) {
               const numValue = typeof value === 'string' ? parseFloat(value) : value
+              
+              // Validar se é um número válido
+              if (isNaN(numValue) || !isFinite(numValue)) {
+                return '0'
+              }
+              
+              if (numValue >= 1000000000) {
+                return `${(numValue / 1000000000).toFixed(1)}B`
+              }
               if (numValue >= 1000000) {
                 return `${(numValue / 1000000).toFixed(1)}M`
               }
               if (numValue >= 1000) {
                 return `${(numValue / 1000).toFixed(0)}k`
               }
-              return numValue.toString()
-            }
+              return numValue.toFixed(0)
+            },
+            maxTicksLimit: 6
           }
         }
       }
