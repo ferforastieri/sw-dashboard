@@ -55,7 +55,17 @@ export function OverviewPage() {
   }
 
   const handleCardClick = (cardType: string) => {
-    navigate(`/detalhes/overview/${cardType}`)
+    const searchParams = new URLSearchParams()
+    
+    // Adicionar todos os filtros como parâmetros de query
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value !== '' && value !== null && value !== undefined) {
+        searchParams.append(key, String(value))
+      }
+    })
+    
+    const queryString = searchParams.toString()
+    navigate(`/detalhes/overview/${cardType}${queryString ? `?${queryString}` : ''}`)
   }
 
   const { data: metricsData, isLoading: metricsLoading } = useOverviewMetrics(filters)

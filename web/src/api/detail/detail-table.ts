@@ -21,15 +21,29 @@ interface GetDetailTableParams {
   pageSize?: number
   search?: string
   idRevenda?: number
+  region?: string
+  state?: string
+  city?: string
+  coordinator?: string
+  storeType?: string
+  store?: string
+  cluster?: string
+  startDate?: string
+  endDate?: string
+  paintersWithCourse?: boolean
+  inFindYourPainter?: boolean
+  sentNote?: boolean
+  redeemed?: boolean
+  activityLast30Days?: boolean
 }
 
 
 export async function fetchDetailTableData(
   params: GetDetailTableParams
 ): Promise<DetailTableData> {
-  const { origin, id, page = 1, pageSize = 10, search, idRevenda } = params
+  const { origin, id, page = 1, pageSize = 10, search, idRevenda, ...filters } = params
   const response = await api.get(`/partner/details`, {
-    params: { origin, id, page, pageSize, search, idRevenda }
+    params: { origin, id, page, pageSize, search, idRevenda, ...filters }
   })
   return response.data
 }
@@ -50,9 +64,9 @@ export function useDetailTableData(
 export async function downloadDetailData(
   params: GetDetailTableParams
 ): Promise<Blob> {
-  const { origin, id, search, idRevenda } = params
+  const { origin, id, search, idRevenda, ...filters } = params
   const response = await api.get(`/partner/details/download`, {
-    params: { origin, id, search, idRevenda },
+    params: { origin, id, search, idRevenda, ...filters },
     responseType: 'blob'
   })
   return response.data

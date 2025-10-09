@@ -2,7 +2,7 @@ import { PageHeader } from '@/components/shared/page-header'
 import { PaginatedTable } from '@/components/ui'
 import { SkeletonPaginatedTable } from '@/components/loading'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { useDetailTableData, useDetailDownload } from '@/api/detail'
 import { painterDetailColumns } from './components'
 import { usePagination } from '@/hooks/usePagination'
@@ -17,6 +17,7 @@ export default function PainterDetailPage() {
   const { showToast } = useToast()
   const { user } = useAuth()
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
+  const [searchParams] = useSearchParams()
 
   const handleBackClick = () => {
     navigate(-1)
@@ -24,13 +25,32 @@ export default function PainterDetailPage() {
 
   const [searchTerm, setSearchTerm] = useState('')
 
+  // Extrair filtros da URL
+  const filters = {
+    region: searchParams.get('region') || '',
+    state: searchParams.get('state') || '',
+    city: searchParams.get('city') || '',
+    coordinator: searchParams.get('coordinator') || '',
+    storeType: searchParams.get('storeType') || '',
+    store: searchParams.get('store') || '',
+    cluster: searchParams.get('cluster') || '',
+    startDate: searchParams.get('startDate') || '',
+    endDate: searchParams.get('endDate') || '',
+    paintersWithCourse: searchParams.get('paintersWithCourse') === 'true',
+    inFindYourPainter: searchParams.get('inFindYourPainter') === 'true',
+    sentNote: searchParams.get('sentNote') === 'true',
+    redeemed: searchParams.get('redeemed') === 'true',
+    activityLast30Days: searchParams.get('activityLast30Days') === 'true',
+  }
+
   const { data: tableData, isLoading: tableLoading } = useDetailTableData({
     origin: origin!,
     id: id!,
     page: pagination.page,
     pageSize: pagination.pageSize,
     search: searchTerm,
-    idRevenda: user?.idRevenda
+    idRevenda: user?.idRevenda,
+    ...filters
   })
 
   const downloadMutation = useDetailDownload()
@@ -45,7 +65,8 @@ export default function PainterDetailPage() {
       origin: origin!,
       id: id!,
       ...(searchTerm.trim() && { search: searchTerm }),
-      idRevenda: user?.idRevenda
+      idRevenda: user?.idRevenda,
+      ...filters
     }
     downloadMutation.mutate(downloadParams, {
       onSuccess: () => {
