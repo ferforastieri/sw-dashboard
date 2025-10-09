@@ -84,8 +84,8 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
       plugins: {
         legend: {
           display: true,
-          position: 'bottom',
-          align: 'start',
+          position: 'bottom' as const,
+          align: 'start' as const,
           labels: {
             usePointStyle: true,
             padding: 15,
