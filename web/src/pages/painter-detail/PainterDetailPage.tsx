@@ -55,7 +55,7 @@ export default function PainterDetailPage() {
 
   const handleSearch = useCallback((search: string) => {
     setSearchTerm(search)
-    pagination.handlePageChange(1) // Reset to first page when searching
+    pagination.handlePageChange(1)
   }, [pagination])
 
   const handleDownload = () => {

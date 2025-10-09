@@ -40,8 +40,8 @@ export function OverviewPage() {
     storeType: '',
     store: '',
     cluster: '',
-    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
-    endDate: new Date().toISOString().split('T')[0], // hoje
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    endDate: new Date().toISOString().split('T')[0],
     paintersWithCourse: false,
     inFindYourPainter: false,
     sentNote: false,
@@ -285,13 +285,13 @@ export function OverviewPage() {
           )}
         </div>
 
-        {/* Seção de Gráficos */}
+
         <div className="space-y-6">
           <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
             Comparação de Períodos
           </h2>
           
-          {/* Gráficos de Barras */}
+
           <div className="grid grid-cols-1 gap-6 lg:flex lg:flex-wrap">
             {chartsData?.barCharts?.map((chart, index) => (
               <div key={index} className="w-full lg:flex-1 lg:min-w-0">
@@ -309,7 +309,7 @@ export function OverviewPage() {
             ))}
           </div>
 
-          {/* Gráficos de Donut */}
+
           <div className="grid grid-cols-1 gap-6 lg:flex lg:flex-wrap">
             {chartsData?.donutCharts?.map((chart, index) => (
               <div key={index} className="w-full lg:flex-1 lg:min-w-0">
@@ -319,7 +319,7 @@ export function OverviewPage() {
                     ...item,
                     percentage: parseFloat(item.percentage)
                   }))}
-                  showMagnifier={index === 2} // Mostrar lupa apenas no terceiro gráfico
+                  showMagnifier={index === 2}
                 />
               </div>
             ))}

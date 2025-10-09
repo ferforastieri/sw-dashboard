@@ -30,13 +30,13 @@ export function formatCNPJ(value: string): string {
 export function validateCNPJ(cnpj: string): boolean {
   const cleanCNPJ = cnpj.replace(/\D/g, '')
   
-  // Verifica se tem 14 dígitos
+
   if (cleanCNPJ.length !== 14) return false
   
-  // Verifica se todos os dígitos são iguais (CNPJ inválido)
+
   if (/^(\d)\1{13}$/.test(cleanCNPJ)) return false
   
-  // Validação do primeiro dígito verificador
+
   let sum = 0
   let weight = 5
   
@@ -49,7 +49,7 @@ export function validateCNPJ(cnpj: string): boolean {
   
   if (parseInt(cleanCNPJ[12]) !== firstDigit) return false
   
-  // Validação do segundo dígito verificador
+
   sum = 0
   weight = 6
   
@@ -73,7 +73,7 @@ export function formatAndValidateCNPJ(
   const formatted = formatCNPJ(value)
   const cleanValue = value.replace(/\D/g, '')
   
-  // Só valida se tiver 14 dígitos completos
+
   if (cleanValue.length === 14) {
     if (!validateCNPJ(cleanValue)) {
       onError?.()

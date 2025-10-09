@@ -18,7 +18,7 @@ export interface ProgressTableProps
 
 const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
   ({ className, title, data, maxValue, ...props }, ref) => {
-    // Calcular total de todos os valores para porcentagem correta
+
     const totalValue = data.reduce((sum, item) => sum + item.value, 0)
 
     const getColorClasses = (color: string) => {
@@ -67,7 +67,7 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
         
         <div className="space-y-3">
           {data.map((item, index) => {
-            // Calcular porcentagem baseada no total real dos valores
+
             const percentage = totalValue > 0 ? (item.value / totalValue) * 100 : 0
             return (
               <div key={item.id} className="grid grid-cols-4 gap-2 items-center">

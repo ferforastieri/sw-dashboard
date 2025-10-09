@@ -66,17 +66,17 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                 const item = data[0]
                 return `${item.label}: ${item.value} (${item.percentage}%)`
               }
-              return '' // Não mostra tooltip para a parte vazia
+              return ''
             }
           },
           filter: function(tooltipItem: any) {
-            return tooltipItem.dataIndex === 0 // Apenas mostra tooltip no primeiro segmento
+            return tooltipItem.dataIndex === 0
           }
         }
       },
       cutout: '70%',
-      rotation: -90, // Rotaciona o gráfico para começar do topo
-      circumference: 180, // Cria um semicírculo (180 graus)
+      rotation: -90,
+      circumference: 180,
     }
 
     return (

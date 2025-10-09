@@ -39,22 +39,22 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
   ({ className, title, data, maxValue, showLegend = true, colorScheme = 'blue-green', ...props }, ref) => {
     const colors = {
       'blue-green': {
-        previous: '#3b82f6', // blue-500
-        selected: '#10b981'  // green-500
+        previous: '#3b82f6',
+        selected: '#10b981'
       },
       'pink-blue': {
-        previous: '#ec4899', // pink-500
-        selected: '#1e40af'  // sherwin-blue
+        previous: '#ec4899',
+        selected: '#1e40af'
       }
     }
 
     const currentColors = colors[colorScheme]
     
-    // Calcular maxValue automaticamente se não fornecido
+
     const previousValue = parseFloat(data.previousPeriod.toString()) || 0
     const selectedValue = parseFloat(data.selectedPeriod.toString()) || 0
     
-    // Debug: verificar se há valores inválidos
+
     if (previousValue > 1000000000 || selectedValue > 1000000000) {
       console.warn(`⚠️ BarChart "${title}" tem valores muito altos:`, {
         previousValue,
@@ -63,11 +63,11 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
       })
     }
     
-    // Validar se os valores são números válidos
+
     const validPrevious = isNaN(previousValue) || !isFinite(previousValue) ? 0 : previousValue
     const validSelected = isNaN(selectedValue) || !isFinite(selectedValue) ? 0 : selectedValue
     
-    const calculatedMax = Math.max(validPrevious, validSelected) * 1.2 // 20% a mais para espaçamento
+    const calculatedMax = Math.max(validPrevious, validSelected) * 1.2
     const finalMaxValue = maxValue || (calculatedMax > 0 ? calculatedMax : 100)
 
     const chartData = {
@@ -117,7 +117,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             callback: function(value: string | number) {
               const numValue = typeof value === 'string' ? parseFloat(value) : value
               
-              // Validar se é um número válido
+
               if (isNaN(numValue) || !isFinite(numValue)) {
                 return '0'
               }

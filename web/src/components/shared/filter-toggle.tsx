@@ -29,7 +29,7 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
         isActive && 'dark:bg-sherwin-blue dark:border-sherwin-blue',
         props.disabled && 'opacity-50 cursor-not-allowed'
       )}>
-        {/* Label à esquerda */}
+
         {(label || description) && (
           <div className="flex-1 min-w-0">
             {label && (
@@ -57,7 +57,7 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
           </div>
         )}
 
-        {/* Toggle à direita */}
+
         <label
           htmlFor={toggleId}
           className={cn(

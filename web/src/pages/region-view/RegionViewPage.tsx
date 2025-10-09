@@ -70,7 +70,7 @@ export default function RegionViewPage() {
 
   const handleSearch = useCallback((search: string) => {
     setSearchTerm(search)
-    handlePageChange(1) // Reset to first page when searching
+    handlePageChange(1)
   }, [handlePageChange])
 
   const handleDownload = () => {

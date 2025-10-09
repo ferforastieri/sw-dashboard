@@ -28,7 +28,7 @@ export function usePagination({
 
   const handlePageSizeChange = (newPageSize: number) => {
     setPageSize(newPageSize)
-    setPage(1) // Reset to first page when changing page size
+    setPage(1)
   }
 
   const resetPagination = () => {
