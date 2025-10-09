@@ -56,7 +56,7 @@ export default function PrizeViewPage() {
 
   const { data: metricsData, isLoading: metricsLoading } = usePrizeMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = usePrizeCharts(filters)
-  const { data: tableData, isLoading: tableLoading } = usePrizeTableData({ 
+  const { data: tableData, isFetching: tableFetching } = usePrizeTableData({ 
     page: pagination.page, 
     pageSize: pagination.pageSize,
     search: searchTerm,
@@ -87,7 +87,7 @@ export default function PrizeViewPage() {
 
 
 
-  const isLoading = metricsLoading || chartsLoading || tableLoading
+  const isLoading = metricsLoading || chartsLoading
 
 
   const metricCards = metricsData ? [
@@ -221,7 +221,7 @@ export default function PrizeViewPage() {
           <PaginatedTable
             columns={columns}
             data={tableData?.data || []}
-            loading={tableLoading}
+            loading={tableFetching && !tableData}
             pageSize={pagination.pageSize}
             totalItems={tableData?.totalItems || 0}
             currentPage={pagination.page}

@@ -54,10 +54,6 @@ export default function StoreViewPage() {
 
   const [searchTerm, setSearchTerm] = useState('')
 
-  console.log('===== StoreViewPage DEBUG =====');
-  console.log('user:', user);
-  console.log('filters:', filters);
-  console.log('filters.idRevenda:', filters.idRevenda);
   
   const { data: metricsData, isLoading: metricsLoading } = useStoreMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = useStoreCharts(filters)
@@ -67,8 +63,7 @@ export default function StoreViewPage() {
     search: searchTerm,
     ...filters
   };
-  console.log('tableParams sendo enviados:', tableParams);
-  const { data: tableData, isLoading: tableLoading } = useStoreTableData(tableParams)
+  const { data: tableData, isFetching: tableFetching } = useStoreTableData(tableParams)
   
   const downloadMutation = useStoreDownload()
 
@@ -120,7 +115,7 @@ export default function StoreViewPage() {
 
 
 
-  const isLoading = metricsLoading || chartsLoading || tableLoading
+  const isLoading = metricsLoading || chartsLoading
 
 
 
@@ -241,7 +236,7 @@ export default function StoreViewPage() {
           <PaginatedTable
             columns={columns}
             data={tableData?.data || []}
-            loading={tableLoading}
+            loading={tableFetching && !tableData}
             pageSize={pagination.pageSize}
             totalItems={tableData?.totalItems || 0}
             currentPage={pagination.page}

@@ -41,7 +41,7 @@ export default function PainterDetailPage() {
     activityLast30Days: searchParams.get('activityLast30Days') === 'true',
   }
 
-  const { data: tableData, isLoading: tableLoading } = useDetailTableData({
+  const { data: tableData, isFetching } = useDetailTableData({
     origin: origin!,
     id: id!,
     page: pagination.page,
@@ -76,13 +76,12 @@ export default function PainterDetailPage() {
     })
   }
 
-  const isLoading = tableLoading
+  const isLoading = isFetching && !tableData
   const columns = painterDetailColumns
   const tableDataArray = tableData?.data || []
 
 
   const handleRowClick = (row: any) => {
-    console.log('Row clicked:', row)
   }
 
   const getPageInfo = () => {

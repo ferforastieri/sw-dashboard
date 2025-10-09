@@ -59,7 +59,7 @@ export default function RegionViewPage() {
 
   const { data: metricsData, isLoading: metricsLoading } = useRegionMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = useRegionCharts(filters)
-  const { data: tableData, isLoading: tableLoading } = useRegionTableData({
+  const { data: tableData, isFetching: tableFetching } = useRegionTableData({
     page,
     pageSize,
     search: searchTerm,
@@ -112,7 +112,7 @@ export default function RegionViewPage() {
   }
 
 
-  const isLoading = metricsLoading || chartsLoading || tableLoading
+  const isLoading = metricsLoading || chartsLoading
 
 
   const metricCards = metricsData ? [
@@ -246,7 +246,7 @@ export default function RegionViewPage() {
       <PaginatedTable
         data={tableData?.data || []}
         columns={columns}
-        loading={tableLoading}
+        loading={tableFetching && !tableData}
         pageSize={pageSize}
         totalItems={tableData?.totalItems || 0}
         currentPage={page}
