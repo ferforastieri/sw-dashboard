@@ -222,7 +222,6 @@ export default function StoreViewPage() {
                 key={index}
                 title={chart.title}
                 data={chart.data}
-                maxValue={25000}
                 colorScheme="blue-green"
                 style={{ minHeight: '320px' }}
               />

@@ -36,7 +36,7 @@ export interface BarChartProps
 }
 
 const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
-  ({ className, title, data, maxValue = 25000, showLegend = true, colorScheme = 'blue-green', ...props }, ref) => {
+  ({ className, title, data, maxValue, showLegend = true, colorScheme = 'blue-green', ...props }, ref) => {
     const colors = {
       'blue-green': {
         previous: '#3b82f6', // blue-500
@@ -49,13 +49,19 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
     }
 
     const currentColors = colors[colorScheme]
+    
+    // Calcular maxValue automaticamente se não fornecido
+    const previousValue = parseFloat(data.previousPeriod.toString())
+    const selectedValue = parseFloat(data.selectedPeriod.toString())
+    const calculatedMax = Math.max(previousValue, selectedValue) * 1.2 // 20% a mais para espaçamento
+    const finalMaxValue = maxValue || calculatedMax
 
     const chartData = {
       labels: [title],
       datasets: [
         {
           label: 'Período Anterior',
-          data: [parseFloat(data.previousPeriod.toString())],
+          data: [previousValue],
           backgroundColor: currentColors.previous,
           borderColor: currentColors.previous,
           borderWidth: 1,
@@ -63,7 +69,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
         },
         {
           label: 'Período Selecionado',
-          data: [parseFloat(data.selectedPeriod.toString())],
+          data: [selectedValue],
           backgroundColor: currentColors.selected,
           borderColor: currentColors.selected,
           borderWidth: 1,
@@ -92,10 +98,13 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
       scales: {
         y: {
           beginAtZero: true,
-          max: maxValue,
+          max: finalMaxValue,
           ticks: {
             callback: function(value: string | number) {
               const numValue = typeof value === 'string' ? parseFloat(value) : value
+              if (numValue >= 1000000) {
+                return `${(numValue / 1000000).toFixed(1)}M`
+              }
               if (numValue >= 1000) {
                 return `${(numValue / 1000).toFixed(0)}k`
               }
