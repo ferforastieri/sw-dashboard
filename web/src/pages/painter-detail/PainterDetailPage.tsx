@@ -25,7 +25,6 @@ export default function PainterDetailPage() {
 
   const [searchTerm, setSearchTerm] = useState('')
 
-  // Extrair filtros da URL
   const filters = {
     region: searchParams.get('region') || '',
     state: searchParams.get('state') || '',
@@ -49,7 +48,7 @@ export default function PainterDetailPage() {
     page: pagination.page,
     pageSize: pagination.pageSize,
     search: searchTerm,
-    idRevenda: user?.idRevenda,
+    idRevenda: user?.idRevenda as number | undefined,
     ...filters
   })
 
@@ -65,7 +64,7 @@ export default function PainterDetailPage() {
       origin: origin!,
       id: id!,
       ...(searchTerm.trim() && { search: searchTerm }),
-      idRevenda: user?.idRevenda,
+      idRevenda: user?.idRevenda as number | undefined,
       ...filters
     }
     downloadMutation.mutate(downloadParams, {

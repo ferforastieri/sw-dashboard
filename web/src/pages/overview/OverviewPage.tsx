@@ -55,16 +55,25 @@ export function OverviewPage() {
   }
 
   const handleCardClick = (cardType: string) => {
-    const searchParams = new URLSearchParams()
+    const queryParams = new URLSearchParams()
     
-    // Adicionar todos os filtros como parâmetros de query
-    Object.entries(filters).forEach(([key, value]) => {
-      if (value !== '' && value !== null && value !== undefined) {
-        searchParams.append(key, String(value))
-      }
-    })
+    if (filters.region) queryParams.set('region', filters.region)
+    if (filters.state) queryParams.set('state', filters.state)
+    if (filters.city) queryParams.set('city', filters.city)
+    if (filters.coordinator) queryParams.set('coordinator', filters.coordinator)
+    if (filters.storeType) queryParams.set('storeType', filters.storeType)
+    if (filters.store) queryParams.set('store', filters.store)
+    if (filters.cluster) queryParams.set('cluster', filters.cluster)
+    if (filters.startDate) queryParams.set('startDate', filters.startDate)
+    if (filters.endDate) queryParams.set('endDate', filters.endDate)
+    if (filters.paintersWithCourse) queryParams.set('paintersWithCourse', 'true')
+    if (filters.inFindYourPainter) queryParams.set('inFindYourPainter', 'true')
+    if (filters.sentNote) queryParams.set('sentNote', 'true')
+    if (filters.redeemed) queryParams.set('redeemed', 'true')
+    if (filters.activityLast30Days) queryParams.set('activityLast30Days', 'true')
+    if (filters.idRevenda) queryParams.set('idRevenda', filters.idRevenda.toString())
     
-    const queryString = searchParams.toString()
+    const queryString = queryParams.toString()
     navigate(`/detalhes/overview/${cardType}${queryString ? `?${queryString}` : ''}`)
   }
 
@@ -114,7 +123,7 @@ export function OverviewPage() {
             <>
               <div
                 onClick={() => handleCardClick('pintores')}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
+                className="transition-transform duration-200 cursor-pointer hover:scale-105"
               >
                 <MetricCard
                   title={metricsData?.painters.registered.title || "Pintores Cadastrados"}
@@ -126,7 +135,7 @@ export function OverviewPage() {
               </div>
               <div
                 onClick={() => handleCardClick('pintores-ativos')}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
+                className="transition-transform duration-200 cursor-pointer hover:scale-105"
               >
                 <MetricCard
                   title={metricsData?.painters.active.title || "Pintores Ativos"}
@@ -138,7 +147,7 @@ export function OverviewPage() {
               </div>
               <div
                 onClick={() => handleCardClick('pontos-entregues')}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
+                className="transition-transform duration-200 cursor-pointer hover:scale-105"
               >
                 <MetricCard
                   title={metricsData?.points.delivered.title || "Pontos Entregues"}
@@ -150,7 +159,7 @@ export function OverviewPage() {
               </div>
               <div
                 onClick={() => handleCardClick('pontos-utilizados')}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
+                className="transition-transform duration-200 cursor-pointer hover:scale-105"
               >
                 <MetricCard
                   title={metricsData?.points.used.title || "Pontos utilizados"}
@@ -176,7 +185,7 @@ export function OverviewPage() {
             <>
               <div
                 onClick={() => handleCardClick('notas')}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
+                className="transition-transform duration-200 cursor-pointer hover:scale-105"
               >
                 <MetricCard
                   title={metricsData?.activities.notes.title || "Enviaram Notas"}
@@ -188,7 +197,7 @@ export function OverviewPage() {
               </div>
               <div
                 onClick={() => handleCardClick('cursos')}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
+                className="transition-transform duration-200 cursor-pointer hover:scale-105"
               >
                 <MetricCard
                   title={metricsData?.activities.courses.title || "Completaram Curso"}
@@ -200,7 +209,7 @@ export function OverviewPage() {
               </div>
               <div
                 onClick={() => handleCardClick('ache-seu-pintor')}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
+                className="transition-transform duration-200 cursor-pointer hover:scale-105"
               >
                 <MetricCard
                   title={metricsData?.activities.findYourPainter.title || "No Ache Seu Pintor"}
@@ -212,7 +221,7 @@ export function OverviewPage() {
               </div>
               <div
                 onClick={() => handleCardClick('vouchers')}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
+                className="transition-transform duration-200 cursor-pointer hover:scale-105"
               >
                 <MetricCard
                   title={metricsData?.activities.vouchers.title || "Enviaram Vouchers"}
@@ -226,7 +235,7 @@ export function OverviewPage() {
           )}
         </StatsGrid>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {isLoading ? (
             <>
               <SkeletonSummaryTable title="Notas Enviadas x Vendas" variant="blue" />
@@ -283,7 +292,7 @@ export function OverviewPage() {
           </h2>
           
           {/* Gráficos de Barras */}
-          <div className="grid grid-cols-1 lg:flex lg:flex-wrap gap-6">
+          <div className="grid grid-cols-1 gap-6 lg:flex lg:flex-wrap">
             {chartsData?.barCharts?.map((chart, index) => (
               <div key={index} className="w-full lg:flex-1 lg:min-w-0">
                 <BarChart
@@ -302,7 +311,7 @@ export function OverviewPage() {
           </div>
 
           {/* Gráficos de Donut */}
-          <div className="grid grid-cols-1 lg:flex lg:flex-wrap gap-6">
+          <div className="grid grid-cols-1 gap-6 lg:flex lg:flex-wrap">
             {chartsData?.donutCharts?.map((chart, index) => (
               <div key={index} className="w-full lg:flex-1 lg:min-w-0">
                 <DonutChart
