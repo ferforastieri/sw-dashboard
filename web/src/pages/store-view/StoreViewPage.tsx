@@ -7,8 +7,7 @@ import {
 } from '@/components/ui'
 import { 
   SkeletonMetricCard,
-  SkeletonBarChart,
-  SkeletonPaginatedTable
+  SkeletonBarChart
 } from '@/components/loading'
 import { columns } from './components'
 import { useNavigate } from 'react-router-dom'
@@ -239,27 +238,24 @@ export default function StoreViewPage() {
       
       <div className="space-y-4">
         <div className="overflow-x-auto">
-          {tableLoading ? (
-            <SkeletonPaginatedTable columns={5} rows={5} />
-          ) : (
-                <PaginatedTable
-                  columns={columns}
-                  data={tableData?.data || []}
-                  pageSize={pagination.pageSize}
-                  totalItems={tableData?.totalItems || 0}
-                  currentPage={pagination.page}
-                  onPageChange={pagination.handlePageChange}
-                  onPageSizeChange={pagination.handlePageSizeChange}
-                  onRowClick={(row) => handleCardClick(row.id.toString())}
-                  searchable={true}
-                  searchPlaceholder="Pesquisar lojas..."
-                  searchTerm={searchTerm}
-                  onSearch={handleSearch}
-                  onDownload={handleDownload}
-                  downloadFileName="lojas"
-                  isDownloading={downloadMutation.isPending}
-                />
-          )}
+          <PaginatedTable
+            columns={columns}
+            data={tableData?.data || []}
+            loading={tableLoading}
+            pageSize={pagination.pageSize}
+            totalItems={tableData?.totalItems || 0}
+            currentPage={pagination.page}
+            onPageChange={pagination.handlePageChange}
+            onPageSizeChange={pagination.handlePageSizeChange}
+            onRowClick={(row) => handleCardClick(row.id.toString())}
+            searchable={true}
+            searchPlaceholder="Pesquisar lojas..."
+            searchTerm={searchTerm}
+            onSearch={handleSearch}
+            onDownload={handleDownload}
+            downloadFileName="lojas"
+            isDownloading={downloadMutation.isPending}
+          />
         </div>
       </div>
     </div>

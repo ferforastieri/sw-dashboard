@@ -20,7 +20,6 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
   ({ className, title, data, maxValue, ...props }, ref) => {
     // Calcular total de todos os valores para porcentagem correta
     const totalValue = data.reduce((sum, item) => sum + item.value, 0)
-    const tableMaxValue = maxValue || Math.max(...data.map(d => d.value))
 
     const getColorClasses = (color: string) => {
       const colors = {

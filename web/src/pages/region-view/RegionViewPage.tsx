@@ -7,8 +7,7 @@ import {
 } from '@/components/ui'
 import { 
   SkeletonMetricCard,
-  SkeletonRegionalBarChart,
-  SkeletonPaginatedTable
+  SkeletonRegionalBarChart
 } from '@/components/loading'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
@@ -244,26 +243,23 @@ export default function RegionViewPage() {
         )}
       </div>
       
-      {isLoading ? (
-        <SkeletonPaginatedTable columns={5} rows={5} />
-      ) : (
-        <PaginatedTable
-          data={tableData?.data || []}
-          columns={columns}
-          pageSize={pageSize}
-          totalItems={tableData?.totalItems || 0}
-          currentPage={page}
-          onPageChange={handlePageChange}
-          onPageSizeChange={handlePageSizeChange}
-          searchable={true}
-          searchPlaceholder="Pesquisar regiões..."
-          searchTerm={searchTerm}
-          onSearch={handleSearch}
-          onDownload={handleDownload}
-          downloadFileName="regioes"
-          isDownloading={downloadMutation.isPending}
-        />
-      )}
+      <PaginatedTable
+        data={tableData?.data || []}
+        columns={columns}
+        loading={tableLoading}
+        pageSize={pageSize}
+        totalItems={tableData?.totalItems || 0}
+        currentPage={page}
+        onPageChange={handlePageChange}
+        onPageSizeChange={handlePageSizeChange}
+        searchable={true}
+        searchPlaceholder="Pesquisar regiões..."
+        searchTerm={searchTerm}
+        onSearch={handleSearch}
+        onDownload={handleDownload}
+        downloadFileName="regioes"
+        isDownloading={downloadMutation.isPending}
+      />
     </div>
   )
 }

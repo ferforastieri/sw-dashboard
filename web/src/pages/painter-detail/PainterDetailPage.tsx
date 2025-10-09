@@ -1,6 +1,5 @@
 import { PageHeader } from '@/components/shared/page-header'
 import { PaginatedTable } from '@/components/ui'
-import { SkeletonPaginatedTable } from '@/components/loading'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { useDetailTableData, useDetailDownload } from '@/api/detail'
@@ -140,27 +139,24 @@ export default function PainterDetailPage() {
       
       <div className="space-y-4">
         <div className="overflow-x-auto">
-          {isLoading ? (
-            <SkeletonPaginatedTable columns={5} rows={5} />
-          ) : (
-            <PaginatedTable
-              columns={columns}
-              data={tableDataArray}
-              pageSize={pagination.pageSize}
-              totalItems={tableData?.totalItems || 0}
-              currentPage={pagination.page}
-              onPageChange={pagination.handlePageChange}
-              onPageSizeChange={pagination.handlePageSizeChange}
-              onRowClick={handleRowClick}
-              searchable={true}
-              searchPlaceholder="Pesquisar detalhes..."
-              searchTerm={searchTerm}
-              onSearch={handleSearch}
-              onDownload={handleDownload}
-              downloadFileName="detalhes"
-              isDownloading={downloadMutation.isPending}
-            />
-          )}
+          <PaginatedTable
+            columns={columns}
+            data={tableDataArray}
+            loading={isLoading}
+            pageSize={pagination.pageSize}
+            totalItems={tableData?.totalItems || 0}
+            currentPage={pagination.page}
+            onPageChange={pagination.handlePageChange}
+            onPageSizeChange={pagination.handlePageSizeChange}
+            onRowClick={handleRowClick}
+            searchable={true}
+            searchPlaceholder="Pesquisar detalhes..."
+            searchTerm={searchTerm}
+            onSearch={handleSearch}
+            onDownload={handleDownload}
+            downloadFileName="detalhes"
+            isDownloading={downloadMutation.isPending}
+          />
         </div>
       </div>
     </div>

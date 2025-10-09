@@ -103,54 +103,29 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
     const startItem = (currentPage - 1) * pageSize + 1
     const endItem = Math.min(currentPage * pageSize, totalItems)
 
-    if (loading) {
-      return (
-        <div
-          ref={ref}
-          className={cn(
-            'rounded-lg border bg-white dark:bg-gray-800',
-            className
-          )}
-          {...props}
-        >
-          <div className="p-8 text-center">
-            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-current border-r-transparent motion-reduce:animate-[spin_1.5s_linear_infinite]"></div>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-              Carregando...
-            </p>
-          </div>
-        </div>
-      )
-    }
-
-    if (data.length === 0) {
-      return (
-        <div
-          ref={ref}
-          className={cn(
-            'rounded-lg border bg-white dark:bg-gray-800',
-            className
-          )}
-          {...props}
-        >
-          <div className="p-8 text-center">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              {emptyText}
-            </p>
-          </div>
-        </div>
-      )
-    }
+    const showEmptyState = !loading && data.length === 0
 
     return (
       <div
         ref={ref}
         className={cn(
-          'overflow-hidden rounded-lg border bg-white dark:bg-gray-800',
+          'overflow-hidden rounded-lg border bg-white dark:bg-gray-800 relative',
           className
         )}
         {...props}
       >
+        {/* Loading Overlay */}
+        {loading && (
+          <div className="absolute inset-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm z-10 flex items-center justify-center">
+            <div className="text-center">
+              <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-sherwin-blue border-r-transparent motion-reduce:animate-[spin_1.5s_linear_infinite]"></div>
+              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                Carregando...
+              </p>
+            </div>
+          </div>
+        )}
+
         {/* Search and Download Bar */}
         {searchable && (
           <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
@@ -222,29 +197,39 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-              {data.map((record, index) => (
-                <tr
-                  key={getRowKey(record, index)}
-                  className={cn(
-                    'hover:bg-gray-50 dark:hover:bg-gray-700',
-                    onRowClick && 'cursor-pointer'
-                  )}
-                  onClick={() => onRowClick?.(record, index)}
-                >
-                  {columns.map((column) => (
-                    <td
-                      key={column.key}
-                      className={cn(
-                        'px-6 py-4 text-sm text-gray-900 dark:text-gray-100',
-                        column.align === 'center' && 'text-center',
-                        column.align === 'right' && 'text-right'
-                      )}
-                    >
-                      {getValue(record, column)}
-                    </td>
-                  ))}
+              {showEmptyState ? (
+                <tr>
+                  <td colSpan={columns.length} className="px-6 py-8 text-center">
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      {emptyText}
+                    </p>
+                  </td>
                 </tr>
-              ))}
+              ) : (
+                data.map((record, index) => (
+                  <tr
+                    key={getRowKey(record, index)}
+                    className={cn(
+                      'hover:bg-gray-50 dark:hover:bg-gray-700',
+                      onRowClick && 'cursor-pointer'
+                    )}
+                    onClick={() => onRowClick?.(record, index)}
+                  >
+                    {columns.map((column) => (
+                      <td
+                        key={column.key}
+                        className={cn(
+                          'px-6 py-4 text-sm text-gray-900 dark:text-gray-100',
+                          column.align === 'center' && 'text-center',
+                          column.align === 'right' && 'text-right'
+                        )}
+                      >
+                        {getValue(record, column)}
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

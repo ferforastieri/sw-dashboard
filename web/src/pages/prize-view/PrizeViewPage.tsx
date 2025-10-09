@@ -8,8 +8,7 @@ import {
 } from '@/components/ui'
 import { 
   SkeletonDailyBarChart,
-  SkeletonBarChart,
-  SkeletonPaginatedTable
+  SkeletonBarChart
 } from '@/components/loading'
 import { columns } from './components'
 import { usePrizeMetrics, usePrizeCharts, usePrizeTableData, usePrizeDownload } from '@/api/prize'
@@ -219,26 +218,23 @@ export default function PrizeViewPage() {
 
       <div className="space-y-4">
         <div className="overflow-x-auto">
-          {tableLoading ? (
-            <SkeletonPaginatedTable columns={5} rows={5} />
-          ) : (
-                <PaginatedTable
-                  columns={columns}
-                  data={tableData?.data || []}
-                  pageSize={pagination.pageSize}
-                  totalItems={tableData?.totalItems || 0}
-                  currentPage={pagination.page}
-                  onPageChange={pagination.handlePageChange}
-                  onPageSizeChange={pagination.handlePageSizeChange}
-                  searchable={true}
-                  searchPlaceholder="Pesquisar prêmios..."
-                  searchTerm={searchTerm}
-                  onSearch={handleSearch}
-                  onDownload={handleDownload}
-                  downloadFileName="premios"
-                  isDownloading={downloadMutation.isPending}
-                />
-          )}
+          <PaginatedTable
+            columns={columns}
+            data={tableData?.data || []}
+            loading={tableLoading}
+            pageSize={pagination.pageSize}
+            totalItems={tableData?.totalItems || 0}
+            currentPage={pagination.page}
+            onPageChange={pagination.handlePageChange}
+            onPageSizeChange={pagination.handlePageSizeChange}
+            searchable={true}
+            searchPlaceholder="Pesquisar prêmios..."
+            searchTerm={searchTerm}
+            onSearch={handleSearch}
+            onDownload={handleDownload}
+            downloadFileName="premios"
+            isDownloading={downloadMutation.isPending}
+          />
         </div>
       </div>
     </div>
