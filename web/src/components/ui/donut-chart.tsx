@@ -30,14 +30,24 @@ export interface DonutChartProps
 
 const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
   ({ className, title, data, showMagnifier = false, ...props }, ref) => {
+    const percentage = data[0]?.percentage || 0
+    const remainingPercentage = 100 - percentage
+    
     const chartData = {
-      labels: data.map(item => item.label),
+      labels: [data[0]?.label || '', 'Restante'],
       datasets: [
         {
-          data: data.map(item => item.value),
-          backgroundColor: data.map(item => item.color),
-          borderColor: data.map(item => item.color),
-          borderWidth: 1,
+          data: [percentage, remainingPercentage],
+          backgroundColor: [
+            data[0]?.color || '#0066B3',
+            'rgba(229, 231, 235, 0.3)' 
+          ],
+          borderColor: [
+            data[0]?.color || '#0066B3',
+            'rgba(229, 231, 235, 0.3)'
+          ],
+          borderWidth: 0,
+          borderRadius: 8, 
         }
       ]
     }
@@ -52,9 +62,15 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
         tooltip: {
           callbacks: {
             label: function(context: any) {
-              const item = data[context.dataIndex]
-              return `${item.label}: ${item.value} (${item.percentage}%)`
+              if (context.dataIndex === 0) {
+                const item = data[0]
+                return `${item.label}: ${item.value} (${item.percentage}%)`
+              }
+              return '' // Não mostra tooltip para a parte vazia
             }
+          },
+          filter: function(tooltipItem: any) {
+            return tooltipItem.dataIndex === 0 // Apenas mostra tooltip no primeiro segmento
           }
         }
       },
