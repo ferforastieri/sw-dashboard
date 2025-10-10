@@ -36,26 +36,46 @@ export interface BarChartProps
 }
 
 const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
-  ({ className, title, data, maxValue = 25000, showLegend = true, colorScheme = 'blue-green', ...props }, ref) => {
+  ({ className, title, data, maxValue, showLegend = true, colorScheme = 'blue-green', ...props }, ref) => {
     const colors = {
       'blue-green': {
-        previous: '#3b82f6', // blue-500
-        selected: '#10b981'  // green-500
+        previous: '#3b82f6',
+        selected: '#10b981'
       },
       'pink-blue': {
-        previous: '#ec4899', // pink-500
-        selected: '#1e40af'  // sherwin-blue
+        previous: '#ec4899',
+        selected: '#1e40af'
       }
     }
 
     const currentColors = colors[colorScheme]
+    
+
+    const previousValue = parseFloat(data.previousPeriod.toString()) || 0
+    const selectedValue = parseFloat(data.selectedPeriod.toString()) || 0
+    
+
+    if (previousValue > 1000000000 || selectedValue > 1000000000) {
+      console.warn(`⚠️ BarChart "${title}" tem valores muito altos:`, {
+        previousValue,
+        selectedValue,
+        dataReceived: data
+      })
+    }
+    
+
+    const validPrevious = isNaN(previousValue) || !isFinite(previousValue) ? 0 : previousValue
+    const validSelected = isNaN(selectedValue) || !isFinite(selectedValue) ? 0 : selectedValue
+    
+    const calculatedMax = Math.max(validPrevious, validSelected) * 1.2
+    const finalMaxValue = maxValue || (calculatedMax > 0 ? calculatedMax : 100)
 
     const chartData = {
       labels: [title],
       datasets: [
         {
           label: 'Período Anterior',
-          data: [parseFloat(data.previousPeriod.toString())],
+          data: [validPrevious],
           backgroundColor: currentColors.previous,
           borderColor: currentColors.previous,
           borderWidth: 1,
@@ -63,7 +83,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
         },
         {
           label: 'Período Selecionado',
-          data: [parseFloat(data.selectedPeriod.toString())],
+          data: [validSelected],
           backgroundColor: currentColors.selected,
           borderColor: currentColors.selected,
           borderWidth: 1,
@@ -78,8 +98,8 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
       plugins: {
         legend: {
           display: true,
-          position: 'bottom',
-          align: 'start',
+          position: 'bottom' as const,
+          align: 'start' as const,
           labels: {
             usePointStyle: true,
             padding: 15,
@@ -92,15 +112,28 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
       scales: {
         y: {
           beginAtZero: true,
-          max: maxValue,
+          max: finalMaxValue,
           ticks: {
             callback: function(value: string | number) {
               const numValue = typeof value === 'string' ? parseFloat(value) : value
+              
+
+              if (isNaN(numValue) || !isFinite(numValue)) {
+                return '0'
+              }
+              
+              if (numValue >= 1000000000) {
+                return `${(numValue / 1000000000).toFixed(1)}B`
+              }
+              if (numValue >= 1000000) {
+                return `${(numValue / 1000000).toFixed(1)}M`
+              }
               if (numValue >= 1000) {
                 return `${(numValue / 1000).toFixed(0)}k`
               }
-              return numValue.toString()
-            }
+              return numValue.toFixed(0)
+            },
+            maxTicksLimit: 6
           }
         }
       }

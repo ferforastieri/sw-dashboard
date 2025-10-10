@@ -7,8 +7,7 @@ import {
 } from '@/components/ui'
 import { 
   SkeletonMetricCard,
-  SkeletonRegionalBarChart,
-  SkeletonPaginatedTable
+  SkeletonRegionalBarChart
 } from '@/components/loading'
 import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { columns } from './components'
@@ -60,7 +59,7 @@ export default function RegionViewPage() {
 
   const { data: metricsData, isLoading: metricsLoading } = useRegionMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = useRegionCharts(filters)
-  const { data: tableData, isLoading: tableLoading } = useRegionTableData({
+  const { data: tableData, isFetching: tableFetching } = useRegionTableData({
     page,
     pageSize,
     search: searchTerm,
@@ -71,7 +70,7 @@ export default function RegionViewPage() {
 
   const handleSearch = useCallback((search: string) => {
     setSearchTerm(search)
-    handlePageChange(1) // Reset to first page when searching
+    handlePageChange(1)
   }, [handlePageChange])
 
   const handleDownload = () => {
@@ -90,11 +89,30 @@ export default function RegionViewPage() {
   }
 
   const handleCardClick = (cardType: string) => {
-    navigate(`/detalhes/region/${cardType}`)
+    const queryParams = new URLSearchParams()
+    
+    if (filters.region) queryParams.set('region', filters.region)
+    if (filters.state) queryParams.set('state', filters.state)
+    if (filters.city) queryParams.set('city', filters.city)
+    if (filters.coordinator) queryParams.set('coordinator', filters.coordinator)
+    if (filters.storeType) queryParams.set('storeType', filters.storeType)
+    if (filters.store) queryParams.set('store', filters.store)
+    if (filters.cluster) queryParams.set('cluster', filters.cluster)
+    if (filters.startDate) queryParams.set('startDate', filters.startDate)
+    if (filters.endDate) queryParams.set('endDate', filters.endDate)
+    if (filters.paintersWithCourse) queryParams.set('paintersWithCourse', 'true')
+    if (filters.inFindYourPainter) queryParams.set('inFindYourPainter', 'true')
+    if (filters.sentNote) queryParams.set('sentNote', 'true')
+    if (filters.redeemed) queryParams.set('redeemed', 'true')
+    if (filters.activityLast30Days) queryParams.set('activityLast30Days', 'true')
+    if (filters.idRevenda) queryParams.set('idRevenda', filters.idRevenda.toString())
+    
+    const queryString = queryParams.toString()
+    navigate(`/detalhes/region/${cardType}${queryString ? `?${queryString}` : ''}`)
   }
 
 
-  const isLoading = metricsLoading || chartsLoading || tableLoading
+  const isLoading = metricsLoading || chartsLoading
 
 
   const metricCards = metricsData ? [
@@ -225,26 +243,23 @@ export default function RegionViewPage() {
         )}
       </div>
       
-      {isLoading ? (
-        <SkeletonPaginatedTable columns={5} rows={5} />
-      ) : (
-        <PaginatedTable
-          data={tableData?.data || []}
-          columns={columns}
-          pageSize={pageSize}
-          totalItems={tableData?.totalItems || 0}
-          currentPage={page}
-          onPageChange={handlePageChange}
-          onPageSizeChange={handlePageSizeChange}
-          searchable={true}
-          searchPlaceholder="Pesquisar regiões..."
-          searchTerm={searchTerm}
-          onSearch={handleSearch}
-          onDownload={handleDownload}
-          downloadFileName="regioes"
-          isDownloading={downloadMutation.isPending}
-        />
-      )}
+      <PaginatedTable
+        data={tableData?.data || []}
+        columns={columns}
+        loading={tableFetching && !tableData}
+        pageSize={pageSize}
+        totalItems={tableData?.totalItems || 0}
+        currentPage={page}
+        onPageChange={handlePageChange}
+        onPageSizeChange={handlePageSizeChange}
+        searchable={true}
+        searchPlaceholder="Pesquisar regiões..."
+        searchTerm={searchTerm}
+        onSearch={handleSearch}
+        onDownload={handleDownload}
+        downloadFileName="regioes"
+        isDownloading={downloadMutation.isPending}
+      />
     </div>
   )
 }

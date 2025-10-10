@@ -18,16 +18,16 @@ export function SkeletonPaginatedTable({
           <div className="grid grid-cols-10 gap-4">
             {Array.from({ length: columns }).map((_, index) => {
               const columnWidths = [
-                'col-span-2', // Pintor (mais largo)
-                'col-span-1', // Região
-                'col-span-1', // Cursos
-                'col-span-1', // Aulas
-                'col-span-1', // Ache seu Pintor
-                'col-span-1', // Notas
-                'col-span-1', // R$ Vendido
-                'col-span-1', // Qtde Vendida
-                'col-span-1', // Resgates
-                'col-span-1'  // R$ Resgatado
+                'col-span-2',
+                'col-span-1',
+                'col-span-1',
+                'col-span-1',
+                'col-span-1',
+                'col-span-1',
+                'col-span-1',
+                'col-span-1',
+                'col-span-1',
+                'col-span-1'
               ]
               
               const widthClass = columnWidths[index] || 'col-span-1'
@@ -47,16 +47,16 @@ export function SkeletonPaginatedTable({
               <div className="grid grid-cols-10 gap-4">
                 {Array.from({ length: columns }).map((_, colIndex) => {
                   const columnWidths = [
-                    'col-span-2', // Pintor (mais largo)
-                    'col-span-1', // Região
-                    'col-span-1', // Cursos
-                    'col-span-1', // Aulas
-                    'col-span-1', // Ache seu Pintor
-                    'col-span-1', // Notas
-                    'col-span-1', // R$ Vendido
-                    'col-span-1', // Qtde Vendida
-                    'col-span-1', // Resgates
-                    'col-span-1'  // R$ Resgatado
+                    'col-span-2',
+                    'col-span-1',
+                    'col-span-1',
+                    'col-span-1',
+                    'col-span-1',
+                    'col-span-1',
+                    'col-span-1',
+                    'col-span-1',
+                    'col-span-1',
+                    'col-span-1'
                   ]
                   
                   const widthClass = columnWidths[colIndex] || 'col-span-1'

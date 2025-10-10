@@ -8,8 +8,7 @@ import {
 } from '@/components/ui'
 import { 
   SkeletonDailyBarChart,
-  SkeletonBarChart,
-  SkeletonPaginatedTable
+  SkeletonBarChart
 } from '@/components/loading'
 import { columns } from './components'
 import { usePrizeMetrics, usePrizeCharts, usePrizeTableData, usePrizeDownload } from '@/api/prize'
@@ -37,8 +36,8 @@ export default function PrizeViewPage() {
     storeType: '',
     store: '',
     cluster: '',
-    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 30 dias atrás
-    endDate: new Date().toISOString().split('T')[0], // hoje
+    startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    endDate: new Date().toISOString().split('T')[0],
     paintersWithCourse: false,
     inFindYourPainter: false,
     sentNote: false,
@@ -57,7 +56,7 @@ export default function PrizeViewPage() {
 
   const { data: metricsData, isLoading: metricsLoading } = usePrizeMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = usePrizeCharts(filters)
-  const { data: tableData, isLoading: tableLoading } = usePrizeTableData({ 
+  const { data: tableData, isFetching: tableFetching } = usePrizeTableData({ 
     page: pagination.page, 
     pageSize: pagination.pageSize,
     search: searchTerm,
@@ -68,7 +67,7 @@ export default function PrizeViewPage() {
 
   const handleSearch = useCallback((search: string) => {
     setSearchTerm(search)
-    pagination.handlePageChange(1) // Reset to first page when searching
+    pagination.handlePageChange(1)
   }, [pagination])
 
   const handleDownload = () => {
@@ -88,7 +87,7 @@ export default function PrizeViewPage() {
 
 
 
-  const isLoading = metricsLoading || chartsLoading || tableLoading
+  const isLoading = metricsLoading || chartsLoading
 
 
   const metricCards = metricsData ? [
@@ -219,26 +218,23 @@ export default function PrizeViewPage() {
 
       <div className="space-y-4">
         <div className="overflow-x-auto">
-          {tableLoading ? (
-            <SkeletonPaginatedTable columns={5} rows={5} />
-          ) : (
-                <PaginatedTable
-                  columns={columns}
-                  data={tableData?.data || []}
-                  pageSize={pagination.pageSize}
-                  totalItems={tableData?.totalItems || 0}
-                  currentPage={pagination.page}
-                  onPageChange={pagination.handlePageChange}
-                  onPageSizeChange={pagination.handlePageSizeChange}
-                  searchable={true}
-                  searchPlaceholder="Pesquisar prêmios..."
-                  searchTerm={searchTerm}
-                  onSearch={handleSearch}
-                  onDownload={handleDownload}
-                  downloadFileName="premios"
-                  isDownloading={downloadMutation.isPending}
-                />
-          )}
+          <PaginatedTable
+            columns={columns}
+            data={tableData?.data || []}
+            loading={tableFetching && !tableData}
+            pageSize={pagination.pageSize}
+            totalItems={tableData?.totalItems || 0}
+            currentPage={pagination.page}
+            onPageChange={pagination.handlePageChange}
+            onPageSizeChange={pagination.handlePageSizeChange}
+            searchable={true}
+            searchPlaceholder="Pesquisar prêmios..."
+            searchTerm={searchTerm}
+            onSearch={handleSearch}
+            onDownload={handleDownload}
+            downloadFileName="premios"
+            isDownloading={downloadMutation.isPending}
+          />
         </div>
       </div>
     </div>

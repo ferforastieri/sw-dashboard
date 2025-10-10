@@ -23,7 +23,7 @@ export function MetricCardsGroup({
   if (centered) {
     return (
       <div className={`${className}`} {...props}>
-        {/* Título centralizado acima do card */}
+
         {title && (
           <h3 className={`text-xl font-semibold mb-4 text-center ${
             variant === 'blue' ? 'text-blue-600' : 'text-pink-600'
@@ -32,7 +32,7 @@ export function MetricCardsGroup({
           </h3>
         )}
         
-        {/* Card sem título interno */}
+
         <div className={`bg-white dark:bg-gray-800 rounded-3xl shadow-sm border-2 p-6 ${
           variant === 'blue' 
             ? 'border-blue-500 dark:border-blue-400' 
