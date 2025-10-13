@@ -90,12 +90,12 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
       <div
         ref={ref}
         className={cn(
-          'rounded-2xl bg-white p-6 shadow-sm flex flex-col dark:bg-gray-800',
+          'rounded-2xl bg-white p-4 sm:p-6 shadow-sm flex flex-col dark:bg-gray-800 min-h-[280px]',
           className
         )}
         {...props}
       >
-        <div className="flex items-center justify-center mb-4 flex-shrink-0 min-h-[2rem]">
+        <div className="flex items-center justify-center mb-3 sm:mb-4 flex-shrink-0 min-h-[2rem]">
           <h3 
             ref={titleRef as React.RefObject<HTMLHeadingElement>}
             className="font-semibold text-sherwin-blue dark:text-sherwin-blue-light leading-tight text-center break-words px-2"
@@ -105,12 +105,12 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
           </h3>
         </div>
         
-        <div className="flex flex-col items-center">
-          <div className="relative flex-shrink-0" style={{ height: '150px', width: '200px' }}>
+        <div className="flex flex-col items-center justify-center flex-1">
+          <div className="relative flex-shrink-0 w-full max-w-[200px]" style={{ height: '150px' }}>
             <Doughnut data={chartData} options={options} />
             <div className="absolute inset-0 flex items-end justify-center pointer-events-none pb-2">
               <span 
-                className="text-2xl font-bold"
+                className="text-xl sm:text-2xl font-bold"
                 style={{ color: data[0]?.color }}
               >
                 {data[0]?.percentage}%

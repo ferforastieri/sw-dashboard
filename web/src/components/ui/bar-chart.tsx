@@ -150,20 +150,20 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
       <div
         ref={ref}
         className={cn(
-          'rounded-2xl border-2 border-gray-200 bg-white p-4 shadow-sm flex flex-col dark:border-gray-700 dark:bg-gray-800',
+          'rounded-2xl border-2 border-gray-200 bg-white p-3 sm:p-4 shadow-sm flex flex-col dark:border-gray-700 dark:bg-gray-800 min-h-[280px]',
           className
         )}
         {...props}
       >
         <h3 
           ref={titleRef as React.RefObject<HTMLHeadingElement>}
-          className="font-semibold text-sherwin-blue dark:text-sherwin-blue-light mb-2 flex-shrink-0 leading-tight break-words"
+          className="font-semibold text-sherwin-blue dark:text-sherwin-blue-light mb-2 sm:mb-3 flex-shrink-0 leading-tight break-words"
           style={{ fontSize: titleSize }}
         >
           {title}
         </h3>
         
-        <div className="flex-1 min-h-0" style={{ height: '200px' }}>
+        <div className="flex-1 min-h-[200px]">
           <Bar data={chartData} options={options} />
         </div>
       </div>
