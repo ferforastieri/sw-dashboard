@@ -42,7 +42,7 @@ export default function StoreViewPage() {
     inFindYourPainter: false,
     sentNote: false,
     redeemed: false,
-    activityLast30Days: false,
+    activityLast90Days: false,
     idRevenda: user?.idRevenda,
   } as any)
 
@@ -85,7 +85,7 @@ export default function StoreViewPage() {
     if (filters.inFindYourPainter) queryParams.set('inFindYourPainter', 'true')
     if (filters.sentNote) queryParams.set('sentNote', 'true')
     if (filters.redeemed) queryParams.set('redeemed', 'true')
-    if (filters.activityLast30Days) queryParams.set('activityLast30Days', 'true')
+    if (filters.activityLast90Days) queryParams.set('activityLast90Days', 'true')
     if (filters.idRevenda) queryParams.set('idRevenda', filters.idRevenda.toString())
     
     const queryString = queryParams.toString()
@@ -175,7 +175,7 @@ export default function StoreViewPage() {
           inFindYourPainter: true,
           sentNote: true,
           redeemed: true,
-          activityLast30Days: true,
+          activityLast90Days: true,
         }}
       />
       

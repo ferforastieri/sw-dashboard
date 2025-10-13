@@ -35,7 +35,7 @@ interface GetDetailTableParams {
   inFindYourPainter?: boolean
   sentNote?: boolean
   redeemed?: boolean
-  activityLast30Days?: boolean
+  activityLast90Days?: boolean
 }
 
 
@@ -61,7 +61,7 @@ export async function fetchDetailTableData(
     inFindYourPainter,
     sentNote,
     redeemed,
-    activityLast30Days,
+    activityLast90Days,
     idRevenda 
   } = params
   
@@ -85,7 +85,7 @@ export async function fetchDetailTableData(
       inFindYourPainter,
       sentNote,
       redeemed,
-      activityLast30Days,
+      activityLast90Days,
       idRevenda 
     }
   })
@@ -118,7 +118,7 @@ export function useDetailTableData(
       params.inFindYourPainter,
       params.sentNote,
       params.redeemed,
-      params.activityLast30Days,
+      params.activityLast90Days,
       params.idRevenda
     ],
     queryFn: () => fetchDetailTableData(params),
@@ -147,7 +147,7 @@ export async function downloadDetailData(
     inFindYourPainter,
     sentNote,
     redeemed,
-    activityLast30Days,
+    activityLast90Days,
     idRevenda 
   } = params
   
@@ -169,7 +169,7 @@ export async function downloadDetailData(
       inFindYourPainter,
       sentNote,
       redeemed,
-      activityLast30Days,
+      activityLast90Days,
       idRevenda 
     },
     responseType: 'blob'

@@ -38,7 +38,7 @@ export default function PainterDetailPage() {
     inFindYourPainter: searchParams.get('inFindYourPainter') === 'true',
     sentNote: searchParams.get('sentNote') === 'true',
     redeemed: searchParams.get('redeemed') === 'true',
-    activityLast30Days: searchParams.get('activityLast30Days') === 'true',
+    activityLast90Days: searchParams.get('activityLast90Days') === 'true',
   }
 
   const { data: tableData, isFetching } = useDetailTableData({

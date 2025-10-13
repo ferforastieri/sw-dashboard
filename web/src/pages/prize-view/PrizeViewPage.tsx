@@ -42,7 +42,7 @@ export default function PrizeViewPage() {
     inFindYourPainter: false,
     sentNote: false,
     redeemed: false,
-    activityLast30Days: false,
+    activityLast90Days: false,
     idRevenda: user?.idRevenda,
   })
 
@@ -162,7 +162,7 @@ export default function PrizeViewPage() {
           inFindYourPainter: true,
           sentNote: true,
           redeemed: true,
-          activityLast30Days: true,
+          activityLast90Days: true,
         }}
       />
 

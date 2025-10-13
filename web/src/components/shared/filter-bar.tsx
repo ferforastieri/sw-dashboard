@@ -29,7 +29,7 @@ interface FilterBarProps {
     inFindYourPainter?: boolean
     sentNote?: boolean
     redeemed?: boolean
-    activityLast30Days?: boolean
+    activityLast90Days?: boolean
   }
 }
 
@@ -47,7 +47,7 @@ export interface FilterState {
   inFindYourPainter: boolean
   sentNote: boolean
   redeemed: boolean
-  activityLast30Days: boolean
+  activityLast90Days: boolean
   idRevenda?: number
 }
 
@@ -67,7 +67,7 @@ export function FilterBar({
     inFindYourPainter: true,
     sentNote: true,
     redeemed: true,
-    activityLast30Days: true,
+    activityLast90Days: true,
   },
 }: FilterBarProps) {
   const { user } = useAuth()
@@ -86,7 +86,7 @@ export function FilterBar({
     inFindYourPainter: false,
     sentNote: false,
     redeemed: false,
-    activityLast30Days: false,
+    activityLast90Days: false,
     idRevenda: user?.idRevenda,
   })
 
@@ -279,9 +279,9 @@ export function FilterBar({
     { key: 'sentNote', label: 'ENVIOU NOTA', visible: visibleFields.sentNote },
     { key: 'redeemed', label: 'RESGATOU', visible: visibleFields.redeemed },
     {
-      key: 'activityLast30Days',
-      label: 'COM ATIVIDADE 30 DIAS',
-      visible: visibleFields.activityLast30Days,
+      key: 'activityLast90Days',
+      label: 'COM ATIVIDADE 90 DIAS',
+      visible: visibleFields.activityLast90Days,
     },
   ].filter((field) => field.visible)
 
