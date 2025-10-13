@@ -7,6 +7,7 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js'
+import { useAdaptiveFontSize } from '@/hooks/useAdaptiveFontSize'
 
 ChartJS.register(
   ArcElement,
@@ -30,6 +31,12 @@ export interface DonutChartProps
 
 const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
   ({ className, title, data, showMagnifier = false, ...props }, ref) => {
+    const { ref: titleRef, fontSize: titleSize } = useAdaptiveFontSize(title, {
+      minSize: 14,
+      maxSize: 18,
+      baseFactor: 0.08
+    })
+    
     const percentage = data[0]?.percentage || 0
     const remainingPercentage = 100 - percentage
     
@@ -88,8 +95,12 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
         )}
         {...props}
       >
-        <div className="flex items-center justify-center mb-4 flex-shrink-0 h-8">
-          <h3 className="text-lg font-semibold text-sherwin-blue dark:text-sherwin-blue-light leading-tight text-center truncate max-w-full">
+        <div className="flex items-center justify-center mb-4 flex-shrink-0 min-h-[2rem]">
+          <h3 
+            ref={titleRef as React.RefObject<HTMLHeadingElement>}
+            className="font-semibold text-sherwin-blue dark:text-sherwin-blue-light leading-tight text-center break-words px-2"
+            style={{ fontSize: titleSize }}
+          >
             {title}
           </h3>
         </div>

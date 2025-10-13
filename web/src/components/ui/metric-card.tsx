@@ -1,5 +1,6 @@
 import { forwardRef } from 'react'
 import { cn } from '@/lib'
+import { useAdaptiveFontSize } from '@/hooks/useAdaptiveFontSize'
 
 export interface MetricCardProps
   extends React.HTMLAttributes<HTMLDivElement> {
@@ -29,16 +30,25 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
       pink: 'border-pink-200 bg-pink-50 dark:border-pink-800 dark:bg-pink-900/20',
     }
 
+    const valueStr = value.toString()
+    const valueLength = valueStr.length
+    
+    let minSize = 16, maxSize = 30
+    if (valueLength > 12) { minSize = 14; maxSize = 18 }
+    else if (valueLength > 9) { minSize = 16; maxSize = 20 }
+    else if (valueLength > 6) { minSize = 18; maxSize = 24 }
 
-    const getValueFontSize = (value: string | number) => {
-      const valueStr = value.toString()
-      const length = valueStr.length
-      
-      if (length <= 6) return 'text-3xl' 
-      if (length <= 9) return 'text-2xl' 
-      if (length <= 12) return 'text-xl' 
-      return 'text-lg' 
-    }
+    const { ref: titleRef, fontSize: titleSize } = useAdaptiveFontSize(title, {
+      minSize: 11,
+      maxSize: 14,
+      baseFactor: 0.06
+    })
+
+    const { ref: valueRef, fontSize: valueSize } = useAdaptiveFontSize(valueStr, {
+      minSize,
+      maxSize,
+      baseFactor: 0.12
+    })
 
     return (
       <div
@@ -51,12 +61,20 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
         {...props}
       >
         <div className="flex items-start justify-between flex-1">
-          <div className="flex-1 flex flex-col justify-between h-full">
-            <div>
-              <p className={`text-sm font-medium ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/80' : 'text-muted-foreground'}`}>
+          <div className="flex-1 flex flex-col justify-between h-full min-w-0">
+            <div className="min-w-0">
+              <p 
+                ref={titleRef as React.RefObject<HTMLParagraphElement>}
+                className={`font-medium break-words ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/80' : 'text-muted-foreground'}`}
+                style={{ fontSize: titleSize }}
+              >
                 {title}
               </p>
-              <p className={`${getValueFontSize(value)} font-bold mt-2 ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white' : 'text-foreground'}`}>
+              <p 
+                ref={valueRef as React.RefObject<HTMLParagraphElement>}
+                className={`font-bold mt-2 break-all ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white' : 'text-foreground'}`}
+                style={{ fontSize: valueSize }}
+              >
                 {value}
               </p>
             </div>

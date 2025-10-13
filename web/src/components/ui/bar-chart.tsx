@@ -10,6 +10,7 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js'
+import { useAdaptiveFontSize } from '@/hooks/useAdaptiveFontSize'
 
 ChartJS.register(
   CategoryScale,
@@ -37,6 +38,12 @@ export interface BarChartProps
 
 const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
   ({ className, title, data, maxValue, showLegend = true, colorScheme = 'blue-green', ...props }, ref) => {
+    const { ref: titleRef, fontSize: titleSize } = useAdaptiveFontSize(title, {
+      minSize: 11,
+      maxSize: 14,
+      baseFactor: 0.07
+    })
+    
     const colors = {
       'blue-green': {
         previous: '#3b82f6',
@@ -148,7 +155,11 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
         )}
         {...props}
       >
-        <h3 className="text-sm font-semibold text-sherwin-blue dark:text-sherwin-blue-light mb-2 flex-shrink-0 leading-tight">
+        <h3 
+          ref={titleRef as React.RefObject<HTMLHeadingElement>}
+          className="font-semibold text-sherwin-blue dark:text-sherwin-blue-light mb-2 flex-shrink-0 leading-tight break-words"
+          style={{ fontSize: titleSize }}
+        >
           {title}
         </h3>
         
