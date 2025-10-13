@@ -38,20 +38,18 @@ export function MetricCardsGroup({
             ? 'border-blue-500 dark:border-blue-400' 
             : 'border-pink-500 dark:border-pink-400'
         }`}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {data.map((item, index) => {
               return (
-                <div key={index} className="flex items-start p-3 sm:p-4 min-w-0">
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm sm:text-base font-medium text-gray-900 dark:text-gray-100 break-words mb-1">
-                      {item.label}
-                    </p>
-                    <p className={`text-lg sm:text-xl font-bold break-all ${
-                      variant === 'blue' ? 'text-blue-600' : 'text-pink-600'
-                    }`}>
-                      {item.value}
-                    </p>
-                  </div>
+                <div key={index} className="flex flex-col justify-center p-4 min-w-0 h-28">
+                  <p className="text-sm sm:text-base font-medium text-gray-900 dark:text-gray-100 break-words mb-2 overflow-hidden">
+                    {item.label}
+                  </p>
+                  <p className={`text-lg sm:text-xl font-bold break-all overflow-hidden ${
+                    variant === 'blue' ? 'text-blue-600' : 'text-pink-600'
+                  }`}>
+                    {item.value}
+                  </p>
                 </div>
               )
             })}
@@ -62,19 +60,17 @@ export function MetricCardsGroup({
   }
 
   return (
-    <div className={`bg-white dark:bg-gray-800 rounded-3xl shadow-sm border-2 border-pink-500 dark:border-pink-400 p-6 ${className}`} {...props}>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-4">
+    <div className={`bg-white dark:bg-gray-800 rounded-3xl shadow-sm border-2 border-pink-500 dark:border-pink-400 p-4 sm:p-6 ${className}`} {...props}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
         {data.map((item, index) => {
           return (
-            <div key={index} className="flex items-center space-x-3 p-4 min-w-0 lg:flex-1">
-              <div className="flex-1 min-w-0">
-                <p className="text-base font-medium text-gray-900 dark:text-gray-100">
-                  {item.label}
-                </p>
-                <p className="text-xl font-bold text-pink-600">
-                  {item.value}
-                </p>
-              </div>
+            <div key={index} className="flex flex-col justify-center p-4 min-w-0 h-28">
+              <p className="text-sm sm:text-base font-medium text-gray-900 dark:text-gray-100 break-words mb-2 overflow-hidden">
+                {item.label}
+              </p>
+              <p className="text-lg sm:text-xl font-bold text-pink-600 break-all overflow-hidden">
+                {item.value}
+              </p>
             </div>
           )
         })}
