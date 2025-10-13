@@ -5,15 +5,13 @@ import { api } from '@/lib/axios'
 export interface StoreTableRow {
   id: number
   store: string
-  registered: number
-  courses: number
-  classes: number
+  cnpj: string
+  region: string
+  paintersInClub: number
+  sentNf: number
+  sentVoucher: number
   findYourPainter: number
-  notes: number
-  sold: number
-  quantitySold: number
-  redeemed: number
-  redeemedValue: number
+  swProCourses: number
 }
 
 export interface StoreTableData {

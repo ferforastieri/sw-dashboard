@@ -1,18 +1,18 @@
 import { Column } from '@/components/ui/paginated-table'
-import { formatCurrencyForTable } from '@/utils'
+import { formatCNPJ } from '@/utils'
 
 export const columns: Column[] = [
   { key: 'store', title: 'Loja / Revenda', dataIndex: 'store' },
-  { key: 'registered', title: 'Pintores Cadastrados', dataIndex: 'registered' },
-  { key: 'courses', title: 'Cursos Completados', dataIndex: 'courses' },
-  { key: 'findYourPainter', title: 'Ache Seu Pintor', dataIndex: 'findYourPainter' },
-  { key: 'notes', title: 'Notas Enviadas', dataIndex: 'notes' },
   { 
-    key: 'sold', 
-    title: 'R$ Vendido', 
-    dataIndex: 'sold',
-    render: (value) => formatCurrencyForTable(value)
+    key: 'cnpj', 
+    title: 'CNPJ', 
+    dataIndex: 'cnpj',
+    render: (value) => formatCNPJ(value)
   },
-  { key: 'quantitySold', title: 'Qtde Vendida', dataIndex: 'quantitySold' },
-  { key: 'redeemed', title: 'Resgatados', dataIndex: 'redeemed' }
+  { key: 'region', title: 'Região', dataIndex: 'region' },
+  { key: 'paintersInClub', title: 'Pintores no Clube', dataIndex: 'paintersInClub' },
+  { key: 'sentNf', title: 'Envio NF', dataIndex: 'sentNf' },
+  { key: 'sentVoucher', title: 'Enviou Voucher', dataIndex: 'sentVoucher' },
+  { key: 'findYourPainter', title: 'Ache seu Pintor', dataIndex: 'findYourPainter' },
+  { key: 'swProCourses', title: 'SW Pro Cursos', dataIndex: 'swProCourses' }
 ]
