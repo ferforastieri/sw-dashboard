@@ -35,12 +35,30 @@ export interface DailyBarChartProps
 const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
   ({ className, title, data, maxValue, ...props }, ref) => {
     
+    const formatDate = (dateString: string) => {
+      try {
+        const date = new Date(dateString)
+        const day = date.getDate().toString().padStart(2, '0')
+        const month = (date.getMonth() + 1).toString().padStart(2, '0')
+        const year = date.getFullYear()
+        return `${day}/${month}/${year}`
+      } catch {
+        return dateString
+      }
+    }
+    
+    const sortedData = [...data].sort((a, b) => {
+      const dateA = new Date(a.date).getTime()
+      const dateB = new Date(b.date).getTime()
+      return dateA - dateB
+    })
+    
     const chartData = {
-      labels: data.map(d => d.date),
+      labels: sortedData.map(d => formatDate(d.date)),
       datasets: [
         {
           label: 'Valor',
-          data: data.map(d => d.value),
+          data: sortedData.map(d => d.value),
           backgroundColor: '#1e40af',
           borderColor: '#1e40af',
           borderWidth: 1,
@@ -78,7 +96,9 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
             color: '#6b7280',
             font: {
               size: 10
-            }
+            },
+            maxRotation: 45,
+            minRotation: 45
           }
         },
         y: {
