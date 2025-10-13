@@ -1,6 +1,7 @@
 import { forwardRef, useState, useEffect, useRef } from 'react'
 import { cn } from '@/lib'
 import { ChevronLeftIcon, ChevronRightIcon, MagnifyingGlassIcon, ArrowDownTrayIcon, XMarkIcon } from '@heroicons/react/24/outline'
+import { Shimmer } from '@/components/loading/shimmer'
 
 export interface Column<T = any> {
   key: string
@@ -149,7 +150,9 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
             </div>
             
             {loading ? (
-              <div className="ml-4 h-10 w-32 bg-gray-200 dark:bg-gray-700 rounded-md animate-pulse" />
+              <Shimmer>
+                <div className="ml-4 h-10 w-32 bg-gray-200 dark:bg-gray-700 rounded-md" />
+              </Shimmer>
             ) : (
               <button
                 onClick={handleDownload}
@@ -197,16 +200,17 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
               {loading ? (
-
-                Array.from({ length: pageSize }).map((_, rowIndex) => (
-                  <tr key={`skeleton-${rowIndex}`}>
-                    {columns.map((column) => (
-                      <td key={column.key} className="px-6 py-4">
-                        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
-                      </td>
-                    ))}
-                  </tr>
-                ))
+                <Shimmer>
+                  {Array.from({ length: pageSize }).map((_, rowIndex) => (
+                    <tr key={`skeleton-${rowIndex}`}>
+                      {columns.map((column) => (
+                        <td key={column.key} className="px-6 py-4">
+                          <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded" />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </Shimmer>
               ) : showEmptyState ? (
                 <tr>
                   <td colSpan={columns.length} className="px-6 py-8 text-center">
@@ -246,18 +250,20 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
 
         <div className="flex items-center justify-between px-6 py-4 border-t border-gray-200 dark:border-gray-700">
           {loading ? (
-            <>
-              <div className="flex items-center space-x-4">
-                <div className="h-8 w-40 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
-                <div className="h-4 w-48 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+            <Shimmer>
+              <div className="flex items-center justify-between w-full">
+                <div className="flex items-center space-x-4">
+                  <div className="h-8 w-40 bg-gray-200 dark:bg-gray-700 rounded" />
+                  <div className="h-4 w-48 bg-gray-200 dark:bg-gray-700 rounded" />
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded" />
+                  <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded" />
+                  <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded" />
+                  <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded" />
+                </div>
               </div>
-              <div className="flex items-center space-x-2">
-                <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
-                <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
-                <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
-                <div className="h-9 w-9 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
-              </div>
-            </>
+            </Shimmer>
           ) : (
             <>
               <div className="flex items-center space-x-4">
