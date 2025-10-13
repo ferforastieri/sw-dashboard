@@ -148,26 +148,26 @@ export function SwProCoursesPage() {
                 />
               </div>
               <div
-                onClick={() => handleCardClick('aulas-assistidas')}
+                onClick={() => handleCardClick('concluiram-todos-cursos')}
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Certificados Emitidos"
-                  value={metricsData?.certificatesIssued.value || '0'}
-                  trend={metricsData?.certificatesIssued.trend}
-                  icon={SunIcon}
+                  title="Concluíram todos os cursos"
+                  value={metricsData?.paintersCompletedAllCourses.value || '0'}
+                  trend={metricsData?.paintersCompletedAllCourses.trend}
+                  icon={TrophyIcon}
                   variant="blue"
                 />
               </div>
               <div
-                onClick={() => handleCardClick('aulas-nao-concluidas')}
+                onClick={() => handleCardClick('aulas-assistidas')}
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
                   title="Pintores sem Certificado"
                   value={metricsData?.paintersWithoutCertificate.value || '0'}
                   trend={metricsData?.paintersWithoutCertificate.trend}
-                  icon={TrophyIcon}
+                  icon={SunIcon}
                   variant="blue"
                 />
               </div>
@@ -202,9 +202,9 @@ export function SwProCoursesPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Aulas não Concluídas"
-                  value={metricsData?.classesNotCompleted.value || '0'}
-                  trend={metricsData?.classesNotCompleted.trend}
+                  title="Certificados Emitidos"
+                  value={metricsData?.certificatesIssued.value || '0'}
+                  trend={metricsData?.certificatesIssued.trend}
                   icon={CameraIcon}
                   variant="dark"
                 />

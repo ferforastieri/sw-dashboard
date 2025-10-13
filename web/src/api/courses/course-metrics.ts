@@ -37,7 +37,7 @@ export interface CourseMetricsData {
   certificatesIssued: CourseMetricCard
   paintersWithoutCertificate: CourseMetricCard
   classesWatched: CourseMetricCard
-  classesNotCompleted: CourseMetricCard
+  paintersCompletedAllCourses: CourseMetricCard
   inFindYourPainter: CourseMetricCard
   paintersWithRedemption: CourseMetricCard
 }
