@@ -40,16 +40,16 @@ export function MetricCardsGroup({
             ? 'border-blue-500 dark:border-blue-400' 
             : 'border-pink-500 dark:border-pink-400'
         }`}>
-          <div className="flex flex-wrap justify-center sm:justify-start gap-4 items-stretch">
+          <div className="flex flex-nowrap gap-4 items-stretch">
             {data.map((item, index) => {
               const labelFontSize = useAdaptiveFontSize(item.label, { minSize: 14, maxSize: 20, baseFactor: 0.08 })
               const valueFontSize = useAdaptiveFontSize(item.value, { minSize: 20, maxSize: 32, baseFactor: 0.12 })
               
               return (
-                <div key={index} className="flex flex-col justify-center items-center sm:items-start p-4 min-w-0 min-h-[7rem] flex-1 basis-full sm:basis-auto">
+                <div key={index} className="flex flex-col justify-center items-center sm:items-start p-4 min-h-[7rem] flex-1 min-w-0">
                   <p 
                     ref={labelFontSize.ref as React.RefObject<HTMLParagraphElement>}
-                    className="font-medium text-gray-900 dark:text-gray-100 whitespace-nowrap mb-2 text-center sm:text-left" 
+                    className="font-medium text-gray-900 dark:text-gray-100 mb-2 text-center sm:text-left" 
                     style={{ fontSize: labelFontSize.fontSize }}
                   >
                     {item.label}
@@ -58,7 +58,7 @@ export function MetricCardsGroup({
                     ref={valueFontSize.ref as React.RefObject<HTMLParagraphElement>}
                     className={`font-bold ${
                       variant === 'blue' ? 'text-blue-600' : 'text-pink-600'
-                    } whitespace-nowrap text-center sm:text-left`} 
+                    } text-center sm:text-left`} 
                     style={{ fontSize: valueFontSize.fontSize }}
                   >
                     {item.value}
@@ -74,23 +74,23 @@ export function MetricCardsGroup({
 
   return (
     <div className={`bg-white dark:bg-gray-800 rounded-3xl shadow-sm border-2 border-pink-500 dark:border-pink-400 p-4 sm:p-6 ${className}`} {...props}>
-      <div className="flex flex-wrap justify-center sm:justify-start gap-4 items-stretch">
+      <div className="flex flex-nowrap gap-4 items-stretch">
         {data.map((item, index) => {
           const labelFontSize = useAdaptiveFontSize(item.label, { minSize: 14, maxSize: 20, baseFactor: 0.08 })
           const valueFontSize = useAdaptiveFontSize(item.value, { minSize: 20, maxSize: 32, baseFactor: 0.12 })
           
           return (
-            <div key={index} className="flex flex-col justify-center items-center sm:items-start p-4 min-w-0 min-h-[7rem] flex-1 basis-full sm:basis-auto">
+            <div key={index} className="flex flex-col justify-center items-center sm:items-start p-4 min-h-[7rem] flex-1 min-w-0">
               <p 
                 ref={labelFontSize.ref as React.RefObject<HTMLParagraphElement>}
-                className="font-medium text-gray-900 dark:text-gray-100 whitespace-nowrap mb-2 text-center sm:text-left" 
+                className="font-medium text-gray-900 dark:text-gray-100 mb-2 text-center sm:text-left" 
                 style={{ fontSize: labelFontSize.fontSize }}
               >
                 {item.label}
               </p>
               <p 
                 ref={valueFontSize.ref as React.RefObject<HTMLParagraphElement>}
-                className="font-bold text-pink-600 whitespace-nowrap text-center sm:text-left" 
+                className="font-bold text-pink-600 text-center sm:text-left" 
                 style={{ fontSize: valueFontSize.fontSize }}
               >
                 {item.value}
