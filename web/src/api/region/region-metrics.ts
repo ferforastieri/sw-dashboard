@@ -41,7 +41,7 @@ export interface RegionMetricsParams {
   inFindYourPainter?: boolean
   sentNote?: boolean
   redeemed?: boolean
-  activityLast30Days?: boolean
+  activityLast90Days?: boolean
   idRevenda?: number
 }
 
