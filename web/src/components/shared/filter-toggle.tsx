@@ -1,5 +1,6 @@
 import { forwardRef, useState } from 'react'
 import { cn } from '@/lib'
+import { useAdaptiveFontSize } from '@/hooks/useAdaptiveFontSize'
 
 export interface FilterToggleProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
@@ -12,6 +13,11 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
   ({ className, label, description, size = 'md', id, checked, onChange, ...props }, ref) => {
     const toggleId = id || label?.toLowerCase().replace(/\s+/g, '-')
     const [isChecked, setIsChecked] = useState(checked || false)
+    const { ref: labelRef, fontSize } = useAdaptiveFontSize(label || '', {
+      minSize: 10,
+      maxSize: 14,
+      baseFactor: 0.08
+    })
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setIsChecked(e.target.checked)
@@ -22,7 +28,7 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
 
     return (
       <div className={cn(
-        'flex items-center justify-between p-3 rounded-lg border-2 transition-all duration-200',
+        'flex items-center justify-between p-2 sm:p-3 rounded-lg border-2 transition-all duration-200',
         'border-gray-300 bg-gray-100',
         isActive && 'bg-sherwin-blue border-sherwin-blue',
         'dark:border-gray-600 dark:bg-gray-800',
@@ -31,15 +37,17 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
       )}>
 
         {(label || description) && (
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 mr-2">
             {label && (
               <span
+                ref={labelRef as React.RefObject<HTMLSpanElement>}
                 className={cn(
-                  'text-sm font-medium cursor-pointer select-none',
+                  'font-medium cursor-pointer select-none block break-words',
                   'text-gray-900 dark:text-gray-100',
                   isActive && 'text-white dark:text-white',
                   props.disabled && 'opacity-50 cursor-not-allowed'
                 )}
+                style={{ fontSize }}
               >
                 {label}
               </span>
@@ -47,9 +55,10 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
             {description && (
               <p
                 className={cn(
-                  'text-sm text-gray-500 dark:text-gray-400 mt-1',
+                  'text-gray-500 dark:text-gray-400 mt-1 break-words',
                   props.disabled && 'opacity-50'
                 )}
+                style={{ fontSize }}
               >
                 {description}
               </p>
@@ -61,10 +70,10 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
         <label
           htmlFor={toggleId}
           className={cn(
-            'relative inline-flex items-center rounded-full border-2 transition-all duration-200 cursor-pointer',
+            'relative inline-flex items-center rounded-full border-2 transition-all duration-200 cursor-pointer flex-shrink-0',
             size === 'sm' && 'w-8 h-4',
-            size === 'md' && 'w-11 h-6', 
-            size === 'lg' && 'w-14 h-7',
+            size === 'md' && 'w-9 h-5 sm:w-11 sm:h-6', 
+            size === 'lg' && 'w-12 h-6 sm:w-14 sm:h-7',
             'border-gray-300 bg-gray-200',
             props.disabled && 'opacity-50 cursor-not-allowed',
             isActive && 'bg-white border-sherwin-blue',
@@ -86,13 +95,13 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
             className={cn(
               'absolute rounded-full shadow-lg transition-transform duration-200',
               size === 'sm' && 'w-3 h-3',
-              size === 'md' && 'w-5 h-5',
-              size === 'lg' && 'w-6 h-6',
+              size === 'md' && 'w-4 h-4 sm:w-5 sm:h-5',
+              size === 'lg' && 'w-5 h-5 sm:w-6 sm:h-6',
               'left-0.5',
               isActive ? 'bg-sherwin-blue' : 'bg-white',
               isActive && size === 'sm' && 'translate-x-4',
-              isActive && size === 'md' && 'translate-x-5',
-              isActive && size === 'lg' && 'translate-x-7'
+              isActive && size === 'md' && 'translate-x-4 sm:translate-x-5',
+              isActive && size === 'lg' && 'translate-x-6 sm:translate-x-7'
             )}
           />
         </label>

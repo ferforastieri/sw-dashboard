@@ -41,13 +41,13 @@ export function MetricCardsGroup({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {data.map((item, index) => {
               return (
-                <div key={index} className="flex flex-col justify-center p-4 min-w-0 h-28">
-                  <p className="text-sm sm:text-base font-medium text-gray-900 dark:text-gray-100 break-words mb-2 overflow-hidden">
+                <div key={index} className="flex flex-col justify-center p-4 min-w-0 min-h-[7rem]">
+                  <p className="font-medium text-gray-900 dark:text-gray-100 break-words mb-2" style={{ fontSize: 'clamp(0.625rem, 1.5vw, 0.875rem)' }}>
                     {item.label}
                   </p>
-                  <p className={`text-lg sm:text-xl font-bold break-all overflow-hidden ${
+                  <p className={`font-bold ${
                     variant === 'blue' ? 'text-blue-600' : 'text-pink-600'
-                  }`}>
+                  } break-all`} style={{ fontSize: 'clamp(0.75rem, 2vw, 1.125rem)' }}>
                     {item.value}
                   </p>
                 </div>
@@ -64,11 +64,11 @@ export function MetricCardsGroup({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
         {data.map((item, index) => {
           return (
-            <div key={index} className="flex flex-col justify-center p-4 min-w-0 h-28">
-              <p className="text-sm sm:text-base font-medium text-gray-900 dark:text-gray-100 break-words mb-2 overflow-hidden">
+            <div key={index} className="flex flex-col justify-center p-4 min-w-0 min-h-[7rem]">
+              <p className="font-medium text-gray-900 dark:text-gray-100 break-words mb-2" style={{ fontSize: 'clamp(0.625rem, 1.5vw, 0.875rem)' }}>
                 {item.label}
               </p>
-              <p className="text-lg sm:text-xl font-bold text-pink-600 break-all overflow-hidden">
+              <p className="font-bold text-pink-600 break-all" style={{ fontSize: 'clamp(0.75rem, 2vw, 1.125rem)' }}>
                 {item.value}
               </p>
             </div>
