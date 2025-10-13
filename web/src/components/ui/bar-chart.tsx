@@ -44,6 +44,12 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
       baseFactor: 0.07
     })
     
+    const { ref: legendRef, fontSize: legendFontSize } = useAdaptiveFontSize('Período Anterior', {
+      minSize: 8,
+      maxSize: 10,
+      baseFactor: 0.03
+    })
+    
     const colors = {
       'blue-green': {
         previous: '#3b82f6',
@@ -111,7 +117,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
             usePointStyle: true,
             padding: 15,
             font: {
-              size: 10
+              size: parseFloat(legendFontSize)
             }
           }
         }
@@ -163,7 +169,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
           {title}
         </h3>
         
-        <div className="flex-1 min-h-[200px]">
+        <div ref={legendRef as React.RefObject<HTMLDivElement>} className="flex-1 min-h-[200px]">
           <Bar data={chartData} options={options} />
         </div>
       </div>
