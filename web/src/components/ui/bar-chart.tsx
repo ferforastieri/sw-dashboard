@@ -46,8 +46,8 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
     
     const { ref: legendRef, fontSize: legendFontSize } = useAdaptiveFontSize('Período Anterior', {
       minSize: 8,
-      maxSize: 10,
-      baseFactor: 0.03
+      maxSize: 12,
+      baseFactor: 0.04
     })
     
     const colors = {

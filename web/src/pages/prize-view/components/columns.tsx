@@ -2,7 +2,7 @@ import { Column } from '@/components/ui/paginated-table'
 import { formatDateForTable, formatCurrencyForTable } from '@/utils'
 
 export const columns: Column[] = [
-  { key: 'loja', title: 'Loja / Revenda' },
+  { key: 'loja', title: 'Prêmio' },
   { key: 'pintoresUnicos', title: 'Pintores únicos' },
   { key: 'qtdeTotal', title: 'Qtde Total' },
   { 
