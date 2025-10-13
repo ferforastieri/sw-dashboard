@@ -14,9 +14,9 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
     const toggleId = id || label?.toLowerCase().replace(/\s+/g, '-')
     const [isChecked, setIsChecked] = useState(checked || false)
     const { ref: labelRef, fontSize } = useAdaptiveFontSize(label || '', {
-      minSize: 10,
-      maxSize: 14,
-      baseFactor: 0.08
+      minSize: 8,
+      maxSize: 12,
+      baseFactor: 0.06
     })
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -28,7 +28,7 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
 
     return (
       <div className={cn(
-        'flex items-center justify-between p-2 sm:p-3 rounded-lg border-2 transition-all duration-200',
+        'flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg border-2 transition-all duration-200 w-full',
         'border-gray-300 bg-gray-100',
         isActive && 'bg-sherwin-blue border-sherwin-blue',
         'dark:border-gray-600 dark:bg-gray-800',
@@ -37,12 +37,12 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
       )}>
 
         {(label || description) && (
-          <div className="flex-1 min-w-0 mr-2">
+          <div className="flex-1 min-w-0 overflow-hidden">
             {label && (
               <span
                 ref={labelRef as React.RefObject<HTMLSpanElement>}
                 className={cn(
-                  'font-medium cursor-pointer select-none block break-words',
+                  'font-medium cursor-pointer select-none whitespace-nowrap block',
                   'text-gray-900 dark:text-gray-100',
                   isActive && 'text-white dark:text-white',
                   props.disabled && 'opacity-50 cursor-not-allowed'
@@ -55,7 +55,7 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
             {description && (
               <p
                 className={cn(
-                  'text-gray-500 dark:text-gray-400 mt-1 break-words',
+                  'text-gray-500 dark:text-gray-400 mt-1 whitespace-nowrap',
                   props.disabled && 'opacity-50'
                 )}
                 style={{ fontSize }}
