@@ -15,7 +15,7 @@ const FilterToggle = forwardRef<HTMLInputElement, FilterToggleProps>(
     const [isChecked, setIsChecked] = useState(checked || false)
     const { ref: labelRef, fontSize } = useAdaptiveFontSize(label || '', {
       minSize: 8,
-      maxSize: 12,
+      maxSize: 14,
       baseFactor: 0.06
     })
 
