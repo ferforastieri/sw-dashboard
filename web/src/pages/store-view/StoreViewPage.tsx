@@ -1,7 +1,6 @@
 import { PageHeader } from '@/components/shared/page-header'
 import { FilterBar } from '@/components/shared/filter-bar'
 import { 
-  MetricCard, 
   BarChart, 
   PaginatedTable
 } from '@/components/ui'
@@ -9,7 +8,7 @@ import {
   SkeletonMetricCard,
   SkeletonBarChart
 } from '@/components/loading'
-import { columns } from './components'
+import { columns, StoreMetricCard } from './components'
 import { useNavigate } from 'react-router-dom'
 import { useStoreMetrics, useStoreCharts, useStoreTableData, useStoreDownload } from '@/api/store'
 import { 
@@ -202,7 +201,7 @@ export default function StoreViewPage() {
                 onClick={() => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-'))}
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
-                <MetricCard
+                <StoreMetricCard
                   title={card.title}
                   value={card.value}
                   trend={card.trend}
