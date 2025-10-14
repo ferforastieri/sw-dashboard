@@ -24,6 +24,7 @@ export {
   formatDateTime,
   formatDateRange
 } from './format-date'
+export { formatInteger } from './format-number'
 export { 
   generateExcelData, 
   downloadXLSX, 

@@ -27,7 +27,7 @@ import {
   TrophyIcon,
   DocumentTextIcon
 } from '@heroicons/react/24/outline'
-import { formatPointsForCard } from '@/utils'
+import { formatPointsForCard, formatInteger } from '@/utils'
 
 export function OverviewPage() {
   const navigate = useNavigate()
@@ -250,11 +250,11 @@ export function OverviewPage() {
                 data={notesData?.data?.map(item => [
                   {
                     label: 'Notas Enviadas',
-                    value: item.notesCount
+                    value: formatInteger(item.notesCount)
                   },
                   {
                     label: 'Qtde. Produtos Vendidos',
-                    value: item.productsSold
+                    value: formatInteger(item.productsSold)
                   },
                   {
                     label: 'R$ Produtos Pontuados',
@@ -269,11 +269,11 @@ export function OverviewPage() {
                 data={salesData?.data?.map(item => [
                   {
                     label: 'Pintores com resgate',
-                    value: item.paintersWithRedemption
+                    value: formatInteger(item.paintersWithRedemption)
                   },
                   {
                     label: 'Qtde. Produtos Resgatados',
-                    value: item.productsRedeemed
+                    value: formatInteger(item.productsRedeemed)
                   },
                   {
                     label: 'R$ Produtos Resgatados',
