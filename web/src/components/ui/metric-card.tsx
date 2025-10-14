@@ -93,18 +93,20 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
                   {subtitle}
                 </p>
               )}
-              {blocked !== undefined && blocked > 0 && (
-                <p className={`text-xs sm:text-sm leading-tight font-semibold ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-red-300' : 'text-red-600'}`}>
-                  {formatInteger(blocked)} bloqueados
-                </p>
-              )}
             </div>
           </div>
-          {Icon && (
-            <div className="flex-shrink-0">
-              <Icon className={`h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7 ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`} />
-            </div>
-          )}
+          <div className="flex flex-col items-end justify-start gap-2">
+            {blocked !== undefined && blocked > 0 && (
+              <p className={`text-xs sm:text-sm leading-tight font-semibold ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-red-300' : 'text-red-600'}`}>
+                {formatInteger(blocked)} bloqueados
+              </p>
+            )}
+            {Icon && (
+              <div className="flex-shrink-0">
+                <Icon className={`h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7 ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`} />
+              </div>
+            )}
+          </div>
         </div>
         
         {trend && (
