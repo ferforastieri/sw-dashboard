@@ -30,6 +30,7 @@ interface FilterBarProps {
     sentNote?: boolean
     redeemed?: boolean
     activityLast90Days?: boolean
+    blocked?: boolean
   }
 }
 
@@ -48,6 +49,7 @@ export interface FilterState {
   sentNote: boolean
   redeemed: boolean
   activityLast90Days: boolean
+  blocked: boolean
   idRevenda?: number
 }
 
@@ -68,6 +70,7 @@ export function FilterBar({
     sentNote: true,
     redeemed: true,
     activityLast90Days: true,
+    blocked: true,
   },
 }: FilterBarProps) {
   const { user } = useAuth()
@@ -87,6 +90,7 @@ export function FilterBar({
     sentNote: false,
     redeemed: false,
     activityLast90Days: false,
+    blocked: false,
     idRevenda: user?.idRevenda,
   })
 
@@ -283,6 +287,7 @@ export function FilterBar({
       label: 'COM ATIVIDADE 90 DIAS',
       visible: visibleFields.activityLast90Days,
     },
+    { key: 'blocked', label: 'BLOQUEADOS', visible: visibleFields.blocked },
   ].filter((field) => field.visible)
 
   return (
@@ -354,7 +359,7 @@ export function FilterBar({
       </div>
 
       {toggleFields.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2 sm:gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
         {toggleFields.map((field) => (
           <FilterToggle
             key={field.key}

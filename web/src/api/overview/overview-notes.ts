@@ -42,6 +42,7 @@ interface NotesParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast90Days?: boolean
+  blocked?: boolean
   idRevenda?: number
 }
 

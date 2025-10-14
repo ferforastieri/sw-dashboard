@@ -1,6 +1,7 @@
 import { forwardRef } from 'react'
 import { cn } from '@/lib'
 import { useAdaptiveFontSize } from '@/hooks/useAdaptiveFontSize'
+import { formatInteger } from '@/utils'
 
 export interface MetricCardProps
   extends React.HTMLAttributes<HTMLDivElement> {
@@ -8,6 +9,7 @@ export interface MetricCardProps
   value: string | number
   subtitle?: string
   secondaryValue?: string | number
+  blocked?: number
   icon?: React.ElementType
   trend?: {
     value: number
@@ -18,7 +20,7 @@ export interface MetricCardProps
 }
 
 const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
-  ({ className, title, value, subtitle, secondaryValue, icon: Icon, trend, variant = 'default', ...props }, ref) => {
+  ({ className, title, value, subtitle, secondaryValue, blocked, icon: Icon, trend, variant = 'default', ...props }, ref) => {
     const variants = {
       default: 'border-border bg-card dark:border-gray-700 dark:bg-gray-800',
       success: 'border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-900/20',
@@ -89,6 +91,11 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
               {subtitle && (
                 <p className={`text-xs sm:text-sm leading-tight ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`}>
                   {subtitle}
+                </p>
+              )}
+              {blocked !== undefined && blocked > 0 && (
+                <p className={`text-xs sm:text-sm leading-tight font-semibold ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-red-300' : 'text-red-600'}`}>
+                  {formatInteger(blocked)} bloqueados
                 </p>
               )}
             </div>

@@ -43,6 +43,7 @@ export default function PrizeViewPage() {
     sentNote: false,
     redeemed: false,
     activityLast90Days: false,
+    blocked: false,
     idRevenda: user?.idRevenda,
   })
 
@@ -94,30 +95,35 @@ export default function PrizeViewPage() {
     {
       title: 'Pintores com Resgate',
       value: metricsData.paintersWithRedemption.value,
+      blocked: metricsData.paintersWithRedemption.blocked,
       icon: GiftIcon,
       variant: 'pink' as const
     },
     {
       title: 'Qtde. Produtos Resgatados',
       value: metricsData.productsRedeemed.value,
+      blocked: metricsData.productsRedeemed.blocked,
       icon: ShoppingBagIcon,
       variant: 'pink' as const
     },
     {
       title: 'R$ Produtos Resgatados',
       value: formatCurrencyForCard(metricsData.valueRedeemed.value),
+      blocked: metricsData.valueRedeemed.blocked,
       icon: CurrencyDollarIcon,
       variant: 'pink' as const
     },
     {
       title: 'R$ Produtos Pontuados',
       value: formatCurrencyForCard(metricsData.valuePoints.value),
+      blocked: metricsData.valuePoints.blocked,
       icon: ChartBarIcon,
       variant: 'pink' as const
     },
     {
       title: '% Custo de Resgates',
       value: metricsData.redemptionCost.value,
+      blocked: metricsData.redemptionCost.blocked,
       icon: CalculatorIcon,
       variant: 'pink' as const
     }
@@ -163,6 +169,7 @@ export default function PrizeViewPage() {
           sentNote: true,
           redeemed: true,
           activityLast90Days: true,
+          blocked: true,
         }}
       />
 

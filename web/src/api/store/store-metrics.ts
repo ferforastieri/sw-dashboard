@@ -11,6 +11,7 @@ export interface StoreMetricCard {
     isPositive: boolean
   }
   subtitle?: string
+  blocked?: number
   icon: string
   variant: 'blue'
 }
@@ -37,6 +38,7 @@ interface StoreMetricsParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast90Days?: boolean
+  blocked?: boolean
   idRevenda?: number
 }
 

@@ -11,6 +11,7 @@ export interface RegionMetricCard {
     isPositive: boolean
   }
   subtitle?: string
+  blocked?: number
   icon: string
   variant: 'blue' | 'dark'
 }
@@ -42,6 +43,7 @@ export interface RegionMetricsParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast90Days?: boolean
+  blocked?: boolean
   idRevenda?: number
 }
 

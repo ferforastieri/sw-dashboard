@@ -48,6 +48,7 @@ export default function RegionViewPage() {
     sentNote: false,
     redeemed: false,
     activityLast90Days: false,
+    blocked: false,
     idRevenda: user?.idRevenda,
   } as any)
 
@@ -120,6 +121,7 @@ export default function RegionViewPage() {
       title: 'Pintores Cadastrados',
       value: metricsData.registeredPainters.value,
       trend: metricsData.registeredPainters.trend,
+      blocked: metricsData.registeredPainters.blocked,
       icon: PlusIcon,
       variant: 'blue' as const
     },
@@ -127,6 +129,7 @@ export default function RegionViewPage() {
       title: 'Pintores Ativos',
       value: metricsData.activePainters.value,
       subtitle: metricsData.activePainters.subtitle,
+      blocked: metricsData.activePainters.blocked,
       icon: ChatBubbleLeftRightIcon,
       variant: 'blue' as const
     },
@@ -134,6 +137,7 @@ export default function RegionViewPage() {
       title: 'Pontos Entregues',
       value: formatPointsForCard(metricsData.pointsDelivered.value),
       trend: metricsData.pointsDelivered.trend,
+      blocked: metricsData.pointsDelivered.blocked,
       icon: CogIcon,
       variant: 'blue' as const
     },
@@ -141,6 +145,7 @@ export default function RegionViewPage() {
       title: 'Pontos utilizados',
       value: formatPointsForCard(metricsData.pointsUsed.value),
       trend: metricsData.pointsUsed.trend,
+      blocked: metricsData.pointsUsed.blocked,
       icon: TrophyIcon,
       variant: 'blue' as const
     },
@@ -148,6 +153,7 @@ export default function RegionViewPage() {
       title: 'Enviaram Notas',
       value: metricsData.sentNotes.value,
       trend: metricsData.sentNotes.trend,
+      blocked: metricsData.sentNotes.blocked,
       icon: PlusIcon,
       variant: 'dark' as const
     },
@@ -155,6 +161,7 @@ export default function RegionViewPage() {
       title: 'Completaram Curso',
       value: metricsData.completedCourses.value,
       trend: metricsData.completedCourses.trend,
+      blocked: metricsData.completedCourses.blocked,
       icon: AcademicCapIcon,
       variant: 'dark' as const
     },
@@ -162,6 +169,7 @@ export default function RegionViewPage() {
       title: 'No Ache Seu Pintor',
       value: metricsData.inFindYourPainter.value,
       trend: metricsData.inFindYourPainter.trend,
+      blocked: metricsData.inFindYourPainter.blocked,
       icon: CogIcon,
       variant: 'dark' as const
     },
@@ -169,6 +177,7 @@ export default function RegionViewPage() {
       title: 'Enviaram Vouchers',
       value: metricsData.sentVouchers.value,
       trend: metricsData.sentVouchers.trend,
+      blocked: metricsData.sentVouchers.blocked,
       icon: TrophyIcon,
       variant: 'dark' as const
     }
@@ -187,6 +196,22 @@ export default function RegionViewPage() {
       
       <FilterBar 
         onFiltersChange={handleFiltersChange}
+        visibleFields={{
+          region: true,
+          state: true,
+          city: true,
+          coordinator: true,
+          storeType: true,
+          store: true,
+          cluster: true,
+          dateRange: true,
+          paintersWithCourse: true,
+          inFindYourPainter: true,
+          sentNote: true,
+          redeemed: true,
+          activityLast90Days: true,
+          blocked: true,
+        }}
       />
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -212,6 +237,7 @@ export default function RegionViewPage() {
                 title={card.title}
                 value={card.value}
                 trend={card.trend}
+                blocked={card.blocked}
                 icon={card.icon}
                 variant={card.variant}
               />

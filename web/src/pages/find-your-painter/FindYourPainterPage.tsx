@@ -47,6 +47,7 @@ export function FindYourPainterPage() {
     sentNote: false,
     redeemed: false,
     activityLast90Days: false,
+    blocked: false,
     idRevenda: user?.idRevenda,
   } as any)
 
@@ -74,6 +75,7 @@ export function FindYourPainterPage() {
     if (filters.sentNote) queryParams.set('sentNote', 'true')
     if (filters.redeemed) queryParams.set('redeemed', 'true')
     if (filters.activityLast90Days) queryParams.set('activityLast90Days', 'true')
+    if (filters.blocked) queryParams.set('blocked', 'true')
     if (filters.idRevenda) queryParams.set('idRevenda', filters.idRevenda.toString())
     
     const queryString = queryParams.toString()
@@ -110,6 +112,7 @@ export function FindYourPainterPage() {
           sentNote: true,
           redeemed: true,
           activityLast90Days: true,
+          blocked: true,
         }}
       />
 
@@ -132,6 +135,7 @@ export function FindYourPainterPage() {
                   title="Pintores Inscritos"
                   value={metricsData?.registeredPainters.value || '0'}
                   trend={metricsData?.registeredPainters.trend}
+                  blocked={metricsData?.registeredPainters.blocked}
                   icon={PlusIcon}
                   variant="blue-light"
                 />
@@ -144,6 +148,7 @@ export function FindYourPainterPage() {
                   title="Pintores com Nota"
                   value={metricsData?.paintersWithNote.value || '0'}
                   trend={metricsData?.paintersWithNote.trend}
+                  blocked={metricsData?.paintersWithNote.blocked}
                   icon={ChatBubbleLeftRightIcon}
                   variant="blue-light"
                 />
@@ -156,6 +161,7 @@ export function FindYourPainterPage() {
                   title="Pintores com Contato"
                   value={metricsData?.paintersWithContact.value || '0'}
                   trend={metricsData?.paintersWithContact.trend}
+                  blocked={metricsData?.paintersWithContact.blocked}
                   icon={SunIcon}
                   variant="blue"
                 />
@@ -168,6 +174,7 @@ export function FindYourPainterPage() {
                   title="Clusterizados"
                   value={metricsData?.clustered.value || '0'}
                   trend={metricsData?.clustered.trend}
+                  blocked={metricsData?.clustered.blocked}
                   icon={TrophyIcon}
                   variant="blue"
                 />
@@ -194,6 +201,7 @@ export function FindYourPainterPage() {
                   title="Com Foto de Perfil"
                   value={metricsData?.withProfilePhoto.value || '0'}
                   trend={metricsData?.withProfilePhoto.trend}
+                  blocked={metricsData?.withProfilePhoto.blocked}
                   icon={UserIcon}
                   variant="dark"
                 />
@@ -206,6 +214,7 @@ export function FindYourPainterPage() {
                   title="Com fotos de trabalhos"
                   value={metricsData?.withWorkPhotos.value || '0'}
                   trend={metricsData?.withWorkPhotos.trend}
+                  blocked={metricsData?.withWorkPhotos.blocked}
                   icon={CameraIcon}
                   variant="dark"
                 />
@@ -218,6 +227,7 @@ export function FindYourPainterPage() {
                   title="Com Todos os Cursos"
                   value={metricsData?.withAllCourses.value || '0'}
                   trend={metricsData?.withAllCourses.trend}
+                  blocked={metricsData?.withAllCourses.blocked}
                   icon={AcademicCapIcon}
                   variant="dark"
                 />
@@ -230,6 +240,7 @@ export function FindYourPainterPage() {
                   title="Pintores com Resgate"
                   value={metricsData?.paintersWithRedemption.value || '0'}
                   trend={metricsData?.paintersWithRedemption.trend}
+                  blocked={metricsData?.paintersWithRedemption.blocked}
                   icon={GiftIcon}
                   variant="dark"
                 />

@@ -43,6 +43,7 @@ export default function StoreViewPage() {
     sentNote: false,
     redeemed: false,
     activityLast90Days: false,
+    blocked: false,
     idRevenda: user?.idRevenda,
   } as any)
 
@@ -86,6 +87,7 @@ export default function StoreViewPage() {
     if (filters.sentNote) queryParams.set('sentNote', 'true')
     if (filters.redeemed) queryParams.set('redeemed', 'true')
     if (filters.activityLast90Days) queryParams.set('activityLast90Days', 'true')
+    if (filters.blocked) queryParams.set('blocked', 'true')
     if (filters.idRevenda) queryParams.set('idRevenda', filters.idRevenda.toString())
     
     const queryString = queryParams.toString()
@@ -124,6 +126,7 @@ export default function StoreViewPage() {
       title: 'Pintores Cadastrados',
       value: metricsData.registeredPainters.value,
       trend: metricsData.registeredPainters.trend,
+      blocked: metricsData.registeredPainters.blocked,
       icon: PlusIcon,
       variant: 'blue' as const
     },
@@ -131,6 +134,7 @@ export default function StoreViewPage() {
       title: 'Pintores Ativos',
       value: metricsData.activePainters.value,
       subtitle: metricsData.activePainters.subtitle,
+      blocked: metricsData.activePainters.blocked,
       icon: ChatBubbleLeftRightIcon,
       variant: 'blue' as const
     },
@@ -138,6 +142,7 @@ export default function StoreViewPage() {
       title: 'Pontos Entregues',
       value: formatPointsForCard(metricsData.pointsDelivered.value),
       trend: metricsData.pointsDelivered.trend,
+      blocked: metricsData.pointsDelivered.blocked,
       icon: CogIcon,
       variant: 'blue' as const
     },
@@ -145,6 +150,7 @@ export default function StoreViewPage() {
       title: 'Pontos utilizados',
       value: formatPointsForCard(metricsData.pointsUsed.value),
       trend: metricsData.pointsUsed.trend,
+      blocked: metricsData.pointsUsed.blocked,
       icon: TrophyIcon,
       variant: 'blue' as const
     }
@@ -176,6 +182,7 @@ export default function StoreViewPage() {
           sentNote: true,
           redeemed: true,
           activityLast90Days: true,
+          blocked: true,
         }}
       />
       
@@ -199,6 +206,7 @@ export default function StoreViewPage() {
                   title={card.title}
                   value={card.value}
                   trend={card.trend}
+                  blocked={card.blocked}
                   subtitle={card.subtitle}
                   icon={card.icon}
                   variant={card.variant}

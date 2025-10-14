@@ -37,6 +37,7 @@ export interface PrizeChartsParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast90Days?: boolean
+  blocked?: boolean
   idRevenda?: number
 }
 

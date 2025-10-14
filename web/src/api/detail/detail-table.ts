@@ -36,6 +36,7 @@ interface GetDetailTableParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast90Days?: boolean
+  blocked?: boolean
 }
 
 
@@ -62,6 +63,7 @@ export async function fetchDetailTableData(
     sentNote,
     redeemed,
     activityLast90Days,
+    blocked,
     idRevenda 
   } = params
   
@@ -86,6 +88,7 @@ export async function fetchDetailTableData(
       sentNote,
       redeemed,
       activityLast90Days,
+      blocked,
       idRevenda 
     }
   })
@@ -119,6 +122,7 @@ export function useDetailTableData(
       params.sentNote,
       params.redeemed,
       params.activityLast90Days,
+      params.blocked,
       params.idRevenda
     ],
     queryFn: () => fetchDetailTableData(params),
@@ -148,6 +152,7 @@ export async function downloadDetailData(
     sentNote,
     redeemed,
     activityLast90Days,
+    blocked,
     idRevenda 
   } = params
   
@@ -170,6 +175,7 @@ export async function downloadDetailData(
       sentNote,
       redeemed,
       activityLast90Days,
+      blocked,
       idRevenda 
     },
     responseType: 'blob'

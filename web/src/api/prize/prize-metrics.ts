@@ -5,6 +5,7 @@ import { api } from '@/lib/axios'
 export interface PrizeMetricCard {
   title: string
   value: string
+  blocked?: number
   icon: string
   variant: 'pink'
 }
@@ -32,6 +33,7 @@ export interface PrizeMetricsParams {
   sentNote?: boolean
   redeemed?: boolean
   activityLast90Days?: boolean
+  blocked?: boolean
   idRevenda?: number
 }
 

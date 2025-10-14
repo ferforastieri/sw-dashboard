@@ -47,6 +47,7 @@ export function OverviewPage() {
     sentNote: false,
     redeemed: false,
     activityLast90Days: false,
+    blocked: false,
     idRevenda: user?.idRevenda,
   } as any)
 
@@ -71,6 +72,7 @@ export function OverviewPage() {
     if (filters.sentNote) queryParams.set('sentNote', 'true')
     if (filters.redeemed) queryParams.set('redeemed', 'true')
     if (filters.activityLast90Days) queryParams.set('activityLast90Days', 'true')
+    if (filters.blocked) queryParams.set('blocked', 'true')
     if (filters.idRevenda) queryParams.set('idRevenda', filters.idRevenda.toString())
     
     const queryString = queryParams.toString()
@@ -107,6 +109,7 @@ export function OverviewPage() {
           sentNote: true,
           redeemed: true,
           activityLast90Days: true,
+          blocked: true,
         }}
       />
 
@@ -129,6 +132,7 @@ export function OverviewPage() {
                   title={metricsData?.painters.registered.title || "Pintores Cadastrados"}
                   value={metricsData?.painters.registered.value || "0"}
                   trend={metricsData?.painters.registered.trend}
+                  blocked={metricsData?.painters.registered.blocked}
                   icon={PlusIcon}
                   variant="blue-light"
                 />
@@ -141,6 +145,7 @@ export function OverviewPage() {
                   title={metricsData?.painters.active.title || "Pintores Ativos"}
                   value={metricsData?.painters.active.value || "0"}
                   trend={metricsData?.painters.active.trend}
+                  blocked={metricsData?.painters.active.blocked}
                   icon={ChatBubbleLeftRightIcon}
                   variant="blue-light"
                 />
@@ -153,6 +158,7 @@ export function OverviewPage() {
                   title={metricsData?.points.delivered.title || "Pontos Entregues"}
                   value={formatPointsForCard(metricsData?.points.delivered.value) || "0 pts"}
                   trend={metricsData?.points.delivered.trend}
+                  blocked={metricsData?.points.delivered.blocked}
                   icon={Cog6ToothIcon}
                   variant="blue"
                 />
@@ -165,6 +171,7 @@ export function OverviewPage() {
                   title={metricsData?.points.used.title || "Pontos utilizados"}
                   value={formatPointsForCard(metricsData?.points.used.value) || "0 pts"}
                   trend={metricsData?.points.used.trend}
+                  blocked={metricsData?.points.used.blocked}
                   icon={TrophyIcon}
                   variant="blue"
                 />
@@ -191,6 +198,7 @@ export function OverviewPage() {
                   title={metricsData?.activities.notes.title || "Enviaram Notas"}
                   value={metricsData?.activities.notes.value || "0"}
                   trend={metricsData?.activities.notes.trend}
+                  blocked={metricsData?.activities.notes.blocked}
                   icon={PlusIcon}
                   variant="dark"
                 />
@@ -203,6 +211,7 @@ export function OverviewPage() {
                   title={metricsData?.activities.courses.title || "Completaram Curso"}
                   value={metricsData?.activities.courses.value || "0"}
                   trend={metricsData?.activities.courses.trend}
+                  blocked={metricsData?.activities.courses.blocked}
                   icon={DocumentTextIcon}
                   variant="dark"
                 />
@@ -215,6 +224,7 @@ export function OverviewPage() {
                   title={metricsData?.activities.findYourPainter.title || "No Ache Seu Pintor"}
                   value={metricsData?.activities.findYourPainter.value || "0"}
                   trend={metricsData?.activities.findYourPainter.trend}
+                  blocked={metricsData?.activities.findYourPainter.blocked}
                   icon={Cog6ToothIcon}
                   variant="dark"
                 />
@@ -227,6 +237,7 @@ export function OverviewPage() {
                   title={metricsData?.activities.vouchers.title || "Enviaram Vouchers"}
                   value={metricsData?.activities.vouchers.value || "0"}
                   trend={metricsData?.activities.vouchers.trend}
+                  blocked={metricsData?.activities.vouchers.blocked}
                   icon={TrophyIcon}
                   variant="dark"
                 />

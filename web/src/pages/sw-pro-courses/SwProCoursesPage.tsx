@@ -45,6 +45,7 @@ export function SwProCoursesPage() {
     sentNote: false,
     redeemed: false,
     activityLast90Days: false,
+    blocked: false,
     idRevenda: user?.idRevenda,
   } as any)
 
@@ -72,6 +73,7 @@ export function SwProCoursesPage() {
     if (filters.sentNote) queryParams.set('sentNote', 'true')
     if (filters.redeemed) queryParams.set('redeemed', 'true')
     if (filters.activityLast90Days) queryParams.set('activityLast90Days', 'true')
+    if (filters.blocked) queryParams.set('blocked', 'true')
     if (filters.idRevenda) queryParams.set('idRevenda', filters.idRevenda.toString())
     
     const queryString = queryParams.toString()
@@ -109,6 +111,7 @@ export function SwProCoursesPage() {
           sentNote: true,
           redeemed: true,
           activityLast90Days: true,
+          blocked: true,
         }}
       />
 
@@ -131,6 +134,7 @@ export function SwProCoursesPage() {
                   title="Pintores Inscritos"
                   value={metricsData?.paintersRegistered.value || '0'}
                   trend={metricsData?.paintersRegistered.trend}
+                  blocked={metricsData?.paintersRegistered.blocked}
                   icon={PlusIcon}
                   variant="blue-light"
                 />
@@ -143,6 +147,7 @@ export function SwProCoursesPage() {
                   title="Pintores com Nota"
                   value={metricsData?.paintersWithNote.value || '0'}
                   trend={metricsData?.paintersWithNote.trend}
+                  blocked={metricsData?.paintersWithNote.blocked}
                   icon={ChatBubbleLeftRightIcon}
                   variant="blue-light"
                 />
@@ -155,6 +160,7 @@ export function SwProCoursesPage() {
                   title="Concluíram todos os cursos"
                   value={metricsData?.paintersCompletedAllCourses.value || '0'}
                   trend={metricsData?.paintersCompletedAllCourses.trend}
+                  blocked={metricsData?.paintersCompletedAllCourses.blocked}
                   icon={TrophyIcon}
                   variant="blue"
                 />
@@ -167,6 +173,7 @@ export function SwProCoursesPage() {
                   title="Pintores sem Certificado"
                   value={metricsData?.paintersWithoutCertificate.value || '0'}
                   trend={metricsData?.paintersWithoutCertificate.trend}
+                  blocked={metricsData?.paintersWithoutCertificate.blocked}
                   icon={SunIcon}
                   variant="blue"
                 />
@@ -193,6 +200,7 @@ export function SwProCoursesPage() {
                   title="Aulas Assistidas"
                   value={metricsData?.classesWatched.value || '0'}
                   trend={metricsData?.classesWatched.trend}
+                  blocked={metricsData?.classesWatched.blocked}
                   icon={UserIcon}
                   variant="dark"
                 />
@@ -205,6 +213,7 @@ export function SwProCoursesPage() {
                   title="Certificados Emitidos"
                   value={metricsData?.certificatesIssued.value || '0'}
                   trend={metricsData?.certificatesIssued.trend}
+                  blocked={metricsData?.certificatesIssued.blocked}
                   icon={CameraIcon}
                   variant="dark"
                 />
@@ -217,6 +226,7 @@ export function SwProCoursesPage() {
                   title="No Ache Seu Pintor"
                   value={metricsData?.inFindYourPainter.value || '0'}
                   trend={metricsData?.inFindYourPainter.trend}
+                  blocked={metricsData?.inFindYourPainter.blocked}
                   icon={AcademicCapIcon}
                   variant="dark"
                 />
@@ -229,6 +239,7 @@ export function SwProCoursesPage() {
                   title="Pintores com Resgate"
                   value={metricsData?.paintersWithRedemption.value || '0'}
                   trend={metricsData?.paintersWithRedemption.trend}
+                  blocked={metricsData?.paintersWithRedemption.blocked}
                   icon={GiftIcon}
                   variant="dark"
                 />

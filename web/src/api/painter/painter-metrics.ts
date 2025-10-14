@@ -16,6 +16,7 @@ export interface PainterFilters {
   sentNote?: boolean
   redeemed?: boolean
   activityLast90Days?: boolean
+  blocked?: boolean
   idRevenda?: number
 }
 
@@ -27,6 +28,7 @@ export interface PainterMetricCard {
     label: string
     isPositive: boolean
   }
+  blocked?: number
   icon: string
   variant: 'blue-light' | 'blue' | 'dark'
 }
