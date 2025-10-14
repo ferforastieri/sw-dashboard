@@ -27,8 +27,8 @@ const navigation = [
   { name: 'ACHE SEU PINTOR', href: '/ache-seu-pintor', icon: PaintBrushIcon },
   { name: 'SW PRO CURSOS', href: '/cursos', icon: AcademicCapIcon },
   { name: 'VISÃO POR REGIÃO', href: '/visao-por-regiao', icon: DocumentTextIcon },
-  { name: 'VISAO POR PREMIOS', href: '/visao-por-premios', icon: PaperAirplaneIcon },
-  { name: 'VISAO POR LOJAS', href: '/visao-por-lojas', icon: ChartBarIcon },
+  { name: 'VISÃO POR PRÊMIOS', href: '/visao-por-premios', icon: PaperAirplaneIcon },
+  { name: 'VISÃO POR LOJAS', href: '/visao-por-lojas', icon: ChartBarIcon },
 ]
 
 function classNames(...classes: string[]) {
