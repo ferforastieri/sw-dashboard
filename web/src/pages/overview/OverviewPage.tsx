@@ -310,7 +310,8 @@ export function OverviewPage() {
           </div>
 
 
-          <div className="grid grid-cols-1 gap-6 lg:flex lg:flex-wrap">
+          {/* Temporariamente comentado */}
+          {/* <div className="grid grid-cols-1 gap-6 lg:flex lg:flex-wrap">
             {chartsData?.donutCharts?.map((chart, index) => (
               <div key={index} className="w-full lg:flex-1 lg:min-w-0">
                 <DonutChart
@@ -323,7 +324,7 @@ export function OverviewPage() {
                 />
               </div>
             ))}
-          </div>
+          </div> */}
         </div>
 
       </div>
