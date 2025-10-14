@@ -6,7 +6,17 @@ import { AuthProvider } from './contexts/auth-context'
 import { ToastProvider } from './contexts/toast-context'
 import { router } from './routes'
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+      refetchOnWindowFocus: false,
+      refetchOnMount: false,
+      refetchOnReconnect: false,
+      throwOnError: false,
+    },
+  },
+})
 
 export function App() {
   return (
