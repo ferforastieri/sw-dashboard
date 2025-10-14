@@ -62,7 +62,7 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
         )}
         {...props}
       >
-        <div className="flex items-start justify-between gap-2 sm:gap-3">
+        <div className="flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex-1 flex flex-col justify-start min-w-0">
             <div className="min-w-0">
               <p 
