@@ -223,11 +223,7 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
                 data.map((record, index) => (
                   <tr
                     key={getRowKey(record, index)}
-                    className={cn(
-                      'hover:bg-gray-50 dark:hover:bg-gray-700',
-                      onRowClick && 'cursor-pointer'
-                    )}
-                    onClick={() => onRowClick?.(record, index)}
+                    className="hover:bg-gray-50 dark:hover:bg-gray-700"
                   >
                     {columns.map((column) => (
                       <td
