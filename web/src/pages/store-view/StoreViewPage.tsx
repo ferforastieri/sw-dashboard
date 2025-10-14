@@ -202,7 +202,6 @@ export default function StoreViewPage() {
                   subtitle={card.subtitle}
                   icon={card.icon}
                   variant={card.variant}
-                  style={{ minHeight: '170px' }}
                 />
               </div>
             ))

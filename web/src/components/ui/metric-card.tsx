@@ -33,13 +33,13 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
     const valueStr = value.toString()
     const valueLength = valueStr.length
     
-    let minSize = 16, maxSize = 30
-    if (valueLength > 12) { minSize = 14; maxSize = 18 }
-    else if (valueLength > 9) { minSize = 16; maxSize = 20 }
-    else if (valueLength > 6) { minSize = 18; maxSize = 24 }
+    let minSize = 14, maxSize = 30
+    if (valueLength > 12) { minSize = 12; maxSize = 18 }
+    else if (valueLength > 9) { minSize = 14; maxSize = 20 }
+    else if (valueLength > 6) { minSize = 16; maxSize = 24 }
 
     const { ref: titleRef, fontSize: titleSize } = useAdaptiveFontSize(title, {
-      minSize: 11,
+      minSize: 9,
       maxSize: 14,
       baseFactor: 0.06
     })
@@ -54,56 +54,58 @@ const MetricCard = forwardRef<HTMLDivElement, MetricCardProps>(
       <div
         ref={ref}
         className={cn(
-          'rounded-2xl border-2 p-6 shadow-sm transition-all hover:shadow-md h-32 flex flex-col',
+          'rounded-2xl border-2 p-3 sm:p-4 md:p-5 lg:p-6 shadow-sm transition-all hover:shadow-md h-[90px] sm:h-[95px] md:h-[100px] lg:h-[92px] xl:h-[88px] 2xl:h-[110px] flex flex-col',
           variants[variant],
           className
         )}
         {...props}
       >
-        <div className="flex items-start justify-between flex-1">
-          <div className="flex-1 flex flex-col justify-between h-full min-w-0">
+        <div className="flex items-start justify-between gap-2 sm:gap-3">
+          <div className="flex-1 flex flex-col justify-start min-w-0">
             <div className="min-w-0">
               <p 
                 ref={titleRef as React.RefObject<HTMLParagraphElement>}
-                className={`font-medium break-words ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/80' : 'text-muted-foreground'}`}
+                className={`font-medium leading-tight truncate sm:break-words ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/80' : 'text-muted-foreground'}`}
                 style={{ fontSize: titleSize }}
+                title={title}
               >
                 {title}
               </p>
               <p 
                 ref={valueRef as React.RefObject<HTMLParagraphElement>}
-                className={`font-bold mt-2 break-all ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white' : 'text-foreground'}`}
+                className={`font-bold mt-1 leading-tight truncate sm:break-all ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white' : 'text-foreground'}`}
                 style={{ fontSize: valueSize }}
+                title={valueStr}
               >
                 {value}
               </p>
             </div>
-            <div className="mt-auto">
+            <div className="mt-1">
               {secondaryValue && (
-                <p className={`text-sm ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`}>
+                <p className={`text-xs sm:text-sm leading-tight ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`}>
                   {secondaryValue}
                 </p>
               )}
               {subtitle && (
-                <p className={`text-sm ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`}>
+                <p className={`text-xs sm:text-sm leading-tight ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`}>
                   {subtitle}
                 </p>
               )}
             </div>
           </div>
           {Icon && (
-            <div className="ml-4 flex-shrink-0">
-              <Icon className={`h-8 w-8 ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`} />
+            <div className="flex-shrink-0">
+              <Icon className={`h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7 ${variant === 'blue' || variant === 'dark' || variant === 'blue-light' ? 'text-white/70' : 'text-muted-foreground'}`} />
             </div>
           )}
         </div>
         
         {trend && (
           <div className="mt-2 flex items-center">
-            <svg className="w-4 h-4 text-green-600 mr-1" fill="currentColor" viewBox="0 0 20 20">
+            <svg className="w-3 h-3 sm:w-4 sm:h-4 text-green-600 mr-1" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M5.293 7.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L6.707 7.707a1 1 0 01-1.414 0z" clipRule="evenodd" />
             </svg>
-            <span className="text-sm font-medium text-green-600">
+            <span className="text-xs sm:text-sm font-medium text-green-600">
               {trend.value > 0 ? '+' : ''}{trend.value} {trend.label}
             </span>
           </div>
