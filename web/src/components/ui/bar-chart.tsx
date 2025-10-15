@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useRef, useState } from 'react'
 import { cn } from '@/lib'
 import { Bar } from 'react-chartjs-2'
 import {
@@ -38,6 +38,14 @@ export interface BarChartProps
 
 const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
   ({ className, title, data, maxValue, showLegend = true, colorScheme = 'blue-green', ...props }, ref) => {
+    const [tooltip, setTooltip] = useState<{ visible: boolean; x: number; y: number; content: string; color: string }>({
+      visible: false,
+      x: 0,
+      y: 0,
+      content: '',
+      color: '#000000'
+    })
+    const chartRef = useRef<any>(null)
     const { ref: titleRef, fontSize: titleSize } = useAdaptiveFontSize(title, {
       minSize: 11,
       maxSize: 14,
@@ -108,6 +116,10 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
     const options = {
       responsive: true,
       maintainAspectRatio: false,
+      interaction: {
+        intersect: false,
+        mode: 'index' as const
+      },
       plugins: {
         legend: {
           display: true,
@@ -120,6 +132,9 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
               size: parseFloat(legendFontSize)
             }
           }
+        },
+        tooltip: {
+          enabled: false
         }
       },
       scales: {
@@ -156,7 +171,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
       <div
         ref={ref}
         className={cn(
-          'rounded-2xl border-2 border-gray-200 bg-white p-3 sm:p-4 shadow-sm flex flex-col dark:border-gray-700 dark:bg-gray-800 min-h-[280px]',
+          'rounded-2xl border-2 border-gray-200 bg-white p-3 sm:p-4 shadow-sm flex flex-col dark:border-gray-700 dark:bg-gray-800 h-[280px] 2xl:h-[350px]',
           className
         )}
         {...props}
@@ -169,9 +184,63 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
           {title}
         </h3>
         
-        <div ref={legendRef as React.RefObject<HTMLDivElement>} className="flex-1 min-h-[200px]">
-          <Bar data={chartData} options={options} />
+        <div ref={legendRef as React.RefObject<HTMLDivElement>} className="flex-1 h-[200px] 2xl:h-[270px] overflow-visible">
+          <Bar 
+            ref={chartRef}
+            data={chartData} 
+            options={options}
+            onMouseMove={(e) => {
+              if (!chartRef.current) return;
+              
+              
+              // Detecta qual barra está sendo hoverada
+              const elements = chartRef.current.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);
+              
+              if (elements.length > 0) {
+                const element = elements[0];
+                const datasetIndex = element.datasetIndex;
+                const value = datasetIndex === 0 ? data.previousPeriod : data.selectedPeriod;
+                const label = datasetIndex === 0 ? 'Período Anterior' : 'Período Selecionado';
+                const color = datasetIndex === 0 ? currentColors.previous : currentColors.selected;
+                
+                setTooltip({
+                  visible: true,
+                  x: e.clientX,
+                  y: e.clientY - 50,
+                  content: `${label}: ${value}`,
+                  color: color
+                });
+              } else {
+                setTooltip({ visible: false, x: 0, y: 0, content: '', color: '#000000' });
+              }
+            }}
+            onMouseLeave={() => {
+              setTooltip({ visible: false, x: 0, y: 0, content: '', color: '#000000' });
+            }}
+          />
         </div>
+        
+        {/* TOOLTIP CUSTOMIZADO */}
+        {tooltip.visible && (
+          <div
+            style={{
+              position: 'fixed',
+              left: tooltip.x,
+              top: tooltip.y,
+              zIndex: 99999999,
+              backgroundColor: 'rgba(0, 0, 0, 0.9)',
+              color: 'white',
+              padding: '8px 12px',
+              borderRadius: '6px',
+              fontSize: '12px',
+              pointerEvents: 'none',
+              border: `2px solid ${tooltip.color}`,
+              boxShadow: `0 0 10px ${tooltip.color}40`
+            }}
+          >
+            {tooltip.content}
+          </div>
+        )}
       </div>
     )
   }
