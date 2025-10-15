@@ -193,7 +193,6 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
               if (!chartRef.current) return;
               
               
-              // Detecta qual barra está sendo hoverada
               const elements = chartRef.current.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);
               
               if (elements.length > 0) {

@@ -83,7 +83,6 @@ export function OverviewPage() {
   const { data: salesData, isLoading: salesLoading } = useSalesData(filters)
   const { data: chartsData } = useOverviewCharts(filters)
 
-  // Carregamento progressivo - não aguarda todos os endpoints
   const isMetricsLoading = metricsLoading
   const isNotesLoading = notesLoading
   const isSalesLoading = salesLoading
