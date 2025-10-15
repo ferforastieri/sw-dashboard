@@ -37,20 +37,15 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
     
     const formatDate = (dateString: string) => {
       try {
-        const date = new Date(dateString)
-        const day = date.getDate().toString().padStart(2, '0')
-        const month = (date.getMonth() + 1).toString().padStart(2, '0')
-        const year = date.getFullYear()
-        return `${day}/${month}/${year}`
+        const [year, month, day] = dateString.split('-').map(Number)
+        return `${day.toString().padStart(2, '0')}/${month.toString().padStart(2, '0')}/${year}`
       } catch {
         return dateString
       }
     }
     
     const sortedData = [...data].sort((a, b) => {
-      const dateA = new Date(a.date).getTime()
-      const dateB = new Date(b.date).getTime()
-      return dateA - dateB
+      return a.date.localeCompare(b.date)
     })
     
     const chartData = {
@@ -132,7 +127,7 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
         )}
         {...props}
       >
-        <h3 className="text-sm font-semibold text-sherwin-blue dark:text-sherwin-blue-light mb-2 flex-shrink-0 leading-tight">
+        <h3 className="flex-shrink-0 mb-2 text-sm font-semibold leading-tight text-sherwin-blue dark:text-sherwin-blue-light">
           {title}
         </h3>
         
