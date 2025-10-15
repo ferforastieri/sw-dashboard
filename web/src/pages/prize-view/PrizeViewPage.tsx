@@ -23,7 +23,7 @@ import {
   ChartBarIcon,
   CalculatorIcon
 } from '@heroicons/react/24/outline'
-import { formatCurrencyForCard } from '@/utils'
+import { formatCurrencyForCard, formatInteger } from '@/utils'
 
 export default function PrizeViewPage() {
   const { showToast } = useToast()
@@ -94,14 +94,14 @@ export default function PrizeViewPage() {
   const metricCards = metricsData ? [
     {
       title: 'Pintores com Resgate',
-      value: metricsData.paintersWithRedemption.value,
+      value: formatInteger(metricsData.paintersWithRedemption.value),
       blocked: metricsData.paintersWithRedemption.blocked,
       icon: GiftIcon,
       variant: 'pink' as const
     },
     {
       title: 'Qtde. Produtos Resgatados',
-      value: metricsData.productsRedeemed.value,
+      value: formatInteger(metricsData.productsRedeemed.value),
       blocked: metricsData.productsRedeemed.blocked,
       icon: ShoppingBagIcon,
       variant: 'pink' as const
@@ -173,7 +173,7 @@ export default function PrizeViewPage() {
         }}
       />
 
-      <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 lg:gap-6">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-5 lg:gap-6">
         <div className="xl:col-span-2">
           {isLoading ? (
             <SkeletonDailyBarChart title="R$ Resgatado x Mês" />
@@ -186,7 +186,7 @@ export default function PrizeViewPage() {
           )}
         </div>
 
-        <div className="xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-2">
+        <div className="grid grid-cols-1 gap-3 xl:col-span-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-2">
           {isLoading ? (
             <>
               <SkeletonBarChart title="Pintores c/ Resgate" />
