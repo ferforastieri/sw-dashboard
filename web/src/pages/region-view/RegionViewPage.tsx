@@ -113,7 +113,8 @@ export default function RegionViewPage() {
   }
 
 
-  const isLoading = metricsLoading || chartsLoading
+  const isMetricsLoading = metricsLoading
+  const isChartsLoading = chartsLoading
 
 
   const metricCards = metricsData ? [
@@ -215,7 +216,7 @@ export default function RegionViewPage() {
       />
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {isLoading ? (
+        {isMetricsLoading ? (
           <>
             <SkeletonMetricCard variant="blue" />
             <SkeletonMetricCard variant="blue" />
@@ -247,7 +248,7 @@ export default function RegionViewPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {isLoading ? (
+        {isChartsLoading ? (
           <>
             <SkeletonRegionalBarChart title="Pintores" />
             <SkeletonRegionalBarChart title="R$ Vendido" />

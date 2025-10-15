@@ -88,7 +88,8 @@ export default function PrizeViewPage() {
 
 
 
-  const isLoading = metricsLoading || chartsLoading
+  const isMetricsLoading = metricsLoading
+  const isChartsLoading = chartsLoading
 
 
   const metricCards = metricsData ? [
@@ -175,7 +176,7 @@ export default function PrizeViewPage() {
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-5 lg:gap-6">
         <div className="xl:col-span-2">
-          {isLoading ? (
+          {isChartsLoading ? (
             <SkeletonDailyBarChart title="R$ Resgatado x Mês" />
           ) : (
             <DailyBarChart
@@ -187,7 +188,7 @@ export default function PrizeViewPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 xl:col-span-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-2">
-          {isLoading ? (
+          {isChartsLoading ? (
             <>
               <SkeletonBarChart title="Pintores c/ Resgate" />
               <SkeletonBarChart title="Qtde. Resgatado" />
@@ -208,7 +209,7 @@ export default function PrizeViewPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4">
-        {isLoading ? (
+        {isMetricsLoading ? (
           <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded-2xl animate-pulse" />
         ) : (
           <MetricCardsGroup

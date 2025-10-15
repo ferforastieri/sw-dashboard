@@ -116,7 +116,8 @@ export default function StoreViewPage() {
 
 
 
-  const isLoading = metricsLoading || chartsLoading
+  const isMetricsLoading = metricsLoading
+  const isChartsLoading = chartsLoading
 
 
 
@@ -187,7 +188,7 @@ export default function StoreViewPage() {
       
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-4 lg:gap-6">
         <div className="xl:col-span-2 grid grid-cols-2 gap-3 lg:gap-4 items-stretch">
-          {isLoading ? (
+          {isMetricsLoading ? (
             <>
               <SkeletonMetricCard variant="blue" />
               <SkeletonMetricCard variant="blue" />
@@ -216,7 +217,7 @@ export default function StoreViewPage() {
         </div>
         
         <div className="xl:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
-          {isLoading ? (
+          {isChartsLoading ? (
             <>
               <SkeletonBarChart title="Pintores" />
               <SkeletonBarChart title="R$ Vendido" />

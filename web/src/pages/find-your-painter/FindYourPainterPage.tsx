@@ -82,7 +82,8 @@ export function FindYourPainterPage() {
     navigate(`/detalhes/painter/${cardType}${queryString ? `?${queryString}` : ''}`)
   }
 
-  const isLoading = metricsLoading || chartsLoading
+  const isMetricsLoading = metricsLoading
+  const isChartsLoading = chartsLoading
 
   const dailyBarChartData = chartsData?.dailyChart || []
   const regionData = chartsData?.regionData || []
@@ -118,7 +119,7 @@ export function FindYourPainterPage() {
 
       <div className="space-y-6">
         <StatsGrid columns={4}>
-          {isLoading ? (
+          {isMetricsLoading ? (
             <>
               <SkeletonMetricCard variant="blue-light" />
               <SkeletonMetricCard variant="blue-light" />
@@ -184,7 +185,7 @@ export function FindYourPainterPage() {
         </StatsGrid>
 
         <StatsGrid columns={4}>
-          {isLoading ? (
+          {isMetricsLoading ? (
             <>
               <SkeletonMetricCard variant="dark" />
               <SkeletonMetricCard variant="dark" />
@@ -250,7 +251,7 @@ export function FindYourPainterPage() {
         </StatsGrid>
 
         <div className="space-y-4">
-          {isLoading ? (
+          {isChartsLoading ? (
             <SkeletonDailyBarChart title="Pintores cadastrados por dia" />
           ) : (
             <DailyBarChart
@@ -263,7 +264,7 @@ export function FindYourPainterPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {isLoading ? (
+          {isChartsLoading ? (
             <>
               <SkeletonPaginatedTable columns={3} rows={6} />
               <SkeletonPaginatedTable columns={3} rows={6} />

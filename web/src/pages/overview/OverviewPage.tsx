@@ -84,7 +84,11 @@ export function OverviewPage() {
   const { data: salesData, isLoading: salesLoading } = useSalesData(filters)
   const { data: chartsData, isLoading: chartsLoading } = useOverviewCharts(filters)
 
-  const isLoading = metricsLoading || notesLoading || salesLoading || chartsLoading
+  // Carregamento progressivo - não aguarda todos os endpoints
+  const isMetricsLoading = metricsLoading
+  const isNotesLoading = notesLoading
+  const isSalesLoading = salesLoading
+  const isChartsLoading = chartsLoading
 
   return (
     <div className="space-y-6">
@@ -115,7 +119,7 @@ export function OverviewPage() {
 
       <div className="space-y-6">
         <StatsGrid columns={4}>
-          {isLoading ? (
+          {isMetricsLoading ? (
             <>
               <SkeletonMetricCard variant="blue-light" />
               <SkeletonMetricCard variant="blue-light" />
@@ -181,7 +185,7 @@ export function OverviewPage() {
         </StatsGrid>
 
         <StatsGrid columns={4}>
-          {isLoading ? (
+          {isMetricsLoading ? (
             <>
               <SkeletonMetricCard variant="dark" />
               <SkeletonMetricCard variant="dark" />
@@ -247,7 +251,7 @@ export function OverviewPage() {
         </StatsGrid>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {isLoading ? (
+          {isNotesLoading || isSalesLoading ? (
             <>
               <SkeletonSummaryTable title="Notas Enviadas x Vendas" variant="blue" />
               <SkeletonSummaryTable title="Produtos Resgatados" variant="pink" />

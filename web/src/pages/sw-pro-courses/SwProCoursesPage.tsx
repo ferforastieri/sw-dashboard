@@ -81,7 +81,8 @@ export function SwProCoursesPage() {
   }
 
 
-  const isLoading = metricsLoading || chartsLoading
+  const isMetricsLoading = metricsLoading
+  const isChartsLoading = chartsLoading
 
 
   const dailyBarChartData = chartsData?.dailyChart || []
@@ -117,7 +118,7 @@ export function SwProCoursesPage() {
 
       <div className="space-y-6">
         <StatsGrid columns={4}>
-          {isLoading ? (
+          {isMetricsLoading ? (
             <>
               <SkeletonMetricCard variant="blue-light" />
               <SkeletonMetricCard variant="blue-light" />
@@ -183,7 +184,7 @@ export function SwProCoursesPage() {
         </StatsGrid>
 
         <StatsGrid columns={4}>
-          {isLoading ? (
+          {isMetricsLoading ? (
             <>
               <SkeletonMetricCard variant="dark" />
               <SkeletonMetricCard variant="dark" />
@@ -249,7 +250,7 @@ export function SwProCoursesPage() {
         </StatsGrid>
 
         <div className="space-y-4">
-          {isLoading ? (
+          {isChartsLoading ? (
             <SkeletonDailyBarChart title="Aulas assistidas por dia" />
           ) : (
             <DailyBarChart
@@ -262,7 +263,7 @@ export function SwProCoursesPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {isLoading ? (
+          {isChartsLoading ? (
             <>
               <SkeletonPaginatedTable columns={3} rows={6} />
               <SkeletonPaginatedTable columns={3} rows={6} />
