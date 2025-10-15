@@ -4,7 +4,6 @@ import {
   MetricCard, 
   StatsGrid, 
   BarChart,
-  DonutChart,
   MetricCardsGroup
 } from '@/components/ui'
 import { 
@@ -82,13 +81,12 @@ export function OverviewPage() {
   const { data: metricsData, isLoading: metricsLoading } = useOverviewMetrics(filters)
   const { data: notesData, isLoading: notesLoading } = useNotesData(filters)
   const { data: salesData, isLoading: salesLoading } = useSalesData(filters)
-  const { data: chartsData, isLoading: chartsLoading } = useOverviewCharts(filters)
+  const { data: chartsData } = useOverviewCharts(filters)
 
   // Carregamento progressivo - não aguarda todos os endpoints
   const isMetricsLoading = metricsLoading
   const isNotesLoading = notesLoading
   const isSalesLoading = salesLoading
-  const isChartsLoading = chartsLoading
 
   return (
     <div className="space-y-6">
@@ -154,10 +152,7 @@ export function OverviewPage() {
                   variant="blue-light"
                 />
               </div>
-              <div
-                onClick={() => handleCardClick('pontos-entregues')}
-                className="transition-transform duration-200 cursor-pointer hover:scale-105"
-              >
+              <div>
                 <MetricCard
                   title={metricsData?.points.delivered.title || "Pontos Entregues"}
                   value={formatPointsForCard(metricsData?.points.delivered.value) || "0 pts"}
@@ -167,10 +162,7 @@ export function OverviewPage() {
                   variant="blue"
                 />
               </div>
-              <div
-                onClick={() => handleCardClick('pontos-utilizados')}
-                className="transition-transform duration-200 cursor-pointer hover:scale-105"
-              >
+              <div>
                 <MetricCard
                   title={metricsData?.points.used.title || "Pontos utilizados"}
                   value={formatPointsForCard(metricsData?.points.used.value) || "0 pts"}
@@ -225,7 +217,7 @@ export function OverviewPage() {
                 className="transition-transform duration-200 cursor-pointer hover:scale-105"
               >
                 <MetricCard
-                  title={metricsData?.activities.findYourPainter.title || "No Ache Seu Pintor"}
+                  title={metricsData?.activities.findYourPainter.title || "Inscrições no Ache Seu Pintor"}
                   value={metricsData?.activities.findYourPainter.value || "0"}
                   trend={metricsData?.activities.findYourPainter.trend}
                   blocked={metricsData?.activities.findYourPainter.blocked}

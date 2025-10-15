@@ -128,7 +128,8 @@ export default function StoreViewPage() {
       trend: metricsData.registeredPainters.trend,
       blocked: metricsData.registeredPainters.blocked,
       icon: PlusIcon,
-      variant: 'blue' as const
+      variant: 'blue' as const,
+      clickable: true
     },
     {
       title: 'Pintores Ativos',
@@ -136,7 +137,8 @@ export default function StoreViewPage() {
       subtitle: metricsData.activePainters.subtitle,
       blocked: metricsData.activePainters.blocked,
       icon: ChatBubbleLeftRightIcon,
-      variant: 'blue' as const
+      variant: 'blue' as const,
+      clickable: true
     },
     {
       title: 'Pontos Entregues',
@@ -144,7 +146,8 @@ export default function StoreViewPage() {
       trend: metricsData.pointsDelivered.trend,
       blocked: metricsData.pointsDelivered.blocked,
       icon: CogIcon,
-      variant: 'blue' as const
+      variant: 'blue' as const,
+      clickable: false
     },
     {
       title: 'Pontos utilizados',
@@ -152,7 +155,8 @@ export default function StoreViewPage() {
       trend: metricsData.pointsUsed.trend,
       blocked: metricsData.pointsUsed.blocked,
       icon: TrophyIcon,
-      variant: 'blue' as const
+      variant: 'blue' as const,
+      clickable: false
     }
   ] : []
 
@@ -199,8 +203,8 @@ export default function StoreViewPage() {
             metricCards.map((card, index) => (
               <div
                 key={index}
-                onClick={() => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-'))}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
+                onClick={card.clickable ? () => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-')) : undefined}
+                className={card.clickable ? "cursor-pointer hover:scale-105 transition-transform duration-200" : ""}
               >
                 <StoreMetricCard
                   title={card.title}

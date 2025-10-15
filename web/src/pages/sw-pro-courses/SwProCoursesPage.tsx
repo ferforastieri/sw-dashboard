@@ -158,7 +158,7 @@ export function SwProCoursesPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Concluíram todos os cursos"
+                  title="Concluíram Todos os Cursos"
                   value={metricsData?.paintersCompletedAllCourses.value || '0'}
                   trend={metricsData?.paintersCompletedAllCourses.trend}
                   blocked={metricsData?.paintersCompletedAllCourses.blocked}
@@ -193,10 +193,7 @@ export function SwProCoursesPage() {
             </>
           ) : (
             <>
-              <div
-                onClick={() => handleCardClick('no-ache-seu-pintor')}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
-              >
+              <div>
                 <MetricCard
                   title="Aulas Assistidas"
                   value={metricsData?.classesWatched.value || '0'}
@@ -206,10 +203,7 @@ export function SwProCoursesPage() {
                   variant="dark"
                 />
               </div>
-              <div
-                onClick={() => handleCardClick('pintores-com-resgate')}
-                className="cursor-pointer hover:scale-105 transition-transform duration-200"
-              >
+              <div>
                 <MetricCard
                   title="Certificados Emitidos"
                   value={metricsData?.certificatesIssued.value || '0'}

@@ -212,7 +212,7 @@ export function FindYourPainterPage() {
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
-                  title="Com fotos de trabalhos"
+                  title="Com Fotos de Trabalhos"
                   value={metricsData?.withWorkPhotos.value || '0'}
                   trend={metricsData?.withWorkPhotos.trend}
                   blocked={metricsData?.withWorkPhotos.blocked}

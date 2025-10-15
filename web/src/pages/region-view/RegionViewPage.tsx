@@ -124,7 +124,8 @@ export default function RegionViewPage() {
       trend: metricsData.registeredPainters.trend,
       blocked: metricsData.registeredPainters.blocked,
       icon: PlusIcon,
-      variant: 'blue' as const
+      variant: 'blue' as const,
+      clickable: true
     },
     {
       title: 'Pintores Ativos',
@@ -132,7 +133,8 @@ export default function RegionViewPage() {
       subtitle: metricsData.activePainters.subtitle,
       blocked: metricsData.activePainters.blocked,
       icon: ChatBubbleLeftRightIcon,
-      variant: 'blue' as const
+      variant: 'blue' as const,
+      clickable: true
     },
     {
       title: 'Pontos Entregues',
@@ -140,7 +142,8 @@ export default function RegionViewPage() {
       trend: metricsData.pointsDelivered.trend,
       blocked: metricsData.pointsDelivered.blocked,
       icon: CogIcon,
-      variant: 'blue' as const
+      variant: 'blue' as const,
+      clickable: false
     },
     {
       title: 'Pontos utilizados',
@@ -148,7 +151,8 @@ export default function RegionViewPage() {
       trend: metricsData.pointsUsed.trend,
       blocked: metricsData.pointsUsed.blocked,
       icon: TrophyIcon,
-      variant: 'blue' as const
+      variant: 'blue' as const,
+      clickable: false
     },
     {
       title: 'Enviaram Notas',
@@ -156,7 +160,8 @@ export default function RegionViewPage() {
       trend: metricsData.sentNotes.trend,
       blocked: metricsData.sentNotes.blocked,
       icon: PlusIcon,
-      variant: 'dark' as const
+      variant: 'dark' as const,
+      clickable: true
     },
     {
       title: 'Completaram Curso',
@@ -164,15 +169,17 @@ export default function RegionViewPage() {
       trend: metricsData.completedCourses.trend,
       blocked: metricsData.completedCourses.blocked,
       icon: AcademicCapIcon,
-      variant: 'dark' as const
+      variant: 'dark' as const,
+      clickable: true
     },
     {
-      title: 'No Ache Seu Pintor',
+      title: 'Inscrições no Ache Seu Pintor',
       value: metricsData.inFindYourPainter.value,
       trend: metricsData.inFindYourPainter.trend,
       blocked: metricsData.inFindYourPainter.blocked,
       icon: CogIcon,
-      variant: 'dark' as const
+      variant: 'dark' as const,
+      clickable: true
     },
     {
       title: 'Enviaram Vouchers',
@@ -180,7 +187,8 @@ export default function RegionViewPage() {
       trend: metricsData.sentVouchers.trend,
       blocked: metricsData.sentVouchers.blocked,
       icon: TrophyIcon,
-      variant: 'dark' as const
+      variant: 'dark' as const,
+      clickable: true
     }
   ] : []
 
@@ -231,8 +239,8 @@ export default function RegionViewPage() {
           metricCards.map((card, index) => (
             <div
               key={index}
-              onClick={() => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-'))}
-              className="cursor-pointer hover:scale-105 transition-transform duration-200"
+              onClick={card.clickable ? () => handleCardClick(card.title.toLowerCase().replace(/\s+/g, '-')) : undefined}
+              className={card.clickable ? "cursor-pointer hover:scale-105 transition-transform duration-200" : ""}
             >
               <MetricCard
                 title={card.title}
