@@ -116,6 +116,14 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
     const options = {
       responsive: true,
       maintainAspectRatio: false,
+      layout: {
+        padding: {
+          left: 0,
+          right: 0,
+          top: 0,
+          bottom: 0
+        }
+      },
       interaction: {
         intersect: false,
         mode: 'index' as const
@@ -138,9 +146,22 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
         }
       },
       scales: {
+        x: {
+          display: false,
+          grid: {
+            display: false
+          },
+          ticks: {
+            display: false
+          }
+        },
         y: {
           beginAtZero: true,
           max: finalMaxValue,
+          grid: {
+            display: true,
+            color: 'rgba(0, 0, 0, 0.1)'
+          },
           ticks: {
             callback: function(value: string | number) {
               const numValue = typeof value === 'string' ? parseFloat(value) : value
