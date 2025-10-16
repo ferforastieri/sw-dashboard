@@ -47,10 +47,20 @@ export function SwProCoursesPage() {
     activityLast90Days: false,
     blocked: false,
     idRevenda: user?.idRevenda,
+    sortBy: undefined as 'painters' | 'name' | undefined,
+    sortOrder: undefined as 'asc' | 'desc' | undefined,
   } as any)
 
   const handleFiltersChange = (newFilters: typeof filters) => {
     setFilters(newFilters)
+  }
+
+  const handleSort = (sortBy: 'painters' | 'name', sortOrder: 'asc' | 'desc') => {
+    setFilters((prev: typeof filters) => ({
+      ...prev,
+      sortBy,
+      sortOrder
+    }))
   }
 
   const { data: metricsData, isLoading: metricsLoading } = useCourseMetrics(filters)
@@ -269,12 +279,24 @@ export function SwProCoursesPage() {
                 data={topAulasData}
                 maxValue={4500}
                 className="min-h-64 max-h-96 overflow-y-auto"
+                onSort={handleSort}
+                isLoading={isChartsLoading}
+                currentSort={filters.sortBy && filters.sortOrder ? {
+                  sortBy: filters.sortBy,
+                  sortOrder: filters.sortOrder
+                } : undefined}
               />
               <ProgressTable
                 title="Top Cursos"
                 data={topCursosData}
                 maxValue={3400}
                 className="min-h-64 max-h-96 overflow-y-auto"
+                onSort={handleSort}
+                isLoading={isChartsLoading}
+                currentSort={filters.sortBy && filters.sortOrder ? {
+                  sortBy: filters.sortBy,
+                  sortOrder: filters.sortOrder
+                } : undefined}
               />
             </>
           )}

@@ -1,5 +1,6 @@
 import { forwardRef } from 'react'
 import { cn } from '@/lib'
+import { ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/24/outline'
 
 export interface ProgressTableData {
   id: number
@@ -9,16 +10,22 @@ export interface ProgressTableData {
   color: 'blue' | 'green' | 'purple' | 'orange' | 'red' | 'yellow'
 }
 
+
 export interface ProgressTableProps
   extends React.HTMLAttributes<HTMLDivElement> {
   title: string
   data: ProgressTableData[]
   maxValue?: number
+  onSort?: (sortBy: 'painters' | 'name', sortOrder: 'asc' | 'desc') => void
+  isLoading?: boolean
+  currentSort?: {
+    sortBy: 'painters' | 'name'
+    sortOrder: 'asc' | 'desc'
+  }
 }
 
 const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
-  ({ className, title, data, maxValue, ...props }, ref) => {
-
+  ({ className, title, data, maxValue, onSort, isLoading, currentSort, ...props }, ref) => {
 
     const getColorClasses = (color: string) => {
       const colors = {
@@ -32,6 +39,32 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
       return colors[color as keyof typeof colors] || colors.blue
     }
 
+    const handleSort = () => {
+      if (!onSort) return
+
+      let newSortOrder: 'asc' | 'desc'
+      
+      if (currentSort?.sortBy === 'painters') {
+        if (currentSort.sortOrder === 'desc') {
+          newSortOrder = 'asc'
+        } else {
+          newSortOrder = 'desc'
+        }
+      } else {
+        newSortOrder = 'desc'
+      }
+
+      onSort('painters', newSortOrder)
+    }
+
+    const getSortIcon = () => {
+      if (currentSort?.sortBy === 'painters') {
+        return currentSort.sortOrder === 'desc' 
+          ? <ChevronDownIcon className="w-3 h-3" />
+          : <ChevronUpIcon className="w-3 h-3" />
+      }
+      return null
+    }
 
     return (
       <div
@@ -49,7 +82,19 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
         <div className="flex items-center mb-3 pb-2 border-b border-gray-200 dark:border-gray-600">
           <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 w-6">#</div>
           <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 flex-1">Nome</div>
-          <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 text-center w-20">Pintores</div>
+          <button
+            onClick={handleSort}
+            disabled={isLoading}
+            className={cn(
+              "text-xs font-semibold text-gray-600 dark:text-gray-400 text-center w-20 flex items-center justify-center gap-1 transition-colors",
+              onSort && "hover:text-sherwin-blue dark:hover:text-sherwin-blue-light cursor-pointer",
+              !onSort && "cursor-default",
+              isLoading && "opacity-50 cursor-not-allowed"
+            )}
+          >
+            Pintores
+            {getSortIcon()}
+          </button>
         </div>
         
         <div className="space-y-3">
@@ -84,4 +129,3 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
 ProgressTable.displayName = 'ProgressTable'
 
 export { ProgressTable }
-

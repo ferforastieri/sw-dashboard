@@ -18,6 +18,8 @@ export interface CourseFilters {
   activityLast90Days?: boolean
   blocked?: boolean
   idRevenda?: number
+  sortBy?: 'painters' | 'name'
+  sortOrder?: 'asc' | 'desc'
 }
 
 export interface CourseMetricCard {
