@@ -22,10 +22,17 @@ export interface ProgressTableProps
     sortBy: 'painters' | 'name'
     sortOrder: 'asc' | 'desc'
   }
+  columnHeaders?: {
+    number: string
+    name: string
+    percentage: string
+    value: string
+  }
 }
 
 const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
-  ({ className, title, data, maxValue, onSort, isLoading, currentSort, ...props }, ref) => {
+  ({ className, title, data, maxValue, onSort, isLoading, currentSort, columnHeaders, ...props }, ref) => {
+    const totalValue = data.reduce((sum, item) => sum + item.value, 0)
 
     const getColorClasses = (color: string) => {
       const colors = {
@@ -35,6 +42,18 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
         orange: 'bg-orange-600 text-white',
         red: 'bg-red-500 text-white',
         yellow: 'bg-yellow-500 text-white',
+      }
+      return colors[color as keyof typeof colors] || colors.blue
+    }
+
+    const getProgressBarColor = (color: string) => {
+      const colors = {
+        blue: 'bg-sherwin-blue',
+        green: 'bg-green-500',
+        purple: 'bg-purple-500',
+        orange: 'bg-orange-600',
+        red: 'bg-red-500',
+        yellow: 'bg-yellow-500',
       }
       return colors[color as keyof typeof colors] || colors.blue
     }
@@ -80,33 +99,50 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
         </h3>
         
         <div className="flex items-center mb-3 pb-2 border-b border-gray-200 dark:border-gray-600">
-          <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 w-6">#</div>
-          <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 flex-1">Nome</div>
+          <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 text-left w-6">{columnHeaders?.number || '#'}</div>
+          <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 text-left flex-1 ml-2">{columnHeaders?.name || 'Nome'}</div>
+          <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 text-left w-52">{columnHeaders?.percentage || '% Pintores'}</div>
           <button
             onClick={handleSort}
             disabled={isLoading}
             className={cn(
-              "text-xs font-semibold text-gray-600 dark:text-gray-400 text-center w-20 flex items-center justify-center gap-1 transition-colors",
+              "text-xs font-semibold text-gray-600 dark:text-gray-400 text-center flex items-center justify-center gap-1 transition-colors w-20",
               onSort && "hover:text-sherwin-blue dark:hover:text-sherwin-blue-light cursor-pointer",
               !onSort && "cursor-default",
               isLoading && "opacity-50 cursor-not-allowed"
             )}
           >
-            Pintores
+            {columnHeaders?.value || 'Pintores'}
             {getSortIcon()}
           </button>
         </div>
         
         <div className="space-y-3">
           {data.map((item, index) => {
+            const percentage = totalValue > 0 ? (item.value / totalValue) * 100 : 0
             return (
               <div key={item.id} className="flex items-center">
-                <div className="text-xs font-medium text-gray-600 dark:text-gray-300 w-6">
+                <div className="text-xs font-medium text-gray-600 dark:text-gray-300 text-left w-6">
                   {index + 1}
                 </div>
                 
-                <div className="text-xs font-medium text-gray-900 dark:text-gray-100 truncate flex-1" title={item.name}>
+                <div className="text-xs font-medium text-gray-900 dark:text-gray-100 truncate min-w-0 flex-1 ml-2" title={item.name}>
                   {item.name}
+                </div>
+                
+                <div className="flex items-center space-x-1 w-52">
+                  <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-4 min-w-0">
+                    <div
+                      className={cn(
+                        'h-4 rounded-full transition-all duration-500',
+                        getProgressBarColor(item.color)
+                      )}
+                      style={{ width: `${percentage}%` }}
+                    />
+                  </div>
+                  <span className="text-xs text-gray-600 dark:text-gray-400 w-8 text-left flex-shrink-0">
+                    {percentage.toFixed(0)}%
+                  </span>
                 </div>
                 
                 <div className="flex justify-center w-20">

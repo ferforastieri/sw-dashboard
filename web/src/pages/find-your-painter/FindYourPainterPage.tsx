@@ -277,18 +277,36 @@ export function FindYourPainterPage() {
                 data={regionData}
                 maxValue={1800}
                 className="min-h-64 max-h-96 overflow-y-auto"
+                columnHeaders={{
+                  number: '#',
+                  name: 'Região',
+                  percentage: '% Pintores',
+                  value: 'Pintores'
+                }}
               />
               <ProgressTable
                 title="UF x Pintores"
                 data={stateData}
                 maxValue={1800}
                 className="min-h-64 max-h-96 overflow-y-auto"
+                columnHeaders={{
+                  number: '#',
+                  name: 'UF',
+                  percentage: '% Pintores',
+                  value: 'Pintores'
+                }}
               />
               <ProgressTable
                 title="Cidade x Pintores"
                 data={cityData}
                 maxValue={1800}
                 className="min-h-64 max-h-96 overflow-y-auto"
+                columnHeaders={{
+                  number: '#',
+                  name: 'Cidade',
+                  percentage: '% Pintores',
+                  value: 'Pintores'
+                }}
               />
             </>
           )}

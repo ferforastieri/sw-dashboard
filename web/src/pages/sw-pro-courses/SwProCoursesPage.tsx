@@ -285,6 +285,12 @@ export function SwProCoursesPage() {
                   sortBy: filters.sortBy,
                   sortOrder: filters.sortOrder
                 } : undefined}
+                columnHeaders={{
+                  number: '#',
+                  name: 'Aula',
+                  percentage: '% Pintores',
+                  value: 'Pintores'
+                }}
               />
               <ProgressTable
                 title="Top Cursos"
@@ -297,6 +303,12 @@ export function SwProCoursesPage() {
                   sortBy: filters.sortBy,
                   sortOrder: filters.sortOrder
                 } : undefined}
+                columnHeaders={{
+                  number: '#',
+                  name: 'Curso',
+                  percentage: '% Pintores',
+                  value: 'Pintores'
+                }}
               />
             </>
           )}
