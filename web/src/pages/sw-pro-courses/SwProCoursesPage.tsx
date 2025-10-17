@@ -266,7 +266,7 @@ export function SwProCoursesPage() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="space-y-6">
           {isChartsLoading ? (
             <>
               <SkeletonPaginatedTable columns={3} rows={6} />
