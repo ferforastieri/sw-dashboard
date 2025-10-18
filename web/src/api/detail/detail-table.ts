@@ -14,6 +14,66 @@ export interface DetailTableData {
   pageSize: number
 }
 
+const routeMap: Record<string, Record<string, { fetch: string; download: string }>> = {
+  overview: {
+    'pintores': { fetch: '/overview/details/registered-painters', download: '/overview/details/registered-painters/download' },
+    'pintores-ativos': { fetch: '/overview/details/active-painters', download: '/overview/details/active-painters/download' },
+    'notas': { fetch: '/overview/details/sent-notes', download: '/overview/details/sent-notes/download' },
+    'cursos': { fetch: '/overview/details/completed-courses', download: '/overview/details/completed-courses/download' },
+    'ache-seu-pintor': { fetch: '/overview/details/find-your-painter', download: '/overview/details/find-your-painter/download' },
+  },
+  painter: {
+    'pintores-inscritos': { fetch: '/painter/details/registered', download: '/painter/details/registered/download' },
+    'pintores-com-nota': { fetch: '/painter/details/with-note', download: '/painter/details/with-note/download' },
+    'pintores-com-contato': { fetch: '/painter/details/with-contact', download: '/painter/details/with-contact/download' },
+    'clusterizados': { fetch: '/painter/details/clustered', download: '/painter/details/clustered/download' },
+    'com-foto-perfil': { fetch: '/painter/details/with-profile-photo', download: '/painter/details/with-profile-photo/download' },
+    'com-fotos-trabalhos': { fetch: '/painter/details/with-work-photos', download: '/painter/details/with-work-photos/download' },
+    'com-todos-cursos': { fetch: '/painter/details/with-all-courses', download: '/painter/details/with-all-courses/download' },
+    'pintores-com-resgate': { fetch: '/painter/details/with-redemption', download: '/painter/details/with-redemption/download' },
+  },
+  courses: {
+    'pintores-inscritos': { fetch: '/courses/details/registered', download: '/courses/details/registered/download' },
+    'pintores-com-nota': { fetch: '/courses/details/with-note', download: '/courses/details/with-note/download' },
+    'concluiram-todos-os-cursos': { fetch: '/courses/details/completed-all', download: '/courses/details/completed-all/download' },
+    'pintores-sem-certificado': { fetch: '/courses/details/without-certificate', download: '/courses/details/without-certificate/download' },
+    'no-ache-seu-pintor': { fetch: '/courses/details/in-find-your-painter', download: '/courses/details/in-find-your-painter/download' },
+    'pintores-com-resgate': { fetch: '/courses/details/with-redemption', download: '/courses/details/with-redemption/download' },
+  },
+  region: {
+    'pintores-cadastrados': { fetch: '/region/details/registered', download: '/region/details/registered/download' },
+    'pintores-ativos': { fetch: '/region/details/active', download: '/region/details/active/download' },
+    'enviaram-notas': { fetch: '/region/details/sent-notes', download: '/region/details/sent-notes/download' },
+    'completaram-curso': { fetch: '/region/details/completed-courses', download: '/region/details/completed-courses/download' },
+    'inscricoes-no-ache-seu-pintor': { fetch: '/region/details/find-your-painter', download: '/region/details/find-your-painter/download' },
+    'enviaram-vouchers': { fetch: '/region/details/sent-vouchers', download: '/region/details/sent-vouchers/download' },
+  },
+  store: {
+    'pintores-ativos': { fetch: '/store/details/active', download: '/store/details/active/download' },
+    'enviaram-notas': { fetch: '/store/details/sent-notes', download: '/store/details/sent-notes/download' },
+    'completaram-curso': { fetch: '/store/details/completed-courses', download: '/store/details/completed-courses/download' },
+    'inscricoes-no-ache-seu-pintor': { fetch: '/store/details/find-your-painter', download: '/store/details/find-your-painter/download' },
+    'enviaram-vouchers': { fetch: '/store/details/sent-vouchers', download: '/store/details/sent-vouchers/download' },
+  },
+}
+
+function normalizeId(rawId: string) {
+  return rawId
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, '-')
+}
+
+function resolveDetailEndpoints(origin: string, id: string) {
+  const safeId = normalizeId(id)
+  const entry = routeMap[origin]?.[safeId]
+  return {
+    fetch: entry?.fetch ?? '/partner/details',
+    download: entry?.download ?? '/partner/details/download',
+  }
+}
+
 interface GetDetailTableParams {
   origin: string
   id: string
@@ -66,32 +126,32 @@ export async function fetchDetailTableData(
     blocked,
     idRevenda 
   } = params
-  
-  const response = await api.get(`/partner/details`, {
-    params: { 
-      origin, 
-      id, 
-      page, 
-      pageSize, 
-      search, 
-      region,
-      state,
-      city,
-      coordinator,
-      storeType,
-      store,
-      cluster,
-      startDate,
-      endDate,
-      paintersWithCourse,
-      inFindYourPainter,
-      sentNote,
-      redeemed,
-      activityLast90Days,
-      blocked,
-      idRevenda 
-    }
-  })
+
+  const { fetch } = resolveDetailEndpoints(origin, id)
+
+  const baseParams = {
+    page,
+    pageSize,
+    search,
+    region,
+    state,
+    city,
+    coordinator,
+    storeType,
+    store,
+    cluster,
+    startDate,
+    endDate,
+    paintersWithCourse,
+    inFindYourPainter,
+    sentNote,
+    redeemed,
+    activityLast90Days,
+    blocked,
+    idRevenda
+  }
+
+  const response = await api.get(fetch, { params: baseParams })
   return response.data
 }
 
@@ -155,31 +215,30 @@ export async function downloadDetailData(
     blocked,
     idRevenda 
   } = params
-  
-  const response = await api.get(`/partner/details/download`, {
-    params: { 
-      origin, 
-      id, 
-      search, 
-      region,
-      state,
-      city,
-      coordinator,
-      storeType,
-      store,
-      cluster,
-      startDate,
-      endDate,
-      paintersWithCourse,
-      inFindYourPainter,
-      sentNote,
-      redeemed,
-      activityLast90Days,
-      blocked,
-      idRevenda 
-    },
-    responseType: 'blob'
-  })
+
+  const { download } = resolveDetailEndpoints(origin, id)
+
+  const baseParams = { 
+    search, 
+    region,
+    state,
+    city,
+    coordinator,
+    storeType,
+    store,
+    cluster,
+    startDate,
+    endDate,
+    paintersWithCourse,
+    inFindYourPainter,
+    sentNote,
+    redeemed,
+    activityLast90Days,
+    blocked,
+    idRevenda 
+  }
+
+  const response = await api.get(download, { params: baseParams, responseType: 'blob' })
   return response.data
 }
 

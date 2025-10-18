@@ -1,5 +1,6 @@
 import { forwardRef, useRef, useState } from 'react'
 import { cn } from '@/lib'
+import { formatCurrencyForChart, formatCurrencyForTooltip } from '@/utils'
 import { Bar } from 'react-chartjs-2'
 import {
   Chart as ChartJS,
@@ -74,6 +75,8 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
 
     const previousValue = parseFloat(data.previousPeriod.toString()) || 0
     const selectedValue = parseFloat(data.selectedPeriod.toString()) || 0
+
+    const isCurrency = title.includes('R$')
     
 
     if (previousValue > 1000000000 || selectedValue > 1000000000) {
@@ -165,21 +168,11 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
           ticks: {
             callback: function(value: string | number) {
               const numValue = typeof value === 'string' ? parseFloat(value) : value
-              
-
-              if (isNaN(numValue) || !isFinite(numValue)) {
-                return '0'
-              }
-              
-              if (numValue >= 1000000000) {
-                return `${(numValue / 1000000000).toFixed(1)}B`
-              }
-              if (numValue >= 1000000) {
-                return `${(numValue / 1000000).toFixed(1)}M`
-              }
-              if (numValue >= 1000) {
-                return `${(numValue / 1000).toFixed(0)}k`
-              }
+              if (isNaN(numValue) || !isFinite(numValue)) return '0'
+              if (isCurrency) return formatCurrencyForChart(numValue)
+              if (numValue >= 1000000000) return `${(numValue / 1000000000).toFixed(1)}B`
+              if (numValue >= 1000000) return `${(numValue / 1000000).toFixed(1)}M`
+              if (numValue >= 1000) return `${(numValue / 1000).toFixed(0)}k`
               return numValue.toFixed(0)
             },
             maxTicksLimit: 6
@@ -199,7 +192,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
       >
         <h3 
           ref={titleRef as React.RefObject<HTMLHeadingElement>}
-          className="font-semibold text-sherwin-blue dark:text-sherwin-blue-light mb-2 sm:mb-3 flex-shrink-0 leading-tight break-words"
+          className="flex-shrink-0 mb-2 font-semibold leading-tight break-words text-sherwin-blue dark:text-sherwin-blue-light sm:mb-3"
           style={{ fontSize: titleSize }}
         >
           {title}
@@ -219,7 +212,8 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
               if (elements.length > 0) {
                 const element = elements[0];
                 const datasetIndex = element.datasetIndex;
-                const value = datasetIndex === 0 ? data.previousPeriod : data.selectedPeriod;
+                const rawValue = datasetIndex === 0 ? data.previousPeriod : data.selectedPeriod;
+                const value = isCurrency ? formatCurrencyForTooltip(rawValue) : rawValue.toString();
                 const label = datasetIndex === 0 ? 'Período Anterior' : 'Período Selecionado';
                 const color = datasetIndex === 0 ? currentColors.previous : currentColors.selected;
                 

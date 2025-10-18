@@ -244,18 +244,18 @@ export function OverviewPage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {isNotesLoading || isSalesLoading ? (
             <>
-              <SkeletonSummaryTable title="Notas Enviadas x Vendas" variant="blue" />
+              <SkeletonSummaryTable title="Notas Pontuadas" variant="blue" />
               <SkeletonSummaryTable title="Produtos Resgatados" variant="pink" />
             </>
           ) : (
             <>
               <MetricCardsGroup
-                title="Notas Enviadas x Vendas"
+                title="Notas Pontuadas"
                 variant="blue"
                 centered={true}
                 data={notesData?.data?.map(item => [
                   {
-                    label: 'Notas Enviadas',
+                    label: 'Notas Pontuadas',
                     value: formatInteger(item.notesCount)
                   },
                   {
