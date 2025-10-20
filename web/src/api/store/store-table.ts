@@ -25,6 +25,8 @@ interface GetStoreTableParams {
   page?: number
   pageSize?: number
   search?: string
+  sortBy?: string
+  sortOrder?: 'asc' | 'desc'
   region?: string
   state?: string
   city?: string

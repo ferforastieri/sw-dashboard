@@ -49,10 +49,24 @@ export function FindYourPainterPage() {
     activityLast90Days: false,
     blocked: false,
     idRevenda: user?.idRevenda,
+    sortBy: undefined as 'name' | 'percentage' | 'value' | undefined,
+    sortOrder: undefined as 'asc' | 'desc' | undefined,
   } as any)
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters(newFilters)
+    setFilters((prev: typeof filters) => ({
+      ...newFilters,
+      sortBy: prev.sortBy,
+      sortOrder: prev.sortOrder
+    }))
+  }
+
+  const handleSort = (sortBy: 'name' | 'percentage' | 'value', sortOrder: 'asc' | 'desc') => {
+    setFilters((prev: typeof filters) => ({
+      ...prev,
+      sortBy,
+      sortOrder
+    }))
   }
 
   const { data: metricsData, isLoading: metricsLoading } = usePainterMetrics(filters)
@@ -283,6 +297,9 @@ export function FindYourPainterPage() {
                   percentage: '% Pintores',
                   value: 'Pintores'
                 }}
+                onSort={handleSort}
+                currentSort={filters.sortBy && filters.sortOrder ? { sortBy: filters.sortBy, sortOrder: filters.sortOrder } : undefined}
+                isLoading={isChartsLoading}
               />
               <ProgressTable
                 title="UF x Pintores"
@@ -295,6 +312,9 @@ export function FindYourPainterPage() {
                   percentage: '% Pintores',
                   value: 'Pintores'
                 }}
+                onSort={handleSort}
+                currentSort={filters.sortBy && filters.sortOrder ? { sortBy: filters.sortBy, sortOrder: filters.sortOrder } : undefined}
+                isLoading={isChartsLoading}
               />
               <ProgressTable
                 title="Cidade x Pintores"
@@ -307,6 +327,9 @@ export function FindYourPainterPage() {
                   percentage: '% Pintores',
                   value: 'Pintores'
                 }}
+                onSort={handleSort}
+                currentSort={filters.sortBy && filters.sortOrder ? { sortBy: filters.sortBy, sortOrder: filters.sortOrder } : undefined}
+                isLoading={isChartsLoading}
               />
             </>
           )}

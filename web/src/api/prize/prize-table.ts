@@ -25,6 +25,8 @@ interface GetPrizeTableParams {
   pageSize?: number
   search?: string
   idRevenda?: number
+  sortBy?: string
+  sortOrder?: 'asc' | 'desc'
 }
 
 

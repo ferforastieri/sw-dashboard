@@ -27,7 +27,28 @@ export default function StoreViewPage() {
   const navigate = useNavigate()
   const { showToast } = useToast()
   const { user } = useAuth()
-  const [filters, setFilters] = useState({
+  type FilterState = {
+    region: string
+    state: string
+    city: string
+    coordinator: string
+    storeType: string | ''
+    store: string
+    cluster: string
+    startDate: string
+    endDate: string
+    paintersWithCourse: boolean
+    inFindYourPainter: boolean
+    sentNote: boolean
+    redeemed: boolean
+    activityLast90Days: boolean
+    blocked: boolean
+    idRevenda?: number
+    sortBy?: string
+    sortOrder?: 'asc' | 'desc'
+  }
+
+  const [filters, setFilters] = useState<FilterState>({
     region: '',
     state: '',
     city: '',
@@ -44,12 +65,14 @@ export default function StoreViewPage() {
     activityLast90Days: false,
     blocked: false,
     idRevenda: user?.idRevenda,
-  } as any)
+  })
 
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
-  const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters(newFilters)
+  const handleFiltersChange = (newFilters: FilterState) => {
+    setFilters((prev) => {
+      return { ...newFilters, sortBy: prev.sortBy, sortOrder: prev.sortOrder };
+    });
   }
 
   const [searchTerm, setSearchTerm] = useState('')
@@ -61,6 +84,8 @@ export default function StoreViewPage() {
     page: pagination.page,
     pageSize: pagination.pageSize,
     search: searchTerm,
+    sortBy: filters.sortBy,
+    sortOrder: filters.sortOrder,
     ...filters
   };
   const { data: tableData, isFetching: tableFetching } = useStoreTableData(tableParams)
@@ -252,7 +277,7 @@ export default function StoreViewPage() {
             currentPage={pagination.page}
             onPageChange={pagination.handlePageChange}
             onPageSizeChange={pagination.handlePageSizeChange}
-            onRowClick={(row) => handleCardClick(row.id.toString())}
+          onRowClick={(row) => handleCardClick((row as { id: number | string }).id.toString())}
             searchable={true}
             searchPlaceholder="Pesquisar lojas..."
             searchTerm={searchTerm}
@@ -260,6 +285,11 @@ export default function StoreViewPage() {
             onDownload={handleDownload}
             downloadFileName="lojas"
             isDownloading={downloadMutation.isPending}
+          currentSort={filters.sortBy && filters.sortOrder ? { sortBy: filters.sortBy, sortOrder: filters.sortOrder } : undefined}
+          onSortChange={(sortBy, sortOrder) => {
+            setFilters((prev) => ({ ...prev, sortBy, sortOrder }));
+            pagination.handlePageChange(1);
+          }}
           />
         </div>
       </div>

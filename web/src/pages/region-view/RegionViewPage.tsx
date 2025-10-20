@@ -33,7 +33,28 @@ export default function RegionViewPage() {
   const { user } = useAuth()
   const { page, pageSize, handlePageChange, handlePageSizeChange } = usePagination()
 
-  const [filters, setFilters] = useState({
+  type FilterState = {
+    region: string
+    state: string
+    city: string
+    coordinator: string
+    storeType: string
+    store: string
+    cluster: string
+    startDate: string
+    endDate: string
+    paintersWithCourse: boolean
+    inFindYourPainter: boolean
+    sentNote: boolean
+    redeemed: boolean
+    activityLast90Days: boolean
+    blocked: boolean
+    idRevenda?: number
+    sortBy?: string
+    sortOrder?: 'asc' | 'desc'
+  }
+
+  const [filters, setFilters] = useState<FilterState>({
     region: '',
     state: '',
     city: '',
@@ -50,10 +71,12 @@ export default function RegionViewPage() {
     activityLast90Days: false,
     blocked: false,
     idRevenda: user?.idRevenda,
-  } as any)
+  })
 
-  const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters(newFilters)
+  const handleFiltersChange = (newFilters: FilterState) => {
+    setFilters((prev) => {
+      return { ...newFilters, sortBy: prev.sortBy, sortOrder: prev.sortOrder };
+    });
   }
 
   const [searchTerm, setSearchTerm] = useState('')
@@ -64,6 +87,8 @@ export default function RegionViewPage() {
     page,
     pageSize,
     search: searchTerm,
+    sortBy: filters.sortBy,
+    sortOrder: filters.sortOrder,
     ...filters
   })
 
@@ -294,6 +319,11 @@ export default function RegionViewPage() {
         onDownload={handleDownload}
         downloadFileName="regioes"
         isDownloading={downloadMutation.isPending}
+        currentSort={filters.sortBy && filters.sortOrder ? { sortBy: filters.sortBy, sortOrder: filters.sortOrder } : undefined}
+        onSortChange={(sortBy, sortOrder) => {
+          setFilters((prev) => ({ ...prev, sortBy, sortOrder }))
+          handlePageChange(1)
+        }}
       />
     </div>
   )

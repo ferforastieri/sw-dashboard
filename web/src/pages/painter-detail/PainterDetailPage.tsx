@@ -39,6 +39,7 @@ export default function PainterDetailPage() {
     sentNote: searchParams.get('sentNote') === 'true',
     redeemed: searchParams.get('redeemed') === 'true',
     activityLast90Days: searchParams.get('activityLast90Days') === 'true',
+    blocked: searchParams.get('blocked') === 'true',
   }
 
   const { data: tableData, isFetching } = useDetailTableData({
@@ -81,7 +82,7 @@ export default function PainterDetailPage() {
   const tableDataArray = tableData?.data || []
 
 
-  const handleRowClick = (row: any) => {
+  const handleRowClick = () => {
   }
 
   const getPageInfo = () => {

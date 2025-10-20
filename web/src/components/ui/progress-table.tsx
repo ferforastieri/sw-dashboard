@@ -16,10 +16,10 @@ export interface ProgressTableProps
   title: string
   data: ProgressTableData[]
   maxValue?: number
-  onSort?: (sortBy: 'painters' | 'name', sortOrder: 'asc' | 'desc') => void
+  onSort?: (sortBy: 'name' | 'percentage' | 'value', sortOrder: 'asc' | 'desc') => void
   isLoading?: boolean
   currentSort?: {
-    sortBy: 'painters' | 'name'
+    sortBy: 'name' | 'percentage' | 'value'
     sortOrder: 'asc' | 'desc'
   }
   columnHeaders?: {
@@ -58,31 +58,35 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
       return colors[color as keyof typeof colors] || colors.blue
     }
 
-    const handleSort = () => {
+    const handleSort = (column: 'name' | 'percentage' | 'value') => {
       if (!onSort) return
 
       let newSortOrder: 'asc' | 'desc'
       
-      if (currentSort?.sortBy === 'painters') {
-        if (currentSort.sortOrder === 'desc') {
-          newSortOrder = 'asc'
-        } else {
-          newSortOrder = 'desc'
-        }
+      if (currentSort?.sortBy === column) {
+        newSortOrder = currentSort.sortOrder === 'desc' ? 'asc' : 'desc'
       } else {
         newSortOrder = 'desc'
       }
 
-      onSort('painters', newSortOrder)
+      onSort(column, newSortOrder)
     }
 
-    const getSortIcon = () => {
-      if (currentSort?.sortBy === 'painters') {
+    const getSortIcon = (column: 'name' | 'percentage' | 'value') => {
+      const isActive = currentSort?.sortBy === column
+      
+      if (isActive) {
         return currentSort.sortOrder === 'desc' 
-          ? <ChevronDownIcon className="w-3 h-3" />
-          : <ChevronUpIcon className="w-3 h-3" />
+          ? <ChevronDownIcon className="h-4 w-4 text-sherwin-blue transition-all" />
+          : <ChevronUpIcon className="h-4 w-4 text-sherwin-blue transition-all" />
       }
-      return null
+      
+      return (
+        <div className="flex flex-col -space-y-1 opacity-50 hover:opacity-75 transition-opacity">
+          <ChevronUpIcon className="h-3 w-3" />
+          <ChevronDownIcon className="h-3 w-3" />
+        </div>
+      )
     }
 
     return (
@@ -100,10 +104,37 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
         
         <div className="flex items-center mb-3 pb-2 border-b border-gray-200 dark:border-gray-600">
           <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 text-left w-6">{columnHeaders?.number || '#'}</div>
-          <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 text-left flex-1 ml-2">{columnHeaders?.name || 'Nome'}</div>
-          <div className="text-xs font-semibold text-gray-600 dark:text-gray-400 text-left w-52">{columnHeaders?.percentage || '% Pintores'}</div>
+          
           <button
-            onClick={handleSort}
+            onClick={() => handleSort('name')}
+            disabled={isLoading}
+            className={cn(
+              "text-xs font-semibold text-gray-600 dark:text-gray-400 text-left flex items-center gap-1 transition-colors flex-1 ml-2",
+              onSort && "hover:text-sherwin-blue dark:hover:text-sherwin-blue-light cursor-pointer",
+              !onSort && "cursor-default",
+              isLoading && "opacity-50 cursor-not-allowed"
+            )}
+          >
+            {columnHeaders?.name || 'Nome'}
+            {onSort && getSortIcon('name')}
+          </button>
+          
+          <button
+            onClick={() => handleSort('percentage')}
+            disabled={isLoading}
+            className={cn(
+              "text-xs font-semibold text-gray-600 dark:text-gray-400 text-left flex items-center gap-1 transition-colors w-52",
+              onSort && "hover:text-sherwin-blue dark:hover:text-sherwin-blue-light cursor-pointer",
+              !onSort && "cursor-default",
+              isLoading && "opacity-50 cursor-not-allowed"
+            )}
+          >
+            {columnHeaders?.percentage || '% Pintores'}
+            {onSort && getSortIcon('percentage')}
+          </button>
+          
+          <button
+            onClick={() => handleSort('value')}
             disabled={isLoading}
             className={cn(
               "text-xs font-semibold text-gray-600 dark:text-gray-400 text-center flex items-center justify-center gap-1 transition-colors w-20",
@@ -113,7 +144,7 @@ const ProgressTable = forwardRef<HTMLDivElement, ProgressTableProps>(
             )}
           >
             {columnHeaders?.value || 'Pintores'}
-            {getSortIcon()}
+            {onSort && getSortIcon('value')}
           </button>
         </div>
         

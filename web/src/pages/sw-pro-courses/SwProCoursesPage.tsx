@@ -47,15 +47,19 @@ export function SwProCoursesPage() {
     activityLast90Days: false,
     blocked: false,
     idRevenda: user?.idRevenda,
-    sortBy: undefined as 'painters' | 'name' | undefined,
+    sortBy: undefined as 'name' | 'percentage' | 'value' | undefined,
     sortOrder: undefined as 'asc' | 'desc' | undefined,
   } as any)
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters(newFilters)
+    setFilters((prev: typeof filters) => ({
+      ...newFilters,
+      sortBy: prev.sortBy,
+      sortOrder: prev.sortOrder
+    }))
   }
 
-  const handleSort = (sortBy: 'painters' | 'name', sortOrder: 'asc' | 'desc') => {
+  const handleSort = (sortBy: 'name' | 'percentage' | 'value', sortOrder: 'asc' | 'desc') => {
     setFilters((prev: typeof filters) => ({
       ...prev,
       sortBy,
@@ -138,7 +142,7 @@ export function SwProCoursesPage() {
           ) : (
             <>
               <div
-                onClick={() => handleCardClick('certificados-emitidos')}
+                onClick={() => handleCardClick('pintores-inscritos')}
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
@@ -151,7 +155,7 @@ export function SwProCoursesPage() {
                 />
               </div>
               <div
-                onClick={() => handleCardClick('pintores-sem-certificado')}
+                onClick={() => handleCardClick('pintores-com-nota')}
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
@@ -164,7 +168,7 @@ export function SwProCoursesPage() {
                 />
               </div>
               <div
-                onClick={() => handleCardClick('concluiram-todos-cursos')}
+                onClick={() => handleCardClick('concluiram-todos-os-cursos')}
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
@@ -177,7 +181,7 @@ export function SwProCoursesPage() {
                 />
               </div>
               <div
-                onClick={() => handleCardClick('aulas-assistidas')}
+                onClick={() => handleCardClick('pintores-sem-certificado')}
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
@@ -224,7 +228,7 @@ export function SwProCoursesPage() {
                 />
               </div>
               <div
-                onClick={() => handleCardClick('com-todos-cursos')}
+                onClick={() => handleCardClick('no-ache-seu-pintor')}
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
@@ -237,7 +241,7 @@ export function SwProCoursesPage() {
                 />
               </div>
               <div
-                onClick={() => handleCardClick('pintores-com-resgate-2')}
+                onClick={() => handleCardClick('pintores-com-resgate')}
                 className="cursor-pointer hover:scale-105 transition-transform duration-200"
               >
                 <MetricCard
