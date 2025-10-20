@@ -47,15 +47,19 @@ export function SwProCoursesPage() {
     activityLast90Days: false,
     blocked: false,
     idRevenda: user?.idRevenda,
-    sortBy: undefined as 'painters' | 'name' | undefined,
+    sortBy: undefined as 'name' | 'percentage' | 'value' | undefined,
     sortOrder: undefined as 'asc' | 'desc' | undefined,
   } as any)
 
   const handleFiltersChange = (newFilters: typeof filters) => {
-    setFilters(newFilters)
+    setFilters((prev: typeof filters) => ({
+      ...newFilters,
+      sortBy: prev.sortBy,
+      sortOrder: prev.sortOrder
+    }))
   }
 
-  const handleSort = (sortBy: 'painters' | 'name', sortOrder: 'asc' | 'desc') => {
+  const handleSort = (sortBy: 'name' | 'percentage' | 'value', sortOrder: 'asc' | 'desc') => {
     setFilters((prev: typeof filters) => ({
       ...prev,
       sortBy,

@@ -1,19 +1,19 @@
 import { forwardRef, useState, useEffect, useRef } from 'react'
 import { cn } from '@/lib'
-import { ChevronLeftIcon, ChevronRightIcon, MagnifyingGlassIcon, ArrowDownTrayIcon, XMarkIcon } from '@heroicons/react/24/outline'
+import { ChevronLeftIcon, ChevronRightIcon, MagnifyingGlassIcon, ArrowDownTrayIcon, XMarkIcon, ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/24/outline'
 import { Shimmer } from '@/components/loading/shimmer'
 
-export interface Column<T = any> {
+export interface Column<T = unknown> {
   key: string
   title: string
   dataIndex?: keyof T
-  render?: (value: any, record: T, index: number) => React.ReactNode
+  render?: (value: unknown, record: T, index: number) => React.ReactNode
   width?: string | number
   align?: 'left' | 'center' | 'right'
   sortable?: boolean
 }
 
-export interface PaginatedTableProps<T = any>
+export interface PaginatedTableProps<T = unknown>
   extends React.HTMLAttributes<HTMLDivElement> {
   columns: Column<T>[]
   data: T[]
@@ -33,6 +33,8 @@ export interface PaginatedTableProps<T = any>
   onDownload?: () => void
   downloadFileName?: string
   isDownloading?: boolean
+  currentSort?: { sortBy: string; sortOrder: 'asc' | 'desc' }
+  onSortChange?: (sortBy: string, sortOrder: 'asc' | 'desc') => void
 }
 
 const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
@@ -56,6 +58,8 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
     onDownload,
     downloadFileName = 'dados',
     isDownloading = false,
+    currentSort,
+    onSortChange,
     ...props 
   }, ref) => {
     const [internalSearchTerm, setInternalSearchTerm] = useState(externalSearchTerm || '')
@@ -86,18 +90,21 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
         onDownload()
       }
     }
-    const getRowKey = (record: any, index: number) => {
+    const getRowKey = (record: unknown, index: number) => {
       if (typeof rowKey === 'function') {
         return rowKey(record)
       }
-      return record[rowKey] || index
+      const r = record as Record<string, unknown>
+      return (r[rowKey as string] as string | number | undefined) ?? index
     }
 
-    const getValue = (record: any, column: Column) => {
+    const getValue = (record: unknown, column: Column): React.ReactNode => {
+      const r = record as Record<string, unknown>
+      const dataKey = (column.dataIndex as string | undefined) ?? column.key
       if (column.render) {
-        return column.render(record[column.dataIndex || column.key], record, data.indexOf(record))
+        return column.render(r[dataKey], record, data.indexOf(record))
       }
-      return record[column.dataIndex || column.key]
+      return r[dataKey] as React.ReactNode
     }
 
     const totalPages = Math.ceil(totalItems / pageSize)
@@ -105,6 +112,17 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
     const endItem = Math.min(currentPage * pageSize, totalItems)
 
     const showEmptyState = !loading && data.length === 0
+
+    const isColumnSortable = (column: Column) => {
+      return column.sortable !== false
+    }
+
+    const getNextSort = (key: string): { sortBy: string; sortOrder: 'asc' | 'desc' } => {
+      if (currentSort && currentSort.sortBy === key) {
+        return { sortBy: key, sortOrder: currentSort.sortOrder === 'asc' ? 'desc' : 'asc' }
+      }
+      return { sortBy: key, sortOrder: 'asc' }
+    }
 
     return (
       <div
@@ -182,20 +200,50 @@ const PaginatedTable = forwardRef<HTMLDivElement, PaginatedTableProps>(
           <table className="w-full">
             <thead className="border-b bg-sherwin-blue">
               <tr>
-                {columns.map((column) => (
-                  <th
-                    key={column.key}
-                    className={cn(
-                      'px-6 py-3 text-left text-xs font-medium text-white',
-                      column.align === 'center' && 'text-center',
-                      column.align === 'right' && 'text-right',
-                      column.width && `w-${column.width}`
-                    )}
-                    style={{ width: column.width }}
-                  >
-                    {column.title}
-                  </th>
-                ))}
+                {columns.map((column) => {
+                  const sortable = isColumnSortable(column)
+                  const isActive = currentSort?.sortBy === (column.dataIndex || column.key)
+                  const sortOrder = isActive ? currentSort?.sortOrder : undefined
+                  return (
+                    <th
+                      key={column.key}
+                      className={cn(
+                        'px-6 py-3 text-left text-xs font-medium text-white select-none',
+                        column.align === 'center' && 'text-center',
+                        column.align === 'right' && 'text-right',
+                        column.width && `w-${column.width}`,
+                        sortable && 'cursor-pointer hover:bg-sherwin-blue/90'
+                      )}
+                      style={{ width: column.width }}
+                      onClick={() => {
+                        if (!sortable) return
+                        const key = String(column.dataIndex || column.key)
+                        const next = getNextSort(key)
+                        onSortChange?.(next.sortBy, next.sortOrder)
+                      }}
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        {column.title}
+                        {sortable && (
+                          <span className="inline-flex flex-col ml-0.5">
+                            {isActive ? (
+                              sortOrder === 'asc' ? (
+                                <ChevronUpIcon className="h-4 w-4 text-white transition-all" />
+                              ) : (
+                                <ChevronDownIcon className="h-4 w-4 text-white transition-all" />
+                              )
+                            ) : (
+                              <div className="flex flex-col -space-y-1 opacity-50 hover:opacity-75 transition-opacity">
+                                <ChevronUpIcon className="h-3 w-3 text-white" />
+                                <ChevronDownIcon className="h-3 w-3 text-white" />
+                              </div>
+                            )}
+                          </span>
+                        )}
+                      </span>
+                    </th>
+                  )
+                })}
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">

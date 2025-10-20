@@ -80,6 +80,8 @@ interface GetDetailTableParams {
   page?: number
   pageSize?: number
   search?: string
+  sortBy?: string
+  sortOrder?: 'asc' | 'desc'
 
   idRevenda?: number
   region?: string
@@ -109,6 +111,8 @@ export async function fetchDetailTableData(
     page = 1, 
     pageSize = 10, 
     search, 
+    sortBy,
+    sortOrder,
     region,
     state,
     city,
@@ -133,6 +137,8 @@ export async function fetchDetailTableData(
     page,
     pageSize,
     search,
+    sortBy,
+    sortOrder,
     region,
     state,
     city,
@@ -168,6 +174,8 @@ export function useDetailTableData(
       params.page, 
       params.pageSize, 
       params.search,
+      params.sortBy,
+      params.sortOrder,
       params.region,
       params.state,
       params.city,
@@ -198,6 +206,8 @@ export async function downloadDetailData(
     origin, 
     id, 
     search, 
+    sortBy,
+    sortOrder,
     region,
     state,
     city,
@@ -220,6 +230,8 @@ export async function downloadDetailData(
 
   const baseParams = { 
     search, 
+    sortBy,
+    sortOrder,
     region,
     state,
     city,

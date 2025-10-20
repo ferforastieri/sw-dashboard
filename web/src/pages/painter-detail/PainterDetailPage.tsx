@@ -82,7 +82,7 @@ export default function PainterDetailPage() {
   const tableDataArray = tableData?.data || []
 
 
-  const handleRowClick = (row: any) => {
+  const handleRowClick = () => {
   }
 
   const getPageInfo = () => {

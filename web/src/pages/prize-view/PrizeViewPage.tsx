@@ -1,5 +1,5 @@
 import { PageHeader } from '@/components/shared/page-header'
-import { FilterBar, FilterState } from '@/components/shared/filter-bar'
+import { FilterBar, FilterState as BaseFilterState } from '@/components/shared/filter-bar'
 import { 
   MetricCardsGroup,
   DailyBarChart, 
@@ -24,6 +24,11 @@ import {
   CalculatorIcon
 } from '@heroicons/react/24/outline'
 import { formatCurrencyForCard, formatInteger } from '@/utils'
+
+interface FilterState extends BaseFilterState {
+  sortBy?: string
+  sortOrder?: 'asc' | 'desc'
+}
 
 export default function PrizeViewPage() {
   const { showToast } = useToast()
@@ -50,17 +55,22 @@ export default function PrizeViewPage() {
   const pagination = usePagination({ initialPage: 1, initialPageSize: 10 })
 
   const handleFiltersChange = (newFilters: FilterState) => {
-    setFilters(newFilters)
+    setFilters((prev) => {
+      return { ...newFilters, sortBy: prev.sortBy, sortOrder: prev.sortOrder };
+    });
   }
 
   const [searchTerm, setSearchTerm] = useState('')
 
   const { data: metricsData, isLoading: metricsLoading } = usePrizeMetrics(filters)
   const { data: chartsData, isLoading: chartsLoading } = usePrizeCharts(filters)
+
   const { data: tableData, isFetching: tableFetching } = usePrizeTableData({ 
     page: pagination.page, 
     pageSize: pagination.pageSize,
     search: searchTerm,
+    sortBy: filters.sortBy,
+    sortOrder: filters.sortOrder,
     ...filters
   })
 
@@ -241,7 +251,12 @@ export default function PrizeViewPage() {
             onSearch={handleSearch}
             onDownload={handleDownload}
             downloadFileName="premios"
-            isDownloading={downloadMutation.isPending}
+          isDownloading={downloadMutation.isPending}
+          currentSort={filters.sortBy && filters.sortOrder ? { sortBy: filters.sortBy, sortOrder: filters.sortOrder } : undefined}
+          onSortChange={(sortBy, sortOrder) => {
+            setFilters((prev) => ({ ...prev, sortBy, sortOrder }));
+            pagination.handlePageChange(1);
+          }}
           />
         </div>
       </div>
