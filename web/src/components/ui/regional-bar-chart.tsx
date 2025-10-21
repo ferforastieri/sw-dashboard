@@ -1,6 +1,8 @@
 import { forwardRef } from 'react'
 import { cn } from '@/lib'
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts'
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip } from 'recharts'
+import { useTheme } from '@/components/theme'
+import { formatCurrencyForTooltip } from '@/utils'
 
 export interface RegionalBarChartData {
   label: string
@@ -18,6 +20,35 @@ export interface RegionalBarChartProps
 
 const RegionalBarChart = forwardRef<HTMLDivElement, RegionalBarChartProps>(
   ({ className, title, data, maxValue = 25000, showYAxis = true, yAxisLabels = ['25k', '20k', '15k', '10k', '5k', '0'], ...props }, ref) => {
+    const { theme } = useTheme()
+
+    const CustomTooltip = ({ active, payload }: any) => {
+      if (active && payload && payload.length) {
+        const label = payload[0].payload.label
+        const value = payload[0].value
+        const formattedValue = title.includes('R$') ? formatCurrencyForTooltip(value) : value.toLocaleString('pt-BR')
+
+        return (
+          <div
+            style={{
+              backgroundColor: theme === 'dark' ? 'rgba(0, 0, 0, 0.9)' : 'rgba(255, 255, 255, 0.95)',
+              color: theme === 'dark' ? 'white' : 'black',
+              padding: '8px 12px',
+              borderRadius: '6px',
+              fontSize: '12px',
+              border: '2px solid #1e40af',
+              boxShadow: theme === 'dark' 
+                ? '0 0 10px rgba(30, 64, 175, 0.4)' 
+                : '0 4px 12px rgba(0, 0, 0, 0.15)'
+            }}
+          >
+            {label}: {formattedValue}
+          </div>
+        )
+      }
+      return null
+    }
+
     return (
       <div
         ref={ref}
@@ -58,6 +89,7 @@ const RegionalBarChart = forwardRef<HTMLDivElement, RegionalBarChartProps>(
                   return value.toString()
                 }}
               />
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(30, 64, 175, 0.1)' }} />
               <Bar 
                 dataKey="value" 
                 fill="#1e40af" 
