@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useState, useRef } from 'react'
 import { cn } from '@/lib'
 import { Doughnut } from 'react-chartjs-2'
 import {
@@ -8,6 +8,7 @@ import {
   Legend,
 } from 'chart.js'
 import { useAdaptiveFontSize } from '@/hooks/useAdaptiveFontSize'
+import { useTheme } from '@/components/theme'
 
 ChartJS.register(
   ArcElement,
@@ -31,6 +32,15 @@ export interface DonutChartProps
 
 const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
   ({ className, title, data, showMagnifier = false, ...props }, ref) => {
+    const { theme } = useTheme()
+    const [tooltip, setTooltip] = useState<{ visible: boolean; x: number; y: number; content: string; color: string }>({
+      visible: false,
+      x: 0,
+      y: 0,
+      content: '',
+      color: '#000000'
+    })
+    const chartRef = useRef<any>(null)
     const { ref: titleRef, fontSize: titleSize } = useAdaptiveFontSize(title, {
       minSize: 14,
       maxSize: 18,
@@ -67,18 +77,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
           display: false
         },
         tooltip: {
-          callbacks: {
-            label: function(context: any) {
-              if (context.dataIndex === 0) {
-                const item = data[0]
-                return `${item.label}: ${item.value} (${item.percentage}%)`
-              }
-              return ''
-            }
-          },
-          filter: function(tooltipItem: any) {
-            return tooltipItem.dataIndex === 0
-          }
+          enabled: false
         }
       },
       cutout: '70%',
@@ -107,7 +106,31 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
         
         <div className="flex flex-col items-center justify-center flex-1">
           <div className="relative flex-shrink-0 w-full max-w-[200px]" style={{ height: '150px' }}>
-            <Doughnut data={chartData} options={options} />
+            <Doughnut 
+              ref={chartRef}
+              data={chartData} 
+              options={options}
+              onMouseMove={(e) => {
+                if (!chartRef.current) return
+                const elements = chartRef.current.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true)
+                
+                if (elements.length > 0 && elements[0].index === 0) {
+                  const item = data[0]
+                  setTooltip({
+                    visible: true,
+                    x: e.clientX,
+                    y: e.clientY - 50,
+                    content: `${item.label}: ${item.value} (${item.percentage}%)`,
+                    color: item.color
+                  })
+                } else {
+                  setTooltip({ visible: false, x: 0, y: 0, content: '', color: '#000000' })
+                }
+              }}
+              onMouseLeave={() => {
+                setTooltip({ visible: false, x: 0, y: 0, content: '', color: '#000000' })
+              }}
+            />
             <div className="absolute inset-0 flex items-end justify-center pointer-events-none pb-2">
               <span 
                 className="text-xl sm:text-2xl font-bold"
@@ -118,6 +141,29 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
             </div>
           </div>
         </div>
+        
+        {tooltip.visible && (
+          <div
+            style={{
+              position: 'fixed',
+              left: tooltip.x,
+              top: tooltip.y,
+              zIndex: 99999999,
+              backgroundColor: theme === 'dark' ? 'rgba(0, 0, 0, 0.9)' : 'rgba(255, 255, 255, 0.95)',
+              color: theme === 'dark' ? 'white' : 'black',
+              padding: '8px 12px',
+              borderRadius: '6px',
+              fontSize: '12px',
+              pointerEvents: 'none',
+              border: `2px solid ${tooltip.color}`,
+              boxShadow: theme === 'dark' 
+                ? `0 0 10px ${tooltip.color}40` 
+                : `0 4px 12px rgba(0, 0, 0, 0.15)`
+            }}
+          >
+            {tooltip.content}
+          </div>
+        )}
       </div>
     )
   }
