@@ -1,5 +1,6 @@
-import { forwardRef } from 'react'
+import { forwardRef, useState, useRef } from 'react'
 import { cn } from '@/lib'
+import { formatCurrencyForTooltip } from '@/utils'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -34,11 +35,19 @@ export interface DailyBarChartProps
 
 const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
   ({ className, title, data, maxValue, ...props }, ref) => {
+    const [tooltip, setTooltip] = useState<{ visible: boolean; x: number; y: number; content: string; color: string }>({
+      visible: false,
+      x: 0,
+      y: 0,
+      content: '',
+      color: '#000000'
+    })
+    const chartRef = useRef<any>(null)
     
     const formatDate = (dateString: string) => {
       try {
-        const [year, month, day] = dateString.split('-').map(Number)
-        return `${day.toString().padStart(2, '0')}/${month.toString().padStart(2, '0')}/${year}`
+        const date = new Date(dateString)
+        return date.toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })
       } catch {
         return dateString
       }
@@ -70,15 +79,7 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
           display: false
         },
         tooltip: {
-          callbacks: {
-            label: function(context: any) {
-              const value = context.parsed.y
-              if (value >= 1000) {
-                return `${(value / 1000).toFixed(0)}k`
-              }
-              return value.toString()
-            }
-          }
+          enabled: false
         }
       },
       scales: {
@@ -132,8 +133,56 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
         </h3>
         
         <div className="flex-1 min-h-0" style={{ height: '180px' }}>
-          <Bar data={chartData} options={options} />
+          <Bar 
+            ref={chartRef}
+            data={chartData} 
+            options={options}
+            onMouseMove={(e) => {
+              const elements = chartRef.current.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);
+              
+              if (elements.length > 0) {
+                const element = elements[0];
+                const dataIndex = element.index;
+                const value = sortedData[dataIndex]?.value || 0;
+                const date = formatDate(sortedData[dataIndex]?.date || '');
+                const formattedValue = title.includes('R$') ? formatCurrencyForTooltip(value) : value.toString();
+                setTooltip({
+                  visible: true,
+                  x: e.clientX,
+                  y: e.clientY - 50,
+                  content: `${date}: ${formattedValue}`,
+                  color: '#1e40af'
+                });
+              } else {
+                setTooltip({ visible: false, x: 0, y: 0, content: '', color: '#000000' });
+              }
+            }}
+            onMouseLeave={() => {
+              setTooltip({ visible: false, x: 0, y: 0, content: '', color: '#000000' });
+            }}
+          />
         </div>
+        
+        {tooltip.visible && (
+          <div
+            style={{
+              position: 'fixed',
+              left: tooltip.x,
+              top: tooltip.y,
+              zIndex: 99999999,
+              backgroundColor: 'rgba(0, 0, 0, 0.9)',
+              color: 'white',
+              padding: '8px 12px',
+              borderRadius: '6px',
+              fontSize: '12px',
+              pointerEvents: 'none',
+              border: `2px solid ${tooltip.color}`,
+              boxShadow: `0 0 10px ${tooltip.color}40`
+            }}
+          >
+            {tooltip.content}
+          </div>
+        )}
       </div>
     )
   }
