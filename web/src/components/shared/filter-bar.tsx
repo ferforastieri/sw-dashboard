@@ -99,7 +99,7 @@ export function FilterBar({
     if (onFiltersChange) {
       onFiltersChange(filters)
     }
-  }, [filters, onFiltersChange])
+  }, [filters])
 
 
   useEffect(() => {
