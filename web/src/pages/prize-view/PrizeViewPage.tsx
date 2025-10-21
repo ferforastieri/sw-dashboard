@@ -2,7 +2,7 @@ import { PageHeader } from '@/components/shared/page-header'
 import { FilterBar, FilterState as BaseFilterState } from '@/components/shared/filter-bar'
 import { 
   MetricCardsGroup,
-  DailyBarChart, 
+  TimeSeriesBarChart, 
   BarChart, 
   PaginatedTable
 } from '@/components/ui'
@@ -189,10 +189,11 @@ export default function PrizeViewPage() {
           {isChartsLoading ? (
             <SkeletonDailyBarChart title="R$ Resgatado x Mês" />
           ) : (
-            <DailyBarChart
+            <TimeSeriesBarChart
               title="R$ Resgatado x Mês"
               data={monthlyRedemptionData}
               style={{ minHeight: '350px' }}
+              showDay={false}
             />
           )}
         </div>

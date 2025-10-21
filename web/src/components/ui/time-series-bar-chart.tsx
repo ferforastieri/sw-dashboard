@@ -22,20 +22,21 @@ ChartJS.register(
   Legend
 )
 
-export interface DailyBarChartData {
+export interface TimeSeriesBarChartData {
   date: string
   value: number
 }
 
-export interface DailyBarChartProps
+export interface TimeSeriesBarChartProps
   extends React.HTMLAttributes<HTMLDivElement> {
   title: string
-  data: DailyBarChartData[]
+  data: TimeSeriesBarChartData[]
   maxValue?: number
+  showDay?: boolean
 }
 
-const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
-  ({ className, title, data, maxValue, ...props }, ref) => {
+const TimeSeriesBarChart = forwardRef<HTMLDivElement, TimeSeriesBarChartProps>(
+  ({ className, title, data, maxValue, showDay = true, ...props }, ref) => {
     const { theme } = useTheme()
     const [tooltip, setTooltip] = useState<{ visible: boolean; x: number; y: number; content: string; color: string }>({
       visible: false,
@@ -49,7 +50,9 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
     const formatDate = (dateString: string) => {
       try {
         const date = new Date(dateString)
-        return date.toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })
+        return showDay 
+          ? date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+          : date.toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })
       } catch {
         return dateString
       }
@@ -192,6 +195,7 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
   }
 )
 
-DailyBarChart.displayName = 'DailyBarChart'
+TimeSeriesBarChart.displayName = 'TimeSeriesBarChart'
 
-export { DailyBarChart }
+export { TimeSeriesBarChart }
+

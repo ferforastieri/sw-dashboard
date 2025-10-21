@@ -1,7 +1,7 @@
 import { FilterBar } from '@/components/shared/filter-bar'
 import { PageHeader } from '@/components/shared/page-header'
 import { 
-  DailyBarChart, 
+  TimeSeriesBarChart, 
   MetricCard, 
   ProgressTable, 
   StatsGrid 
@@ -261,7 +261,7 @@ export function SwProCoursesPage() {
           {isChartsLoading ? (
             <SkeletonDailyBarChart title="Aulas assistidas por dia" />
           ) : (
-            <DailyBarChart
+            <TimeSeriesBarChart
               title="Aulas assistidas por dia"
               data={dailyBarChartData}
               maxValue={200}

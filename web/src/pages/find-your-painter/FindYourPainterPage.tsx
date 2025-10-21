@@ -2,7 +2,7 @@ import { useSidebarContext } from '@/components/layout/sidebar-layout'
 import { FilterBar } from '@/components/shared/filter-bar'
 import { PageHeader } from '@/components/shared/page-header'
 import { 
-  DailyBarChart, 
+  TimeSeriesBarChart, 
   MetricCard, 
   ProgressTable, 
   StatsGrid 
@@ -268,7 +268,7 @@ export function FindYourPainterPage() {
           {isChartsLoading ? (
             <SkeletonDailyBarChart title="Pintores cadastrados por dia" />
           ) : (
-            <DailyBarChart
+            <TimeSeriesBarChart
               title="Pintores cadastrados por dia"
               data={dailyBarChartData}
               maxValue={200}
