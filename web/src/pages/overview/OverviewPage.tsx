@@ -224,10 +224,7 @@ export function OverviewPage() {
                   variant="dark"
                 />
               </div>
-              <div
-                onClick={() => handleCardClick('vouchers')}
-                className="transition-transform duration-200 cursor-pointer hover:scale-105"
-              >
+              <div>
                 <MetricCard
                   title={metricsData?.activities.vouchers.title || "Enviaram Vouchers"}
                   value={metricsData?.activities.vouchers.value || "0"}
