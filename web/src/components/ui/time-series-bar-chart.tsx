@@ -1,6 +1,6 @@
 import { forwardRef, useState, useRef } from 'react'
 import { cn } from '@/lib'
-import { formatCurrencyForTooltip } from '@/utils'
+import { formatCurrencyForTooltip, formatInteger } from '@/utils'
 import { useTheme } from '@/components/theme'
 import {
   Chart as ChartJS,
@@ -150,7 +150,7 @@ const TimeSeriesBarChart = forwardRef<HTMLDivElement, TimeSeriesBarChartProps>(
                 const dataIndex = element.index;
                 const value = sortedData[dataIndex]?.value || 0;
                 const date = formatDate(sortedData[dataIndex]?.date || '');
-                const formattedValue = title.includes('R$') ? formatCurrencyForTooltip(value) : value.toString();
+                const formattedValue = title.includes('R$') ? formatCurrencyForTooltip(value) : formatInteger(value);
                 setTooltip({
                   visible: true,
                   x: e.clientX,

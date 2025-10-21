@@ -1,6 +1,6 @@
 import { forwardRef, useRef, useState } from 'react'
 import { cn } from '@/lib'
-import { formatCurrencyForChart, formatCurrencyForTooltip } from '@/utils'
+import { formatCurrencyForChart, formatCurrencyForTooltip, formatInteger } from '@/utils'
 import { useTheme } from '@/components/theme'
 import { Bar } from 'react-chartjs-2'
 import {
@@ -215,7 +215,7 @@ const BarChart = forwardRef<HTMLDivElement, BarChartProps>(
                 const element = elements[0];
                 const datasetIndex = element.datasetIndex;
                 const rawValue = datasetIndex === 0 ? data.previousPeriod : data.selectedPeriod;
-                const value = isCurrency ? formatCurrencyForTooltip(rawValue) : rawValue.toString();
+                const value = isCurrency ? formatCurrencyForTooltip(rawValue) : formatInteger(rawValue);
                 const label = datasetIndex === 0 ? 'Período Anterior' : 'Período Selecionado';
                 const color = datasetIndex === 0 ? currentColors.previous : currentColors.selected;
                 

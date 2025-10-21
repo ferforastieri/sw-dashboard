@@ -9,6 +9,7 @@ import {
 } from 'chart.js'
 import { useAdaptiveFontSize } from '@/hooks/useAdaptiveFontSize'
 import { useTheme } from '@/components/theme'
+import { formatInteger } from '@/utils'
 
 ChartJS.register(
   ArcElement,
@@ -120,7 +121,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                     visible: true,
                     x: e.clientX,
                     y: e.clientY - 50,
-                    content: `${item.label}: ${item.value} (${item.percentage}%)`,
+                    content: `${item.label}: ${formatInteger(item.value)} (${item.percentage}%)`,
                     color: item.color
                   })
                 } else {

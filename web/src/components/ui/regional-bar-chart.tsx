@@ -2,7 +2,7 @@ import { forwardRef } from 'react'
 import { cn } from '@/lib'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip } from 'recharts'
 import { useTheme } from '@/components/theme'
-import { formatCurrencyForTooltip } from '@/utils'
+import { formatCurrencyForTooltip, formatInteger } from '@/utils'
 
 export interface RegionalBarChartData {
   label: string
@@ -26,7 +26,7 @@ const RegionalBarChart = forwardRef<HTMLDivElement, RegionalBarChartProps>(
       if (active && payload && payload.length) {
         const label = payload[0].payload.label
         const value = payload[0].value
-        const formattedValue = title.includes('R$') ? formatCurrencyForTooltip(value) : value.toLocaleString('pt-BR')
+        const formattedValue = title.includes('R$') ? formatCurrencyForTooltip(value) : formatInteger(value)
 
         return (
           <div
