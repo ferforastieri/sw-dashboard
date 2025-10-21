@@ -1,6 +1,7 @@
 import { forwardRef, useState, useRef } from 'react'
 import { cn } from '@/lib'
 import { formatCurrencyForTooltip } from '@/utils'
+import { useTheme } from '@/components/theme'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -35,6 +36,7 @@ export interface DailyBarChartProps
 
 const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
   ({ className, title, data, maxValue, ...props }, ref) => {
+    const { theme } = useTheme()
     const [tooltip, setTooltip] = useState<{ visible: boolean; x: number; y: number; content: string; color: string }>({
       visible: false,
       x: 0,
@@ -170,14 +172,16 @@ const DailyBarChart = forwardRef<HTMLDivElement, DailyBarChartProps>(
               left: tooltip.x,
               top: tooltip.y,
               zIndex: 99999999,
-              backgroundColor: 'rgba(0, 0, 0, 0.9)',
-              color: 'white',
+              backgroundColor: theme === 'dark' ? 'rgba(0, 0, 0, 0.9)' : 'rgba(255, 255, 255, 0.95)',
+              color: theme === 'dark' ? 'white' : 'black',
               padding: '8px 12px',
               borderRadius: '6px',
               fontSize: '12px',
               pointerEvents: 'none',
               border: `2px solid ${tooltip.color}`,
-              boxShadow: `0 0 10px ${tooltip.color}40`
+              boxShadow: theme === 'dark' 
+                ? `0 0 10px ${tooltip.color}40` 
+                : `0 4px 12px rgba(0, 0, 0, 0.15)`
             }}
           >
             {tooltip.content}
