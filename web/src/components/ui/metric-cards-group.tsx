@@ -50,7 +50,7 @@ export function MetricCardsGroup({
                   <div className="min-w-0">
                     <p 
                       ref={labelFontSize.ref as React.RefObject<HTMLParagraphElement>}
-                      className="font-medium leading-tight truncate sm:break-words text-gray-900 dark:text-gray-100" 
+                      className="font-medium leading-tight truncate sm:break-words text-gray-900 dark:text-gray-100 text-center" 
                       style={{ fontSize: labelFontSize.fontSize }}
                       title={item.label}
                     >
@@ -58,7 +58,7 @@ export function MetricCardsGroup({
                     </p>
                     <p 
                       ref={valueFontSize.ref as React.RefObject<HTMLParagraphElement>}
-                      className={`font-bold mt-1 leading-tight truncate sm:break-all ${
+                      className={`font-bold mt-1 leading-tight truncate sm:break-all text-center ${
                         variant === 'blue' ? 'text-blue-600' : 'text-pink-600'
                       }`} 
                       style={{ fontSize: valueFontSize.fontSize }}
@@ -88,7 +88,7 @@ export function MetricCardsGroup({
               <div className="min-w-0">
                 <p 
                   ref={labelFontSize.ref as React.RefObject<HTMLParagraphElement>}
-                  className="font-medium leading-tight truncate sm:break-words text-gray-900 dark:text-gray-100" 
+                  className="font-medium leading-tight truncate sm:break-words text-gray-900 dark:text-gray-100 text-center" 
                   style={{ fontSize: labelFontSize.fontSize }}
                   title={item.label}
                 >
@@ -96,7 +96,7 @@ export function MetricCardsGroup({
                 </p>
                 <p 
                   ref={valueFontSize.ref as React.RefObject<HTMLParagraphElement>}
-                  className="font-bold mt-1 leading-tight truncate sm:break-all text-pink-600" 
+                  className="font-bold mt-1 leading-tight truncate sm:break-all text-pink-600 text-center" 
                   style={{ fontSize: valueFontSize.fontSize }}
                   title={item.value}
                 >
