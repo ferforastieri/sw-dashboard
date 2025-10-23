@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
-import { useValidateToken } from '@/api/auth'
+import { jwtDecode } from 'jwt-decode'
 
 interface User {
   id?: string
@@ -17,7 +17,6 @@ interface AuthContextType {
   isLoading: boolean
   login: (userData: User, token: string, refreshToken: string, rememberMe?: boolean) => void
   logout: () => void
-  refreshToken: () => Promise<boolean>
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
@@ -27,10 +26,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
-  
-  const { data: tokenValidation, isLoading: isValidating } = useValidateToken(token || '')
-
   const isAuthenticated = !!user && !!token
+
+  const isTokenExpired = (token: string): boolean => {
+    try {
+      const decoded = jwtDecode(token) as { exp: number }
+      return decoded.exp * 1000 < Date.now()
+    } catch {
+      return true
+    }
+  }
 
   
   useEffect(() => {
@@ -43,28 +48,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     if (savedToken && savedUser) {
-      setToken(savedToken)
-      setUser(JSON.parse(savedUser))
+      // Verificar se token está expirado
+      if (isTokenExpired(savedToken)) {
+        localStorage.clear()
+        sessionStorage.clear()
+        setToken(null)
+        setUser(null)
+      } else {
+        setToken(savedToken)
+        setUser(JSON.parse(savedUser))
+      }
     }
 
     setIsLoading(false)
   }, [])
 
-  
-  useEffect(() => {
-    if (token && !isValidating) {
-      if (tokenValidation?.data?.valid) {
-        
-        if (tokenValidation.data.user) {
-          setUser(tokenValidation.data.user)
-          localStorage.setItem('user', JSON.stringify(tokenValidation.data.user))
-        }
-      } else {
-        
-        logout()
-      }
-    }
-  }, [token, tokenValidation, isValidating])
 
   const login = (userData: User, newToken: string, refreshToken: string, rememberMe: boolean = false) => {
     setUser(userData)
@@ -84,24 +82,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     setUser(null)
     setToken(null)
-    localStorage.removeItem('token')
-    localStorage.removeItem('refreshToken')
-    localStorage.removeItem('user')
-    sessionStorage.removeItem('token')
-    sessionStorage.removeItem('refreshToken')
-    sessionStorage.removeItem('user')
+    localStorage.clear()
+    sessionStorage.clear()
   }
 
-  const refreshToken = async (): Promise<boolean> => {
-    try {
-      
-      
-      return false
-    } catch (error) {
-      console.error('Erro ao renovar token:', error)
-      return false
-    }
-  }
 
   return (
     <AuthContext.Provider
@@ -109,10 +93,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         token,
         isAuthenticated,
-        isLoading: isLoading || isValidating,
+        isLoading,
         login,
         logout,
-        refreshToken,
       }}
     >
       {children}

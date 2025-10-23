@@ -31,20 +31,6 @@ export interface LoginCNPJResponse {
   token: string
 }
 
-export interface ValidateTokenResponse {
-  success: boolean
-  message: string
-  data?: {
-    valid: boolean
-    user?: {
-      id: string
-      name: string
-      email: string
-      cpf: string
-      role: string
-    }
-  }
-}
 
 export async function loginUser(credentials: LoginRequest): Promise<LoginResponse> {
   const response = await api.post<LoginResponse>('/sessoes/usuario', credentials)
@@ -56,15 +42,6 @@ export async function loginUserCNPJ(credentials: LoginCNPJRequest): Promise<Logi
   return response.data
 }
 
-export async function validateToken(_token: string): Promise<ValidateTokenResponse> {
-  return {
-    success: true,
-    message: 'Token validation handled by middleware',
-    data: {
-      valid: true
-    }
-  }
-}
 
 export async function logoutUser(): Promise<void> {
   localStorage.removeItem('token')
@@ -88,13 +65,6 @@ export function useLoginCNPJ(
   })
 }
 
-export function useValidateToken(token: string) {
-  return useQuery({
-    queryKey: ['validate-token', token],
-    queryFn: () => validateToken(token),
-    enabled: !!token,
-  })
-}
 
 export function useLogout(
   options?: Partial<UseMutationOptions<void, Error, void>>
