@@ -163,7 +163,7 @@ export function OverviewPage() {
               </div>
               <div>
                 <MetricCard
-                  title={metricsData?.points.used.title || "Pontos utilizados"}
+                  title={metricsData?.points.used.title || "Pontos Utilizados"}
                   value={formatPointsForCard(metricsData?.points.used.value) || "0 pts"}
                   trend={metricsData?.points.used.trend}
                   blocked={metricsData?.points.used.blocked}

@@ -175,7 +175,7 @@ export default function StoreViewPage() {
       clickable: false
     },
     {
-      title: 'Pontos utilizados',
+      title: 'Pontos Utilizados',
       value: formatPointsForCard(metricsData.pointsUsed.value),
       trend: metricsData.pointsUsed.trend,
       blocked: metricsData.pointsUsed.blocked,
