@@ -1,17 +1,337 @@
-# SW Dashbaord
+# SW Dashboard
 
-## Estrutura de diretórios
+Dashboard administrativo desenvolvido para a **Sherwin Williams** - sistema de gerenciamento e análise de métricas do programa de relacionamento com pintores profissionais.
 
-O projeto está estruturado em duas pastas principais:
+## 📋 Sobre o Projeto
 
-- `/backend`: contém o código fonte do backend utilizado pelo aplicativo web e mobile
+O SW Dashboard é uma aplicação web moderna desenvolvida para a **Sherwin Williams**, uma das maiores empresas de tintas e revestimentos do mundo. O sistema fornece uma plataforma completa de análise e gerenciamento para acompanhar:
 
-## Configuração do ambiente de desenvolvimento
+- Cadastro e atividades de pintores profissionais
+- Sistema de pontos e premiações
+- Gestão de cursos (SW PRO CURSOS)
+- Programa "Ache seu Pintor"
+- Análises por região, estado, cidade, loja e cluster
+- Relatórios de vendas e resgates
 
-Antes de começar a desenvolver, certifique-se de ter o ambiente de desenvolvimento configurado corretamente. Utilize a versão indicada para cada ferramenta e leia atentamente as instruções presentes no arquivo `README.md` de cada parte do projeto.
+## 🏢 Cliente
 
-## Versão do Node.js
+**Sherwin Williams**
 
-- Node.js: 22.11.0
+Empresa multinacional líder no segmento de tintas, revestimentos e produtos relacionados para pintores profissionais e consumidores finais.
 
-Rode o comando `nvm use` para utilizar a versão correta do Node.js. Caso não tenha o NVM instalado, instale-o e rode o comando `nvm install` para instalar a versão correta do Node.js.
+## 🚀 Tecnologias Utilizadas
+
+### Frontend
+
+- **React 18.3.1** - Biblioteca JavaScript para construção de interfaces
+- **TypeScript** - Superset do JavaScript com tipagem estática
+- **Vite 6.0.1** - Build tool moderna e rápida
+- **React Router DOM 7.0.2** - Roteamento client-side
+- **TanStack React Query 5.62.7** - Gerenciamento de estado do servidor e cache
+- **Axios 1.7.9** - Cliente HTTP para comunicação com a API
+
+### UI/UX
+
+- **Tailwind CSS 3.4.16** - Framework CSS utilitário
+- **Framer Motion 12.23.12** - Biblioteca de animações
+- **Headless UI 2.2.7** - Componentes UI acessíveis
+- **Heroicons 2.2.0** - Biblioteca de ícones SVG
+- **Lucide React 0.468.0** - Ícones adicionais
+
+### Visualizações
+
+- **Chart.js 4.4.7** - Biblioteca de gráficos
+- **React ChartJS 2 5.3.0** - Wrapper React para Chart.js
+- **Recharts 2.15.4** - Biblioteca de gráficos alternativa
+
+### Formulários e Validação
+
+- **React Hook Form 7.54.1** - Gerenciamento de formulários
+- **Zod 3.24.1** - Validação de esquemas TypeScript-first
+- **@hookform/resolvers 3.9.1** - Resolvers para React Hook Form
+
+### Utilitários
+
+- **date-fns 3.6.0** - Manipulação de datas
+- **xlsx 0.18.5** - Exportação para Excel
+- **JWT Decode 4.0.0** - Decodificação de tokens JWT
+- **Zustand 5.0.2** - Gerenciamento de estado global
+- **Socket.io Client 4.8.1** - Comunicação em tempo real
+- **Firebase 11.4.0** - Serviços backend (autenticação, etc.)
+
+### Ferramentas de Desenvolvimento
+
+- **Biome 2.2.4** - Linter e formatter rápido
+- **Vitest 2.1.8** - Framework de testes
+- **TypeScript 5.6.2** - Compilador TypeScript
+
+## 📁 Estrutura do Projeto
+
+```
+sw-dashboard/
+├── web/                          # Aplicação frontend
+│   ├── src/
+│   │   ├── api/                  # Serviços e hooks de API
+│   │   │   ├── auth/             # Autenticação
+│   │   │   ├── courses/          # Endpoints de cursos
+│   │   │   ├── detail/           # Dados de detalhamento
+│   │   │   ├── filters/          # Filtros e opções
+│   │   │   ├── overview/         # Visão geral
+│   │   │   ├── painter/          # Dados de pintores
+│   │   │   ├── prize/            # Prêmios e resgates
+│   │   │   ├── region/           # Dados por região
+│   │   │   └── store/            # Dados por loja
+│   │   ├── components/           # Componentes React
+│   │   │   ├── layout/           # Layouts da aplicação
+│   │   │   ├── loading/          # Componentes de loading
+│   │   │   ├── shared/           # Componentes compartilhados
+│   │   │   ├── theme/            # Tema e dark mode
+│   │   │   └── ui/               # Componentes de UI reutilizáveis
+│   │   ├── contexts/             # Contextos React
+│   │   ├── hooks/                # Custom hooks
+│   │   ├── lib/                  # Bibliotecas e utilitários
+│   │   ├── pages/                # Páginas da aplicação
+│   │   │   ├── auth/             # Autenticação
+│   │   │   ├── find-your-painter/# Página "Ache seu Pintor"
+│   │   │   ├── overview/         # Visão geral
+│   │   │   ├── painter-detail/   # Detalhes do pintor
+│   │   │   ├── prize-view/       # Visão de prêmios
+│   │   │   ├── region-view/      # Visão por região
+│   │   │   ├── store-view/       # Visão por loja
+│   │   │   └── sw-pro-courses/   # Página de cursos
+│   │   ├── utils/                # Funções utilitárias
+│   │   ├── app.tsx               # Componente raiz
+│   │   ├── main.tsx              # Entry point
+│   │   └── routes.tsx            # Configuração de rotas
+│   ├── public/                   # Arquivos estáticos
+│   ├── dist/                     # Build de produção
+│   ├── package.json
+│   ├── vite.config.ts
+│   ├── tailwind.config.js
+│   ├── tsconfig.json
+│   └── env.example
+└── README.md                      # Este arquivo
+```
+
+## 🎯 Funcionalidades Principais
+
+### 1. Visão Geral (`/visao-geral`)
+Dashboard principal com métricas e indicadores gerais:
+- Pintores cadastrados e ativos
+- Pontos entregues e utilizados
+- Análise de notas pontuadas
+- Produtos resgatados
+- Comparação de períodos com gráficos
+
+### 2. Ache seu Pintor (`/ache-seu-pintor`)
+Análise do programa de busca de pintores:
+- Pintores inscritos e com nota
+- Pintores com contato e clusterizados
+- Perfil completo com fotos e trabalhos
+- Visualização por região, estado e cidade
+
+### 3. SW PRO CURSOS (`/cursos`)
+Gestão e acompanhamento de cursos:
+- Pintores inscritos e com nota
+- Conclusão de cursos e certificados
+- Aulas assistidas por dia
+- Ranking de aulas e cursos mais populares
+
+### 4. Visão por Região (`/visao-por-regiao`)
+Análises segmentadas por região geográfica:
+- Métricas por região, estado e cidade
+- Comparativos regionais
+- Tabelas detalhadas com dados filtrados
+
+### 5. Visão por Prêmios (`/visao-por-premios`)
+Análise do sistema de pontos e resgates:
+- Resgates por período
+- Produtos mais resgatados
+- Valor em R$ de resgates
+- Exportação de dados
+
+### 6. Visão por Lojas (`/visao-por-lojas`)
+Métricas segmentadas por loja:
+- Performance de cada loja
+- Pintores por loja
+- Pontos e resgates por loja
+- Filtros avançados
+
+### 7. Detalhes (`/detalhes/:origin/:id`)
+Visualização detalhada de entidades específicas com filtros aplicados.
+
+## 🔧 Configuração e Instalação
+
+### Pré-requisitos
+
+- **Node.js 22.11.0** (recomendado usar NVM)
+- **npm** ou **yarn**
+
+### Instalação
+
+1. Clone o repositório:
+```bash
+git clone https://github.com/ferforastieri/sw-dashboard.git
+cd sw-dashboard
+```
+
+2. Instale a versão correta do Node.js (se usar NVM):
+```bash
+nvm use
+# ou
+nvm install
+```
+
+3. Entre na pasta do frontend:
+```bash
+cd web
+```
+
+4. Instale as dependências:
+```bash
+npm install
+```
+
+5. Configure as variáveis de ambiente:
+```bash
+cp env.example .env
+```
+
+Edite o arquivo `.env` com suas configurações:
+```env
+VITE_API_URL=http://localhost:3010/api
+VITE_ENABLE_API_DELAY=false
+```
+
+### Executar em Desenvolvimento
+
+```bash
+npm run dev
+```
+
+A aplicação estará disponível em `http://localhost:8080`
+
+### Build de Produção
+
+```bash
+npm run build
+```
+
+Os arquivos compilados estarão na pasta `dist/`
+
+### Preview da Build
+
+```bash
+npm run preview
+```
+
+## 🛠️ Scripts Disponíveis
+
+- `npm run dev` - Inicia o servidor de desenvolvimento
+- `npm run build` - Cria a build de produção
+- `npm run preview` - Preview da build de produção
+- `npm run lint` - Verifica problemas de linting
+- `npm run lint:fix` - Corrige automaticamente problemas de linting
+- `npm run format` - Formata o código automaticamente
+
+## 🎨 Tema e Estilização
+
+O projeto utiliza o esquema de cores da Sherwin Williams:
+- **Sherwin Blue**: `#003C82` (cor principal)
+- **Sherwin Blue Dark**: `#002a5c`
+- **Sherwin Blue Light**: `#1e5ba8`
+- **Sherwin Black**: `#1a1a1a`
+
+O sistema suporta modo escuro/claro com toggle automático baseado na preferência do sistema.
+
+## 📊 Filtros Disponíveis
+
+O sistema possui um sistema robusto de filtros aplicável em todas as páginas:
+- **Região** - Filtro por região geográfica
+- **Estado** - Filtro por unidade federativa
+- **Cidade** - Filtro por cidade
+- **Coordenador** - Filtro por coordenador
+- **Tipo de Loja** - Filtro por tipo de estabelecimento
+- **Loja** - Filtro por loja específica
+- **Cluster** - Filtro por cluster
+- **Período** - Filtro por intervalo de datas
+- **Pintores com Curso** - Filtro booleano
+- **No Ache seu Pintor** - Filtro booleano
+- **Enviaram Nota** - Filtro booleano
+- **Resgataram** - Filtro booleano
+- **Atividade últimos 90 dias** - Filtro booleano
+- **Bloqueados** - Filtro booleano
+
+## 🔐 Autenticação
+
+O sistema possui dois tipos de login:
+1. **Login por CPF** - Para usuários administrativos
+2. **Login por CNPJ** - Para revendedores (relatórios)
+
+A autenticação utiliza JWT (JSON Web Tokens) armazenados no localStorage/sessionStorage.
+
+## 📤 Exportação de Dados
+
+Várias páginas suportam exportação de dados:
+- **Excel (XLSX)** - Exportação completa de tabelas
+- Filtros aplicados são mantidos na exportação
+
+## 🌐 API
+
+A aplicação consome uma API REST backend. A URL base é configurável através da variável de ambiente `VITE_API_URL`.
+
+### Estrutura de Requisições
+
+- Todas as requisições incluem autenticação via header `Authorization`
+- O token JWT é incluído automaticamente em todas as requisições
+- Tratamento automático de erros 401 (não autorizado) com redirecionamento para login
+
+## 📱 Responsividade
+
+A aplicação é totalmente responsiva, com breakpoints otimizados para:
+- Mobile (< 640px)
+- Tablet (640px - 1024px)
+- Desktop (1024px - 1400px)
+- Large Desktop (> 1400px)
+
+## 🔄 Estado e Cache
+
+- **TanStack React Query** para cache de dados da API
+- **Zustand** para estado global da aplicação
+- **React Context** para temas e autenticação
+
+## 🧪 Testes
+
+O projeto está configurado com Vitest para testes unitários e de integração. A configuração está em `vite.config.ts`.
+
+## 📝 Formatação de Código
+
+O projeto utiliza **Biome** para linting e formatação:
+- Padrões de código consistentes
+- Verificação automática de problemas
+- Formatação automática
+
+## 🚀 Deploy
+
+Para fazer deploy da aplicação:
+
+1. Configure as variáveis de ambiente de produção
+2. Execute o build: `npm run build`
+3. Configure seu servidor web (Nginx, Apache, etc.) para servir a pasta `dist/`
+4. Configure o proxy reverso para a API backend se necessário
+
+## 👥 Desenvolvimento
+
+Este projeto foi desenvolvido para a **Sherwin Williams** como parte do programa de relacionamento com pintores profissionais.
+
+## 📄 Licença
+
+**Proprietário - Todos os direitos reservados**
+
+Este é um projeto privado desenvolvido exclusivamente para a Sherwin Williams. Todo o código e documentação são propriedade da Sherwin Williams e não podem ser reproduzidos, distribuídos ou utilizados sem autorização expressa.
+
+
+---
+
+**Desenvolvido para Sherwin Williams** 🎨
+
